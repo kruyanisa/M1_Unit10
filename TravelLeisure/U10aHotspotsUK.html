@@ -220,9 +220,7 @@
       text-underline-offset: 4px; cursor: pointer;
     }
     .sub-word.vocab-link:hover { background: rgba(56, 189, 248, 0.35); }
-    .sub-word.active.vocab-link {
-      text-decoration-color: #0f172a;
-    }
+    .sub-word.active.vocab-link { text-decoration-color: #0f172a; }
 
     /* Stage Controls Below Video */
     .stage-toolbar {
@@ -251,9 +249,9 @@
       font-size: 0.8rem; color: var(--muted); margin-top: 8px; text-align: center;
     }
 
-    /* Q&A Card + Full Transcript */
+    /* Vocabulary Bank */
     .info-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
-    .qa-card, .vocab-bank-card {
+    .vocab-bank-card {
       background: #fff; border-radius: var(--radius-lg); padding: 18px;
       box-shadow: var(--shadow-card); border: 2px solid rgba(30, 58, 138, 0.1);
     }
@@ -261,15 +259,6 @@
       font-family: 'Fredoka', sans-serif; font-size: 0.82rem; letter-spacing: 0.5px;
       color: var(--crimson); text-transform: uppercase; margin-bottom: 6px;
     }
-    .qa-question { font-size: 1.05rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 10px; }
-    .qa-answer {
-      display: none; background: #eff6ff; border-left: 4px solid var(--royal);
-      padding: 10px 14px; border-radius: 10px; font-size: 0.95rem; color: var(--ink);
-      margin-bottom: 12px; line-height: 1.45;
-    }
-    .qa-answer.show { display: block; animation: fadeIn 0.2s ease; }
-
-    /* Vocabulary Bank */
     .vocab-bank-header {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
@@ -311,9 +300,9 @@
     .pop-btn.speak { background: #e0f2fe; color: #0369a1; }
     .pop-btn.close { background: var(--navy); color: #fff; }
 
-    /* ================= TRUE OR FALSE QUIZ ================= */
+    /* ================= COMBINED QUIZ (TRUE/FALSE + 4-CHOICE MCQ) ================= */
     .quiz-card {
-      max-width: 650px; margin: 0 auto; background: #fff;
+      max-width: 680px; margin: 0 auto; background: #fff;
       border-radius: var(--radius-lg); padding: 22px 18px;
       box-shadow: var(--shadow-card); border: 2px solid rgba(30, 58, 138, 0.12);
     }
@@ -330,12 +319,19 @@
       background: #f8fafc; border: 2px solid #dbeafe; border-radius: 16px;
       padding: 22px 18px; text-align: center; margin-bottom: 16px;
     }
+    .badge-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .tf-place-badge {
-      display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.78rem;
-      background: var(--navy); color: #fff; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+      display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.76rem;
+      background: var(--navy); color: #fff; padding: 4px 12px; border-radius: 999px;
     }
+    .part-badge {
+      display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.76rem;
+      background: #fee2e2; color: var(--crimson-dark); padding: 4px 12px; border-radius: 999px;
+    }
+    .part-badge.mcq { background: #e0e7ff; color: var(--navy); }
+
     .tf-statement {
-      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.15rem, 3.2vw, 1.45rem);
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.12rem, 3.2vw, 1.42rem);
       color: var(--ink); line-height: 1.4;
     }
 
@@ -346,6 +342,7 @@
     }
     .hint-box.show { display: block; animation: fadeIn 0.2s ease; }
 
+    /* True / False Grid */
     .tf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
     .tf-btn {
       font-family: 'Fredoka', sans-serif; font-size: 1.25rem; font-weight: 700;
@@ -359,7 +356,32 @@
     .tf-btn.wrong { background: var(--crimson) !important; border-color: var(--crimson-dark) !important; color: #fff !important; box-shadow: 0 5px 0 var(--crimson-dark) !important; }
     .tf-btn:disabled { cursor: default; }
 
-    .quiz-feedback { min-height: 28px; text-align: center; font-weight: 600; font-size: 0.96rem; margin-bottom: 14px; }
+    /* 4-Choice MCQ Grid */
+    .mcq-grid { display: none; grid-template-columns: 1fr; gap: 11px; margin-bottom: 16px; }
+    .mcq-grid.show { display: grid; }
+    .mcq-btn {
+      display: flex; align-items: flex-start; gap: 12px; width: 100%;
+      text-align: left; font-family: 'Prompt', 'Sarabun', sans-serif;
+      font-size: 0.96rem; font-weight: 500; line-height: 1.4;
+      padding: 13px 15px; border-radius: 15px; border: 2px solid #cbd5e1;
+      background: #fff; color: var(--ink); cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e1; transition: all 0.14s ease;
+    }
+    .mcq-btn:hover:not(:disabled) { border-color: var(--navy); background: #eff6ff; }
+    .mcq-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .mcq-letter {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: #dbeafe; color: var(--navy);
+      display: grid; place-items: center;
+      font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 0.9rem;
+    }
+    .mcq-btn.correct { background: var(--mint) !important; border-color: var(--mint-dark) !important; color: #fff !important; box-shadow: 0 4px 0 var(--mint-dark) !important; }
+    .mcq-btn.correct .mcq-letter { background: rgba(255,255,255,0.28); color: #fff; }
+    .mcq-btn.wrong { background: var(--crimson) !important; border-color: var(--crimson-dark) !important; color: #fff !important; box-shadow: 0 4px 0 var(--crimson-dark) !important; }
+    .mcq-btn.wrong .mcq-letter { background: rgba(255,255,255,0.28); color: #fff; }
+    .mcq-btn:disabled { cursor: default; }
+
+    .quiz-feedback { min-height: 28px; text-align: center; font-weight: 600; font-size: 0.95rem; margin-bottom: 14px; line-height: 1.4; }
     .quiz-feedback.ok { color: var(--mint-dark); }
     .quiz-feedback.err { color: var(--crimson-dark); }
 
@@ -429,7 +451,7 @@
 
     <nav class="mode-tabs" aria-label="Lesson Tabs">
       <button id="tabWatch" class="tab-btn active" type="button">🎬 Watch &amp; Read</button>
-      <button id="tabQuiz" class="tab-btn" type="button">✅ True or False (10 pts)</button>
+      <button id="tabQuiz" class="tab-btn" type="button">📝 Quiz (20 pts)</button>
     </nav>
 
     <!-- TAB 1: WATCH & READ -->
@@ -469,14 +491,6 @@
       </div>
 
       <div class="info-grid">
-        <!-- Q&A Focus for Current Place -->
-        <div class="qa-card">
-          <div id="qaPlaceTag" class="section-label">SCOTLAND • READING CHECK</div>
-          <div id="qaQuestion" class="qa-question"></div>
-          <div id="qaAnswer" class="qa-answer"></div>
-          <button id="btnToggleQA" class="btn-3d navy" type="button">Show Answer</button>
-        </div>
-
         <!-- Complete Vocabulary Bank (33 Words) -->
         <div class="vocab-bank-card">
           <div class="vocab-bank-header">
@@ -492,18 +506,18 @@
 
       <div style="text-align:center;">
         <button id="btnGoQuiz" class="btn-3d crimson" type="button" style="padding:14px 28px; font-size:1rem;">
-          Start True or False Quiz (10 pts) →
+          Start Quiz (20 pts) →
         </button>
       </div>
     </section>
 
-    <!-- TAB 2: TRUE OR FALSE QUIZ -->
+    <!-- TAB 2: COMBINED QUIZ (5 TRUE/FALSE + 5 MCQ = 20 PTS) -->
     <section id="quizSection" class="view-section">
       <div class="quiz-card">
         <div class="quiz-topbar">
-          <div id="qCounter" class="q-counter">Question 1 / 5</div>
+          <div id="qCounter" class="q-counter">Question 1 / 10</div>
           <div class="q-stats">
-            <span id="liveScorePill" class="stat-pill">Score: 0/10</span>
+            <span id="liveScorePill" class="stat-pill">Score: 0/20</span>
             <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
           </div>
         </div>
@@ -513,7 +527,10 @@
         </div>
 
         <div class="tf-statement-box">
-          <span id="tfPlaceBadge" class="tf-place-badge">SCOTLAND</span>
+          <div class="badge-row">
+            <span id="tfPlaceBadge" class="tf-place-badge">SCOTLAND</span>
+            <span id="partBadge" class="part-badge">TRUE OR FALSE</span>
+          </div>
           <div id="tfStatement" class="tf-statement"></div>
         </div>
 
@@ -523,10 +540,14 @@
 
         <div id="hintBox" class="hint-box"></div>
 
-        <div class="tf-grid">
+        <!-- Mode A: True / False -->
+        <div id="tfGrid" class="tf-grid">
           <button id="btnTrue" class="tf-btn" type="button">✅ TRUE (T)</button>
           <button id="btnFalse" class="tf-btn" type="button">❌ FALSE (F)</button>
         </div>
+
+        <!-- Mode B: 4-Choice MCQ -->
+        <div id="mcqGrid" class="mcq-grid"></div>
 
         <div id="quizFeedback" class="quiz-feedback"></div>
 
@@ -584,12 +605,12 @@
 
       <div class="score-circle">
         <div id="finalNetScore" class="big">0</div>
-        <div id="finalMaxScore" class="small">out of 10</div>
+        <div id="finalMaxScore" class="small">out of 20</div>
       </div>
 
       <div class="breakdown-box">
         <div class="breakdown-row">
-          <span>Correct (<span id="correctCountText">0</span>/5 × 2 pts)</span>
+          <span>Correct (<span id="correctCountText">0</span>/10 × 2 pts)</span>
           <strong id="rawScoreText">0</strong>
         </div>
         <div class="breakdown-row" style="color:#b45309;">
@@ -598,7 +619,7 @@
         </div>
         <div class="breakdown-row total">
           <span>Final Score</span>
-          <span id="netScoreText">0 / 10</span>
+          <span id="netScoreText">0 / 20</span>
         </div>
       </div>
 
@@ -624,8 +645,6 @@
         id: 'scotland',
         label: '1. Scotland',
         videoId: 'accGFrI_Nd8',
-        question: 'What can you see in Scotland?',
-        answer: 'You can see whales and dolphins.',
         segments: [
           { start: 0.091, end: 1.753, words: [{w:'Hot',s:0.091,e:0.291},{w:'spots',s:0.351,e:0.712},{w:'in',s:0.872,e:0.932},{w:'the',s:0.972,e:1.052},{w:'UK.',s:1.312,e:1.753}] },
           { start: 2.433, end: 3.574, words: [{w:"It's",s:2.433,e:2.573},{w:'almost',s:2.673,e:2.994},{w:'summertime.',s:3.034,e:3.574}] },
@@ -641,8 +660,6 @@
         id: 'newquay',
         label: '2. Newquay',
         videoId: 'wMOXPY0lzuo',
-        question: 'Is it warm in Newquay?',
-        answer: "No, it isn't. It's going to be cold, so bring a wetsuit!",
         segments: [
           { start: 0.616, end: 1.177, words: [{w:'Newquay.',s:0.616,e:1.177}] },
           { start: 2.098, end: 4.5, words: [{w:'Are',s:2.098,e:2.198},{w:'you',s:2.238,e:2.378},{w:'going',s:2.418,e:2.638},{w:'to',s:2.678,e:2.738},{w:'try',s:2.798,e:3.039},{w:'anything',s:3.099,e:3.439},{w:'new',s:3.459,e:3.879},{w:'this',s:4.0,e:4.16},{w:'summer?',s:4.2,e:4.5}] },
@@ -657,8 +674,6 @@
         id: 'oxford',
         label: '3. Oxford',
         videoId: 'ny4_F2BnKfE',
-        question: 'What activities can you do in Oxford?',
-        answer: 'You can enjoy a walk through the streets and have tea in one of the many cafés. Sporty types can hire a bike or travel along the River Isis.',
         segments: [
           { start: 0.975, end: 1.375, words: [{w:'Oxford.',s:0.975,e:1.375}] },
           { start: 2.036, end: 7.599, words: [{w:'Those',s:2.036,e:2.316},{w:'of',s:2.356,e:2.416},{w:'you',s:2.476,e:2.636},{w:'who',s:2.716,e:2.856},{w:'choose',s:2.956,e:3.276},{w:'the',s:3.336,e:3.436},{w:'charming',s:3.617,e:4.117},{w:'town',s:4.177,e:4.457},{w:'of',s:4.497,e:4.557},{w:'Oxford',s:4.657,e:5.037},{w:'are',s:5.277,e:5.377},{w:'going',s:5.438,e:5.678},{w:'to',s:5.738,e:5.838},{w:'have',s:5.878,e:6.118},{w:'the',s:6.178,e:6.298},{w:'time',s:6.498,e:6.878},{w:'of',s:6.938,e:6.998},{w:'your',s:7.038,e:7.239},{w:'life.',s:7.359,e:7.599}] },
@@ -670,8 +685,6 @@
         id: 'camden',
         label: '4. Camden Market',
         videoId: '9VswGwe1Hqk',
-        question: 'What can you find in Camden Market?',
-        answer: 'You can find everything from trendy clothes and souvenirs to antiques as well as cafés and restaurants.',
         segments: [
           { start: 0.763, end: 1.844, words: [{w:'Camden',s:0.763,e:1.264},{w:'Market.',s:1.364,e:1.844}] },
           { start: 2.505, end: 5.309, words: [{w:'Camden',s:2.505,e:2.906},{w:'Market',s:2.946,e:3.286},{w:'is',s:3.366,e:3.426},{w:'one',s:3.506,e:3.607},{w:'of',s:3.627,e:3.687},{w:"London's",s:3.767,e:4.167},{w:'top',s:4.307,e:4.648},{w:'attractions.',s:4.748,e:5.309}] },
@@ -683,8 +696,6 @@
         id: 'buckingham',
         label: '5. Buckingham Palace',
         videoId: 'g48OkhWXalc',
-        question: 'What is there to see in Buckingham Palace?',
-        answer: 'You can see some of the finest furniture, art and treasures in the world.',
         segments: [
           { start: 1.198, end: 2.338, words: [{w:'Buckingham',s:1.198,e:1.738},{w:'Palace.',s:1.838,e:2.338}] },
           { start: 3.039, end: 7.32, words: [{w:'Buckingham',s:3.039,e:3.459},{w:'Palace',s:3.479,e:3.879},{w:'is',s:4.039,e:4.139},{w:'probably',s:4.379,e:4.919},{w:'one',s:5.059,e:5.159},{w:'of',s:5.199,e:5.259},{w:"London's",s:5.339,e:5.719},{w:'most',s:5.779,e:5.979},{w:'famous',s:6.239,e:6.64},{w:'landmarks.',s:6.7,e:7.32}] },
@@ -732,7 +743,7 @@
       eyes: { word: "You won't believe your eyes!", pos: 'phr', thai: 'คุณจะไม่อยากเชื่อสายตาตัวเองเลย!' }
     };
 
-    /* Complete 33-Word Vocabulary Bank from Textbook */
+    /* Complete 33-Word Vocabulary Bank */
     const VOCAB_BANK = [
       {
         category: 'Holiday activities (phr)',
@@ -776,46 +787,118 @@
       }
     ];
 
-    /* True or False Quiz (5 Items x 2 pts = 10 pts) */
-    const TF_QUESTIONS = [
+    /* Combined Quiz: 5 True/False + 5 Reading Check MCQ (10 Items x 2 pts = 20 pts) */
+    const QUIZ_QUESTIONS = [
+      // --- Part 1: True or False ---
       {
-        id: 'q1',
+        id: 'tf1',
+        type: 'tf',
         place: 'SCOTLAND',
         statement: 'You can see whales in Scotland.',
         answer: true,
         hint: 'บทความ Scotland ชวนไป "whale and dolphin watching trip"'
       },
       {
-        id: 'q2',
+        id: 'tf2',
+        type: 'tf',
         place: 'NEWQUAY',
         statement: "It's warm in Newquay.",
         answer: false,
         hint: 'บทความ Newquay เตือนว่า "But bring a wetsuit. It\'s going to be cold!"'
       },
       {
-        id: 'q3',
+        id: 'tf3',
+        type: 'tf',
         place: 'OXFORD',
         statement: 'You can travel along the River Isis in Oxford.',
         answer: true,
         hint: 'บทความ Oxford บอกว่าสามารถไป "punting" (ล่องเรือไปตามแม่น้ำ) บน River Isis ได้'
       },
       {
-        id: 'q4',
+        id: 'tf4',
+        type: 'tf',
         place: 'CAMDEN MARKET',
         statement: 'Camden Market first opened last year.',
         answer: false,
         hint: 'บทความ Camden Market ระบุปีที่เปิดครั้งแรกคือ "in 1975"'
       },
       {
-        id: 'q5',
+        id: 'tf5',
+        type: 'tf',
         place: 'BUCKINGHAM PALACE',
         statement: 'The Queen spends her summer holiday in Oxford.',
         answer: false,
         hint: 'บทความ Buckingham Palace บอกว่าในเดือน ส.ค.–ก.ย. พระราชินีเสด็จไปที่ "Scotland"'
+      },
+      // --- Part 2: Reading Check (4 Choices) ---
+      {
+        id: 'mc1',
+        type: 'mcq',
+        place: 'SCOTLAND',
+        statement: 'What can you see in Scotland?',
+        options: [
+          { text: 'You can see whales and dolphins.', correct: true },
+          { text: 'You can see surfers riding big waves.', correct: false },
+          { text: 'You can see antique shops and cafés.', correct: false },
+          { text: 'You can see royal furniture and treasures.', correct: false }
+        ],
+        hint: 'บทความ Scotland ชวนไปดูสัตว์ทะเล 2 ชนิด คือ whale และ dolphin'
+      },
+      {
+        id: 'mc2',
+        type: 'mcq',
+        place: 'NEWQUAY',
+        statement: 'Is it warm in Newquay?',
+        options: [
+          { text: "No, it isn't.", correct: true },
+          { text: 'Yes, it is.', correct: false },
+          { text: 'Yes, it is very hot.', correct: false },
+          { text: "No, they aren't.", correct: false }
+        ],
+        hint: 'บทความ Newquay เตือนให้เอา wetsuit ไปด้วยเพราะอากาศหนาว ("It\'s going to be cold!")'
+      },
+      {
+        id: 'mc3',
+        type: 'mcq',
+        place: 'OXFORD',
+        statement: 'What activities can you do in Oxford?',
+        options: [
+          { text: 'You can enjoy a walk through the streets, have tea in cafés, hire a bike or travel along the River Isis.', correct: true },
+          { text: 'You can go surfing, ride the waves and wear a wetsuit at the beach.', correct: false },
+          { text: 'You can take a boat trip to watch whales and dolphins at play.', correct: false },
+          { text: "You can tour the palace to see the Queen's finest furniture and art.", correct: false }
+        ],
+        hint: 'บทความ Oxford พูดถึงการเดินเล่น ดื่มน้ำชาในคาเฟ่ เช่าจักรยาน และพายเรือบนแม่น้ำ Isis'
+      },
+      {
+        id: 'mc4',
+        type: 'mcq',
+        place: 'CAMDEN MARKET',
+        statement: 'What can you find in Camden Market?',
+        options: [
+          { text: 'You can find trendy clothes, souvenirs, antiques, cafés and restaurants.', correct: true },
+          { text: 'You can find whales, dolphins and tour boats in the sea.', correct: false },
+          { text: 'You can find surfing lessons, wetsuits and cold ocean waves.', correct: false },
+          { text: "You can find the Queen's finest furniture, art and royal treasures.", correct: false }
+        ],
+        hint: 'บทความ Camden Market ระบุว่ามี trendy clothes, souvenirs, antiques, cafés และ restaurants'
+      },
+      {
+        id: 'mc5',
+        type: 'mcq',
+        place: 'BUCKINGHAM PALACE',
+        statement: 'What is there to see in Buckingham Palace?',
+        options: [
+          { text: 'You can see some of the finest furniture, art and treasures in the world.', correct: true },
+          { text: 'You can see whales and dolphins jumping near the boat.', correct: false },
+          { text: 'You can see trendy clothes, souvenirs and antiques on sale.', correct: false },
+          { text: 'You can see sporty people hiring bikes along the River Isis.', correct: false }
+        ],
+        hint: 'บทความ Buckingham Palace บอกว่าจะได้ชม "finest furniture, art and treasures in the world"'
       }
     ];
 
-    const MAX_SCORE = TF_QUESTIONS.length * POINTS_PER_ITEM; // 10
+    const MAX_SCORE = QUIZ_QUESTIONS.length * POINTS_PER_ITEM; // 20
 
     /* =====================================================================
        2. STATE & WEB AUDIO SFX
@@ -872,7 +955,7 @@
           rel: 0,
           modestbranding: 1,
           playsinline: 1,
-          fs: 0, // Use our custom fullscreen wrapper so overlay subtitles stay visible
+          fs: 0,
           cc_load_policy: 0
         },
         events: {
@@ -914,13 +997,11 @@
       }
     }
 
-    // 60fps Sync with +0.04s Lead Offset & Backwards Scan
     function syncSubtitles() {
       if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
       const t = ytPlayer.getCurrentTime() + 0.04;
       const segs = DESTINATIONS[currentDestIndex].segments;
 
-      // Scan backwards to find latest active segment
       let segIdx = -1;
       for (let i = segs.length - 1; i >= 0; i--) {
         if (t >= segs[i].start && t <= segs[i].end + 0.45) {
@@ -939,7 +1020,6 @@
         return;
       }
 
-      // Render segment words only when segment changes
       if (segIdx !== lastRenderedSegIdx) {
         lastRenderedSegIdx = segIdx;
         lastActiveWordIdx = -1;
@@ -963,7 +1043,6 @@
         });
       }
 
-      // Scan backwards for active word
       const words = segs[segIdx].words;
       let activeWordIdx = -1;
       for (let j = words.length - 1; j >= 0; j--) {
@@ -1034,12 +1113,9 @@
     });
 
     function showVocabPopover(entry, event) {
-      // Pause video immediately when inspecting vocabulary
       if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
         ytPlayer.pauseVideo();
       }
-
-      // Dynamically append popover into fullscreen element (or body) so it's never clipped/hidden
       const fsEl = document.fullscreenElement || document.webkitFullscreenElement || document.body;
       if (vocabPopover.parentNode !== fsEl) {
         fsEl.appendChild(vocabPopover);
@@ -1051,7 +1127,6 @@
       document.getElementById('popThai').textContent = entry.thai;
       vocabPopover.classList.add('open');
 
-      // Position with viewport boundary checks
       const popRect = vocabPopover.getBoundingClientRect();
       const vw = window.innerWidth;
       const vh = window.innerHeight;
@@ -1086,7 +1161,7 @@
     });
 
     /* =====================================================================
-       5. DESTINATION NAVIGATION, Q&A & VOCABULARY BANK
+       5. DESTINATION NAVIGATION & VOCABULARY BANK
        ===================================================================== */
     function renderDestNav() {
       const nav = document.getElementById('destNav');
@@ -1110,11 +1185,6 @@
 
       renderDestNav();
       document.getElementById('subPill').textContent = `${dest.label} — Press Play to start`;
-      document.getElementById('qaPlaceTag').textContent = `${dest.label.replace(/^\d+\.\s*/, '').toUpperCase()} • READING CHECK`;
-      document.getElementById('qaQuestion').textContent = dest.question;
-      document.getElementById('qaAnswer').textContent = dest.answer;
-      document.getElementById('qaAnswer').classList.remove('show');
-      document.getElementById('btnToggleQA').textContent = 'Show Answer';
 
       if (ytReady && ytPlayer) {
         if (autoPlay) ytPlayer.loadVideoById(dest.videoId);
@@ -1144,12 +1214,6 @@
       e.currentTarget.textContent = ccEnabled ? 'CC: ON' : 'CC: OFF';
     });
 
-    document.getElementById('btnToggleQA').addEventListener('click', (e) => {
-      const ans = document.getElementById('qaAnswer');
-      const showing = ans.classList.toggle('show');
-      e.currentTarget.textContent = showing ? 'Hide Answer' : 'Show Answer';
-    });
-
     function renderVocabBank() {
       const body = document.getElementById('vocabBankBody');
       body.innerHTML = VOCAB_BANK.map(group => `
@@ -1165,8 +1229,17 @@
     });
 
     /* =====================================================================
-       6. TRUE OR FALSE QUIZ (2 PTS / ITEM, -1 PT / UNIQUE HINT, AUTO-NEXT)
+       6. COMBINED QUIZ (5 TRUE/FALSE + 5 MCQ, 2 PTS/ITEM, -1 PT/UNIQUE HINT)
        ===================================================================== */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function updateLiveScoreUI() {
       const raw = correctCount * POINTS_PER_ITEM;
       const penalty = hintedItems.size;
@@ -1187,11 +1260,16 @@
     function renderQuestion() {
       clearTimeout(autoNextTimer);
       answeredCurrent = false;
-      const q = TF_QUESTIONS[currentQIndex];
+      const q = QUIZ_QUESTIONS[currentQIndex];
 
-      document.getElementById('qCounter').textContent = `Question ${currentQIndex + 1} / ${TF_QUESTIONS.length}`;
-      document.getElementById('progressFill').style.width = `${(currentQIndex / TF_QUESTIONS.length) * 100}%`;
+      document.getElementById('qCounter').textContent = `Question ${currentQIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('progressFill').style.width = `${(currentQIndex / QUIZ_QUESTIONS.length) * 100}%`;
       document.getElementById('tfPlaceBadge').textContent = q.place;
+
+      const partBadge = document.getElementById('partBadge');
+      const tfGrid = document.getElementById('tfGrid');
+      const mcqGrid = document.getElementById('mcqGrid');
+
       document.getElementById('tfStatement').textContent = q.statement;
 
       const hintBox = document.getElementById('hintBox');
@@ -1202,18 +1280,52 @@
       feedback.textContent = '';
       feedback.className = 'quiz-feedback';
 
-      const btnT = document.getElementById('btnTrue');
-      const btnF = document.getElementById('btnFalse');
-      [btnT, btnF].forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
       document.getElementById('btnQuizHint').disabled = false;
-
       const btnNext = document.getElementById('btnNextQuestion');
       btnNext.style.display = 'none';
-      btnNext.textContent = currentQIndex === TF_QUESTIONS.length - 1 ? 'Finish & Submit Score 🏆' : 'Next Question →';
+      btnNext.textContent = currentQIndex === QUIZ_QUESTIONS.length - 1 ? 'Finish & Submit Score 🏆' : 'Next Question →';
+
+      if (q.type === 'tf') {
+        partBadge.textContent = 'PART 1 • TRUE OR FALSE';
+        partBadge.classList.remove('mcq');
+        tfGrid.style.display = 'grid';
+        mcqGrid.classList.remove('show');
+        mcqGrid.innerHTML = '';
+
+        const btnT = document.getElementById('btnTrue');
+        const btnF = document.getElementById('btnFalse');
+        [btnT, btnF].forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+      } else {
+        partBadge.textContent = 'PART 2 • READING CHECK';
+        partBadge.classList.add('mcq');
+        tfGrid.style.display = 'none';
+        mcqGrid.classList.add('show');
+        mcqGrid.innerHTML = '';
+
+        const letters = ['A', 'B', 'C', 'D'];
+        shuffleArray(q.options).forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mcq-btn';
+          btn.dataset.correct = opt.correct ? '1' : '0';
+
+          const badge = document.createElement('span');
+          badge.className = 'mcq-letter';
+          badge.textContent = letters[idx];
+
+          const label = document.createElement('span');
+          label.textContent = opt.text;
+
+          btn.appendChild(badge);
+          btn.appendChild(label);
+          btn.addEventListener('click', () => handleMCQAnswer(btn, opt.correct));
+          mcqGrid.appendChild(btn);
+        });
+      }
     }
 
     function goNextStep() {
-      if (currentQIndex < TF_QUESTIONS.length - 1) {
+      if (currentQIndex < QUIZ_QUESTIONS.length - 1) {
         currentQIndex++;
         renderQuestion();
       } else {
@@ -1225,7 +1337,7 @@
       if (answeredCurrent) return;
       answeredCurrent = true;
 
-      const q = TF_QUESTIONS[currentQIndex];
+      const q = QUIZ_QUESTIONS[currentQIndex];
       const btnT = document.getElementById('btnTrue');
       const btnF = document.getElementById('btnFalse');
       const chosenBtn = userChoice ? btnT : btnF;
@@ -1233,7 +1345,7 @@
 
       btnT.disabled = true; btnF.disabled = true;
       document.getElementById('btnQuizHint').disabled = true;
-      document.getElementById('progressFill').style.width = `${((currentQIndex + 1) / TF_QUESTIONS.length) * 100}%`;
+      document.getElementById('progressFill').style.width = `${((currentQIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`;
 
       const feedback = document.getElementById('quizFeedback');
       if (userChoice === q.answer) {
@@ -1255,13 +1367,45 @@
       }
     }
 
+    function handleMCQAnswer(chosenBtn, isCorrect) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = QUIZ_QUESTIONS[currentQIndex];
+      const allBtns = document.querySelectorAll('#mcqGrid .mcq-btn');
+      allBtns.forEach(b => { b.disabled = true; });
+      document.getElementById('btnQuizHint').disabled = true;
+      document.getElementById('progressFill').style.width = `${((currentQIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+
+      const feedback = document.getElementById('quizFeedback');
+      if (isCorrect) {
+        correctCount++;
+        chosenBtn.classList.add('correct');
+        feedback.textContent = '✅ Correct! (+2 pts)';
+        feedback.className = 'quiz-feedback ok';
+        playSfxCorrect();
+        updateLiveScoreUI();
+        autoNextTimer = setTimeout(goNextStep, 900);
+      } else {
+        chosenBtn.classList.add('wrong');
+        allBtns.forEach(b => {
+          if (b.dataset.correct === '1') b.classList.add('correct');
+        });
+        feedback.textContent = `❌ Incorrect! (${q.hint})`;
+        feedback.className = 'quiz-feedback err';
+        playSfxWrong();
+        updateLiveScoreUI();
+        document.getElementById('btnNextQuestion').style.display = 'inline-flex';
+      }
+    }
+
     document.getElementById('btnTrue').addEventListener('click', () => handleTFAnswer(true));
     document.getElementById('btnFalse').addEventListener('click', () => handleTFAnswer(false));
     document.getElementById('btnNextQuestion').addEventListener('click', goNextStep);
 
     document.getElementById('btnQuizHint').addEventListener('click', () => {
       if (answeredCurrent) return;
-      const q = TF_QUESTIONS[currentQIndex];
+      const q = QUIZ_QUESTIONS[currentQIndex];
       if (!hintedItems.has(q.id)) {
         hintedItems.add(q.id);
         updateLiveScoreUI();
