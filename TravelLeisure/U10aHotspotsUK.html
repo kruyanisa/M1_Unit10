@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.1 Unit 10a: Hotspots in the UK</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+  <style>
+    :root {
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --royal: #2563eb;
+      --crimson: #dc2626;
+      --crimson-dark: #991b1b;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --paper: #faf8f5;
+      --card: #ffffff;
+      --mint: #10b981;
+      --mint-dark: #059669;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius-lg: 20px;
+      --shadow-card: 0 12px 28px rgba(30, 58, 138, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top right, #dbeafe 0%, var(--paper) 45%, #fef2f2 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 48px;
+    }
+
+    /* Profile Bar */
+    .profile-bar {
+      position: sticky; top: 0; z-index: 60;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(30, 58, 138, 0.12);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .profile-bar.visible { display: flex; }
+
+    .student-badge { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .student-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--crimson));
+      color: #fff; display: grid; place-items: center;
+      font-family: 'Fredoka', sans-serif; font-weight: 700; flex-shrink: 0;
+    }
+    .student-meta { font-size: 0.85rem; line-height: 1.25; overflow: hidden; }
+    .student-meta strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .student-meta span { color: var(--muted); font-size: 0.78rem; }
+
+    .btn-switch {
+      border: none; background: #fee2e2; color: var(--crimson-dark);
+      font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-switch:hover { background: #fecaca; }
+
+    .app-wrap { max-width: 960px; margin: 0 auto; padding: 18px 14px 36px; }
+
+    /* Hero */
+    .hero { text-align: center; margin-bottom: 18px; }
+    .unit-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      color: #fff; font-family: 'Fredoka', sans-serif; font-size: 0.82rem;
+      letter-spacing: 0.6px; padding: 6px 16px; border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25); margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.75rem, 5vw, 2.6rem);
+      color: var(--navy-dark); line-height: 1.15; margin-bottom: 4px;
+    }
+    .hero h1 span { color: var(--crimson); }
+    .hero p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Main Mode Tabs */
+    .mode-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      max-width: 500px; margin: 0 auto 20px;
+    }
+    .tab-btn {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.96rem; font-weight: 600;
+      padding: 12px 14px; border-radius: 15px; border: 2px solid var(--border);
+      background: #fff; color: var(--muted); cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e1; transition: all 0.14s ease;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .tab-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .tab-btn.active {
+      background: var(--navy); border-color: var(--navy); color: #fff;
+      box-shadow: 0 4px 0 var(--navy-dark);
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Destination Selector Pills */
+    .dest-nav {
+      display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px;
+      scrollbar-width: thin; justify-content: flex-start;
+    }
+    @media (min-width: 720px) { .dest-nav { justify-content: center; } }
+
+    .dest-pill {
+      flex-shrink: 0; border: 2px solid #cbd5e1; background: #fff; color: var(--ink);
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.88rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer;
+      transition: all 0.15s ease; display: flex; align-items: center; gap: 6px;
+    }
+    .dest-pill.active {
+      background: var(--crimson); border-color: var(--crimson); color: #fff;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+    }
+
+    /* ================= VIDEO STAGE & OVERLAY SUBTITLES ================= */
+    .stage-card {
+      background: var(--card); border-radius: var(--radius-lg);
+      padding: 14px; box-shadow: var(--shadow-card);
+      border: 2px solid rgba(30, 58, 138, 0.12); margin-bottom: 18px;
+    }
+
+    .video-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #020617; border-radius: 14px; overflow: hidden;
+    }
+    #ytPlayerWrap, #ytPlayerWrap iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: none;
+    }
+
+    /* Pseudo-fullscreen fallback for mobile iOS/Android */
+    .video-stage.pseudo-fs {
+      position: fixed !important; inset: 0 !important; width: 100vw !important;
+      height: 100vh !important; aspect-ratio: auto !important;
+      z-index: 9990 !important; border-radius: 0 !important;
+    }
+    .video-stage:fullscreen, .video-stage:-webkit-full-screen {
+      width: 100vw !important; height: 100vh !important;
+      aspect-ratio: auto !important; border-radius: 0 !important;
+    }
+
+    /* Floating Fullscreen Control Bar (STRICTLY HIDDEN OUTSIDE FULLSCREEN) */
+    .fs-controls {
+      display: none;
+      position: absolute; top: 14px; right: 14px; z-index: 30;
+      align-items: center; gap: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 7px 10px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .video-stage.is-fs .fs-controls { display: flex; }
+
+    .fs-btn {
+      border: none; background: rgba(255, 255, 255, 0.14); color: #fff;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      transition: background 0.15s ease; white-space: nowrap;
+    }
+    .fs-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .fs-btn.exit { background: rgba(220, 38, 38, 0.85); }
+    .fs-btn.exit:hover { background: #dc2626; }
+
+    /* Overlay Subtitle Box */
+    .sub-overlay {
+      position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%);
+      width: min(94%, 780px); z-index: 20;
+      text-align: center; pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .sub-overlay.hidden { opacity: 0; pointer-events: none; }
+    .video-stage.is-fs .sub-overlay { bottom: 56px; width: min(92%, 900px); }
+
+    .sub-pill {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(6px);
+      color: #f8fafc;
+      padding: 9px 16px; border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: clamp(0.95rem, 2.3vw, 1.32rem);
+      line-height: 1.45; font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      pointer-events: auto;
+    }
+    .video-stage.is-fs .sub-pill {
+      font-size: clamp(1.15rem, 2.8vw, 1.75rem);
+      padding: 12px 22px;
+    }
+
+    .sub-word {
+      display: inline-block; padding: 1px 4px; margin: 0 1px;
+      border-radius: 6px;
+      transition: background-color 0.04s ease, color 0.04s ease, transform 0.04s ease;
+    }
+    .sub-word.active {
+      background: #fbbf24; color: #0f172a; font-weight: 700; transform: scale(1.05);
+    }
+    .sub-word.vocab-link {
+      text-decoration: underline dotted #38bdf8 2px;
+      text-underline-offset: 4px; cursor: pointer;
+    }
+    .sub-word.vocab-link:hover { background: rgba(56, 189, 248, 0.35); }
+    .sub-word.active.vocab-link {
+      text-decoration-color: #0f172a;
+    }
+
+    /* Stage Controls Below Video */
+    .stage-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-top: 12px;
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn-3d {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-weight: 600; font-size: 0.92rem;
+      padding: 10px 18px; border-radius: 13px; border: none; cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+    }
+    .btn-3d.navy { background: var(--navy); color: #fff; box-shadow: 0 4px 0 var(--navy-dark); }
+    .btn-3d.navy:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--navy-dark); }
+    .btn-3d.crimson { background: var(--crimson); color: #fff; box-shadow: 0 4px 0 var(--crimson-dark); }
+    .btn-3d.crimson:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--crimson-dark); }
+    .btn-3d.gold { background: var(--gold); color: #451a03; box-shadow: 0 4px 0 var(--gold-dark); }
+    .btn-3d.gold:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--gold-dark); }
+    .btn-3d.ghost { background: #f1f5f9; color: var(--ink); box-shadow: 0 4px 0 #cbd5e1; }
+    .btn-3d.ghost:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .btn-3d:disabled { background: #cbd5e1 !important; color: #64748b !important; box-shadow: 0 3px 0 #94a3b8 !important; cursor: not-allowed; }
+
+    .tap-vocab-note {
+      font-size: 0.8rem; color: var(--muted); margin-top: 8px; text-align: center;
+    }
+
+    /* Q&A Card + Full Transcript */
+    .info-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+    .qa-card, .vocab-bank-card {
+      background: #fff; border-radius: var(--radius-lg); padding: 18px;
+      box-shadow: var(--shadow-card); border: 2px solid rgba(30, 58, 138, 0.1);
+    }
+    .section-label {
+      font-family: 'Fredoka', sans-serif; font-size: 0.82rem; letter-spacing: 0.5px;
+      color: var(--crimson); text-transform: uppercase; margin-bottom: 6px;
+    }
+    .qa-question { font-size: 1.05rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 10px; }
+    .qa-answer {
+      display: none; background: #eff6ff; border-left: 4px solid var(--royal);
+      padding: 10px 14px; border-radius: 10px; font-size: 0.95rem; color: var(--ink);
+      margin-bottom: 12px; line-height: 1.45;
+    }
+    .qa-answer.show { display: block; animation: fadeIn 0.2s ease; }
+
+    /* Vocabulary Bank */
+    .vocab-bank-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .vocab-bank-body { display: none; margin-top: 14px; }
+    .vocab-bank-body.open { display: block; animation: fadeIn 0.25s ease; }
+
+    .vocab-cat-title {
+      font-family: 'Fredoka', sans-serif; font-size: 0.92rem; color: var(--navy);
+      margin: 12px 0 6px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 4px;
+    }
+    .vocab-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+    .v-chip {
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px;
+      padding: 8px 12px; font-size: 0.86rem; display: flex; flex-direction: column; gap: 2px;
+    }
+    .v-chip strong { color: var(--navy-dark); font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.94rem; }
+    .v-chip span { color: var(--muted); font-size: 0.82rem; }
+
+    /* ================= FULLSCREEN-SAFE VOCAB POPOVER ================= */
+    #vocab-popover {
+      position: fixed; z-index: 99999; display: none;
+      width: min(290px, 88vw);
+      background: #ffffff; color: var(--ink);
+      border-radius: 16px; padding: 14px 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
+      border: 2px solid var(--navy);
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+    }
+    #vocab-popover.open { display: block; animation: fadeIn 0.16s ease; }
+    .pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .pop-word { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; color: var(--navy); }
+    .pop-pos { font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: var(--navy); padding: 2px 8px; border-radius: 999px; }
+    .pop-thai { font-size: 0.98rem; font-weight: 600; color: var(--ink); margin: 4px 0 10px; }
+    .pop-actions { display: flex; gap: 8px; }
+    .pop-btn {
+      flex: 1; border: none; border-radius: 10px; padding: 7px 10px;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .pop-btn.speak { background: #e0f2fe; color: #0369a1; }
+    .pop-btn.close { background: var(--navy); color: #fff; }
+
+    /* ================= TRUE OR FALSE QUIZ ================= */
+    .quiz-card {
+      max-width: 650px; margin: 0 auto; background: #fff;
+      border-radius: var(--radius-lg); padding: 22px 18px;
+      box-shadow: var(--shadow-card); border: 2px solid rgba(30, 58, 138, 0.12);
+    }
+    .quiz-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .q-counter { font-family: 'Fredoka', sans-serif; font-size: 1rem; color: var(--navy); background: #dbeafe; padding: 6px 14px; border-radius: 999px; }
+    .q-stats { display: flex; gap: 8px; font-size: 0.85rem; font-weight: 600; }
+    .stat-pill { padding: 5px 12px; border-radius: 999px; background: #dcfce7; color: var(--mint-dark); }
+    .stat-pill.penalty { background: #fef3c7; color: var(--gold-dark); }
+
+    .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--royal), var(--crimson)); transition: width 0.3s ease; }
+
+    .tf-statement-box {
+      background: #f8fafc; border: 2px solid #dbeafe; border-radius: 16px;
+      padding: 22px 18px; text-align: center; margin-bottom: 16px;
+    }
+    .tf-place-badge {
+      display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.78rem;
+      background: var(--navy); color: #fff; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .tf-statement {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.15rem, 3.2vw, 1.45rem);
+      color: var(--ink); line-height: 1.4;
+    }
+
+    .quiz-tools { display: flex; justify-content: center; margin-bottom: 14px; }
+    .hint-box {
+      display: none; text-align: center; background: #fffbeb; border: 1.5px solid #fcd34d;
+      color: #92400e; padding: 10px 14px; border-radius: 12px; font-size: 0.92rem; margin-bottom: 14px;
+    }
+    .hint-box.show { display: block; animation: fadeIn 0.2s ease; }
+
+    .tf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .tf-btn {
+      font-family: 'Fredoka', sans-serif; font-size: 1.25rem; font-weight: 700;
+      padding: 18px 14px; border-radius: 16px; border: 2px solid #cbd5e1;
+      background: #fff; color: var(--ink); cursor: pointer;
+      box-shadow: 0 5px 0 #cbd5e1; transition: all 0.14s ease;
+    }
+    .tf-btn:hover:not(:disabled) { border-color: var(--navy); background: #eff6ff; }
+    .tf-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #cbd5e1; }
+    .tf-btn.correct { background: var(--mint) !important; border-color: var(--mint-dark) !important; color: #fff !important; box-shadow: 0 5px 0 var(--mint-dark) !important; }
+    .tf-btn.wrong { background: var(--crimson) !important; border-color: var(--crimson-dark) !important; color: #fff !important; box-shadow: 0 5px 0 var(--crimson-dark) !important; }
+    .tf-btn:disabled { cursor: default; }
+
+    .quiz-feedback { min-height: 28px; text-align: center; font-weight: 600; font-size: 0.96rem; margin-bottom: 14px; }
+    .quiz-feedback.ok { color: var(--mint-dark); }
+    .quiz-feedback.err { color: var(--crimson-dark); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 120; background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    .modal-card {
+      width: 100%; max-width: 430px; background: #fff; border-radius: 22px;
+      padding: 26px 22px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28); border: 2px solid #dbeafe;
+    }
+    .modal-tag { display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.78rem; background: #dbeafe; color: var(--navy); padding: 5px 12px; border-radius: 999px; margin-bottom: 8px; }
+    .modal-title { font-family: 'Fredoka', sans-serif; font-size: 1.6rem; color: var(--ink); margin-bottom: 6px; }
+    .modal-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input {
+      width: 100%; padding: 11px 14px; border-radius: 13px; border: 2px solid var(--border);
+      font-family: 'Prompt', sans-serif; font-size: 0.95rem; outline: none;
+    }
+    .form-group input:focus { border-color: var(--navy); box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.12); }
+    .form-error { color: var(--crimson-dark); font-size: 0.84rem; font-weight: 500; min-height: 20px; margin-bottom: 10px; }
+
+    .score-circle {
+      width: 114px; height: 114px; margin: 8px auto 16px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--crimson)); color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.28);
+    }
+    .score-circle .big { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; line-height: 1; }
+    .score-circle .small { font-size: 0.82rem; opacity: 0.92; }
+
+    .breakdown-box { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.9rem; }
+    .breakdown-row { display: flex; justify-content: space-between; padding: 4px 0; }
+    .breakdown-row.total { border-top: 1.5px dashed #cbd5e1; margin-top: 6px; padding-top: 8px; font-weight: 700; color: var(--navy); font-size: 1rem; }
+
+    .save-status { text-align: center; font-size: 0.86rem; font-weight: 600; padding: 9px; border-radius: 11px; margin-bottom: 16px; background: #fef3c7; color: #92400e; }
+    .save-status.success { background: #dcfce7; color: #166534; }
+    .save-status.error { background: #fee2e2; color: #991b1b; }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions .btn-3d { flex: 1; }
+  </style>
+</head>
+<body>
+  <!-- Student Profile Bar -->
+  <header id="profileBar" class="profile-bar">
+    <div class="student-badge">
+      <div id="studentAvatar" class="student-avatar">S</div>
+      <div class="student-meta">
+        <strong id="displayStudentName">Student Name</strong>
+        <span id="displayStudentInfo">Room • ID</span>
+      </div>
+    </div>
+    <button id="btnSwitchAccount" class="btn-switch" type="button">Switch Account</button>
+  </header>
+
+  <main class="app-wrap">
+    <section class="hero">
+      <div class="unit-pill">🇬🇧 M.1 UNIT 10a • TRAVEL AND LEISURE</div>
+      <h1>Hotspots in the <span>UK</span></h1>
+      <p>Watch, listen with interactive subtitles, and test your reading comprehension</p>
+    </section>
+
+    <nav class="mode-tabs" aria-label="Lesson Tabs">
+      <button id="tabWatch" class="tab-btn active" type="button">🎬 Watch &amp; Read</button>
+      <button id="tabQuiz" class="tab-btn" type="button">✅ True or False (10 pts)</button>
+    </nav>
+
+    <!-- TAB 1: WATCH & READ -->
+    <section id="watchSection" class="view-section active">
+      <div id="destNav" class="dest-nav"></div>
+
+      <div class="stage-card">
+        <div id="videoStage" class="video-stage">
+          <div id="ytPlayerWrap"><div id="ytPlayer"></div></div>
+
+          <!-- Floating Controls (Visible ONLY in Fullscreen) -->
+          <div class="fs-controls">
+            <button id="fsPrevBtn" class="fs-btn" type="button">⏮️</button>
+            <button id="fsPlayBtn" class="fs-btn" type="button">▶️ Play</button>
+            <button id="fsNextBtn" class="fs-btn" type="button">⏭️</button>
+            <button id="fsExitBtn" class="fs-btn exit" type="button">✕ Exit (Esc)</button>
+          </div>
+
+          <!-- Overlay Word-by-Word Subtitles -->
+          <div id="subOverlay" class="sub-overlay">
+            <div id="subPill" class="sub-pill">Press Play to start watching...</div>
+          </div>
+        </div>
+
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <button id="btnPrevDest" class="btn-3d ghost" type="button">⏮️ Prev</button>
+            <button id="btnPlayPause" class="btn-3d crimson" type="button">▶️ Play</button>
+            <button id="btnNextDest" class="btn-3d ghost" type="button">Next ⏭️</button>
+          </div>
+          <div class="toolbar-group">
+            <button id="btnToggleCC" class="btn-3d navy" type="button">CC: ON</button>
+            <button id="btnFullscreen" class="btn-3d gold" type="button">⛶ Fullscreen</button>
+          </div>
+        </div>
+        <div class="tap-vocab-note">💡 Tip: Tap any <u>underlined word</u> in the subtitle to pause and see its Thai meaning.</div>
+      </div>
+
+      <div class="info-grid">
+        <!-- Q&A Focus for Current Place -->
+        <div class="qa-card">
+          <div id="qaPlaceTag" class="section-label">SCOTLAND • READING CHECK</div>
+          <div id="qaQuestion" class="qa-question"></div>
+          <div id="qaAnswer" class="qa-answer"></div>
+          <button id="btnToggleQA" class="btn-3d navy" type="button">Show Answer</button>
+        </div>
+
+        <!-- Complete Vocabulary Bank (33 Words) -->
+        <div class="vocab-bank-card">
+          <div class="vocab-bank-header">
+            <div>
+              <div class="section-label" style="margin-bottom:2px;">UNIT 10a VOCABULARY BANK</div>
+              <strong style="font-size:1rem;">33 Key Words &amp; Phrases</strong>
+            </div>
+            <button id="btnToggleVocabBank" class="btn-3d ghost" type="button">Show Vocabulary</button>
+          </div>
+          <div id="vocabBankBody" class="vocab-bank-body"></div>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <button id="btnGoQuiz" class="btn-3d crimson" type="button" style="padding:14px 28px; font-size:1rem;">
+          Start True or False Quiz (10 pts) →
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: TRUE OR FALSE QUIZ -->
+    <section id="quizSection" class="view-section">
+      <div class="quiz-card">
+        <div class="quiz-topbar">
+          <div id="qCounter" class="q-counter">Question 1 / 5</div>
+          <div class="q-stats">
+            <span id="liveScorePill" class="stat-pill">Score: 0/10</span>
+            <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div class="tf-statement-box">
+          <span id="tfPlaceBadge" class="tf-place-badge">SCOTLAND</span>
+          <div id="tfStatement" class="tf-statement"></div>
+        </div>
+
+        <div class="quiz-tools">
+          <button id="btnQuizHint" class="btn-3d gold" type="button">💡 Hint (-1 pt)</button>
+        </div>
+
+        <div id="hintBox" class="hint-box"></div>
+
+        <div class="tf-grid">
+          <button id="btnTrue" class="tf-btn" type="button">✅ TRUE (T)</button>
+          <button id="btnFalse" class="tf-btn" type="button">❌ FALSE (F)</button>
+        </div>
+
+        <div id="quizFeedback" class="quiz-feedback"></div>
+
+        <button id="btnNextQuestion" class="btn-3d crimson" type="button" style="display:none; width:100%;">
+          Next Question →
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- VOCABULARY POPOVER (Dynamically moved into fullscreen element when active) -->
+  <div id="vocab-popover" role="dialog" aria-label="Vocabulary Meaning">
+    <div class="pop-head">
+      <strong id="popWord" class="pop-word">word</strong>
+      <span id="popPos" class="pop-pos">n</span>
+    </div>
+    <div id="popThai" class="pop-thai">ความหมาย</div>
+    <div class="pop-actions">
+      <button id="popSpeakBtn" class="pop-btn speak" type="button">🔊 Pronounce</button>
+      <button id="popCloseBtn" class="pop-btn close" type="button">Close</button>
+    </div>
+  </div>
+
+  <!-- ENGLISH-ONLY LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+    <div class="modal-card">
+      <span class="modal-tag">M.1 • UNIT 10a READING</span>
+      <h2 id="loginHeading" class="modal-title">Student Check-In</h2>
+      <p class="modal-sub">Enter your details to watch Hotspots in the UK and save your quiz score.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="inputFullName">Full Name</label>
+          <input id="inputFullName" type="text" placeholder="e.g. Somchai Jaidee" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="inputRoom">Class / Room</label>
+          <input id="inputRoom" type="text" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="inputStudentId">Student ID (5 digits)</label>
+          <input id="inputStudentId" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div id="loginError" class="form-error"></div>
+        <button type="submit" class="btn-3d navy" style="width:100%;">Start Lesson →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCORE MODAL -->
+  <div id="scoreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoreHeading">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag">QUIZ COMPLETED</span>
+      <h2 id="scoreHeading" class="modal-title">Well Done! 🎉</h2>
+
+      <div class="score-circle">
+        <div id="finalNetScore" class="big">0</div>
+        <div id="finalMaxScore" class="small">out of 10</div>
+      </div>
+
+      <div class="breakdown-box">
+        <div class="breakdown-row">
+          <span>Correct (<span id="correctCountText">0</span>/5 × 2 pts)</span>
+          <strong id="rawScoreText">0</strong>
+        </div>
+        <div class="breakdown-row" style="color:#b45309;">
+          <span>Hint Penalty (<span id="hintCountText">0</span> × -1 pt)</span>
+          <strong id="penaltyScoreText">-0</strong>
+        </div>
+        <div class="breakdown-row total">
+          <span>Final Score</span>
+          <span id="netScoreText">0 / 10</span>
+        </div>
+      </div>
+
+      <div id="saveStatus" class="save-status">⏳ Saving score to Google Sheets...</div>
+
+      <div class="modal-actions">
+        <button id="btnPlayAgain" class="btn-3d crimson" type="button" disabled>Play Again</button>
+        <button id="btnBackWatch" class="btn-3d navy" type="button">Watch Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. LESSON DATA, EXACT TIMESTAMPS & VOCABULARY
+       ===================================================================== */
+    const LESSON_NAME = 'ม.1 Unit 10a Travel and leisure Reading Hotspots in the UK';
+    const STORAGE_KEY = 'kruyanisa_student_profile';
+    const POINTS_PER_ITEM = 2;
+
+    const DESTINATIONS = [
+      {
+        id: 'scotland',
+        label: '1. Scotland',
+        videoId: 'accGFrI_Nd8',
+        question: 'What can you see in Scotland?',
+        answer: 'You can see whales and dolphins.',
+        segments: [
+          { start: 0.091, end: 1.753, words: [{w:'Hot',s:0.091,e:0.291},{w:'spots',s:0.351,e:0.712},{w:'in',s:0.872,e:0.932},{w:'the',s:0.972,e:1.052},{w:'UK.',s:1.312,e:1.753}] },
+          { start: 2.433, end: 3.574, words: [{w:"It's",s:2.433,e:2.573},{w:'almost',s:2.673,e:2.994},{w:'summertime.',s:3.034,e:3.574}] },
+          { start: 4.015, end: 5.776, words: [{w:'Any',s:4.015,e:4.195},{w:'plans',s:4.275,e:4.755},{w:'for',s:4.815,e:4.915},{w:'this',s:4.935,e:5.075},{w:"year's",s:5.116,e:5.356},{w:'holiday?',s:5.396,e:5.776}] },
+          { start: 6.477, end: 8.238, words: [{w:'How',s:6.477,e:6.697},{w:'about',s:6.777,e:7.137},{w:'the',s:7.358,e:7.498},{w:'UK?',s:7.738,e:8.238}] },
+          { start: 9.58, end: 10.24, words: [{w:'Scotland.',s:9.58,e:10.24}] },
+          { start: 11.181, end: 12.422, words: [{w:"They're",s:11.181,e:11.401},{w:'not',s:11.421,e:11.521},{w:'going',s:11.561,e:11.761},{w:'to',s:11.802,e:11.842},{w:'come',s:11.882,e:12.062},{w:'to',s:12.102,e:12.182},{w:'you.',s:12.222,e:12.422}] },
+          { start: 12.923, end: 17.567, words: [{w:'So',s:12.923,e:13.123},{w:'why',s:13.383,e:13.603},{w:'not',s:13.683,e:13.803},{w:'join',s:13.903,e:14.164},{w:'us',s:14.244,e:14.344},{w:'on',s:14.524,e:14.604},{w:'a',s:14.644,e:14.664},{w:'whale',s:14.824,e:15.245},{w:'and',s:15.345,e:15.425},{w:'dolphin',s:15.565,e:16.005},{w:'watching',s:16.045,e:16.406},{w:'trip',s:16.446,e:16.666},{w:'in',s:16.806,e:16.906},{w:'Scotland?',s:17.046,e:17.567}] },
+          { start: 18.588, end: 23.392, words: [{w:'Take',s:18.588,e:18.788},{w:'a',s:18.828,e:18.848},{w:'seat',s:18.908,e:19.148},{w:'aboard',s:19.248,e:19.508},{w:'a',s:19.548,e:19.588},{w:'boat',s:19.628,e:19.869},{w:'and',s:20.229,e:20.329},{w:'come',s:20.449,e:20.629},{w:'and',s:20.689,e:20.79},{w:'see',s:20.87,e:21.11},{w:'these',s:21.17,e:21.37},{w:'beautiful',s:21.51,e:22.251},{w:'creatures',s:22.331,e:22.731},{w:'at',s:22.891,e:22.971},{w:'play.',s:23.052,e:23.392}] }
+        ]
+      },
+      {
+        id: 'newquay',
+        label: '2. Newquay',
+        videoId: 'wMOXPY0lzuo',
+        question: 'Is it warm in Newquay?',
+        answer: "No, it isn't. It's going to be cold, so bring a wetsuit!",
+        segments: [
+          { start: 0.616, end: 1.177, words: [{w:'Newquay.',s:0.616,e:1.177}] },
+          { start: 2.098, end: 4.5, words: [{w:'Are',s:2.098,e:2.198},{w:'you',s:2.238,e:2.378},{w:'going',s:2.418,e:2.638},{w:'to',s:2.678,e:2.738},{w:'try',s:2.798,e:3.039},{w:'anything',s:3.099,e:3.439},{w:'new',s:3.459,e:3.879},{w:'this',s:4.0,e:4.16},{w:'summer?',s:4.2,e:4.5}] },
+          { start: 5.141, end: 9.725, words: [{w:'Well,',s:5.141,e:5.321},{w:'how',s:5.761,e:5.961},{w:'about',s:6.042,e:6.362},{w:'Newquay,',s:6.962,e:7.443},{w:'the',s:7.863,e:7.983},{w:'surfing',s:8.084,e:8.524},{w:'capital',s:8.564,e:9.004},{w:'of',s:9.105,e:9.165},{w:'England?',s:9.345,e:9.725}] },
+          { start: 10.406, end: 13.329, words: [{w:'Have',s:10.406,e:10.586},{w:'fun',s:10.646,e:10.926},{w:'and',s:11.187,e:11.287},{w:'make',s:11.347,e:11.527},{w:'new',s:11.627,e:11.787},{w:'friends',s:11.867,e:12.268},{w:'riding',s:12.428,e:12.788},{w:'the',s:12.828,e:12.908},{w:'waves.',s:12.928,e:13.329}] },
+          { start: 13.849, end: 14.55, words: [{w:"You'll",s:13.849,e:14.149},{w:'love',s:14.21,e:14.41},{w:'it.',s:14.47,e:14.55}] },
+          { start: 15.11, end: 16.252, words: [{w:'But',s:15.11,e:15.251},{w:'bring',s:15.531,e:15.711},{w:'a',s:15.751,e:15.791},{w:'wet',s:15.811,e:15.971},{w:'suit.',s:16.011,e:16.252}] },
+          { start: 16.612, end: 17.533, words: [{w:"It's",s:16.612,e:16.732},{w:'going',s:16.772,e:16.972},{w:'to',s:17.012,e:17.052},{w:'be',s:17.092,e:17.172},{w:'cold.',s:17.212,e:17.533}] }
+        ]
+      },
+      {
+        id: 'oxford',
+        label: '3. Oxford',
+        videoId: 'ny4_F2BnKfE',
+        question: 'What activities can you do in Oxford?',
+        answer: 'You can enjoy a walk through the streets and have tea in one of the many cafés. Sporty types can hire a bike or travel along the River Isis.',
+        segments: [
+          { start: 0.975, end: 1.375, words: [{w:'Oxford.',s:0.975,e:1.375}] },
+          { start: 2.036, end: 7.599, words: [{w:'Those',s:2.036,e:2.316},{w:'of',s:2.356,e:2.416},{w:'you',s:2.476,e:2.636},{w:'who',s:2.716,e:2.856},{w:'choose',s:2.956,e:3.276},{w:'the',s:3.336,e:3.436},{w:'charming',s:3.617,e:4.117},{w:'town',s:4.177,e:4.457},{w:'of',s:4.497,e:4.557},{w:'Oxford',s:4.657,e:5.037},{w:'are',s:5.277,e:5.377},{w:'going',s:5.438,e:5.678},{w:'to',s:5.738,e:5.838},{w:'have',s:5.878,e:6.118},{w:'the',s:6.178,e:6.298},{w:'time',s:6.498,e:6.878},{w:'of',s:6.938,e:6.998},{w:'your',s:7.038,e:7.239},{w:'life.',s:7.359,e:7.599}] },
+          { start: 8.559, end: 13.282, words: [{w:'Enjoy',s:8.559,e:8.899},{w:'a',s:8.959,e:8.979},{w:'walk',s:9.08,e:9.4},{w:'through',s:9.46,e:9.66},{w:'the',s:9.68,e:9.76},{w:'streets',s:9.82,e:10.24},{w:'and',s:10.48,e:10.58},{w:'have',s:10.64,e:10.78},{w:'afternoon',s:10.961,e:11.381},{w:'tea',s:11.441,e:11.741},{w:'in',s:11.981,e:12.041},{w:'one',s:12.101,e:12.181},{w:'of',s:12.201,e:12.261},{w:'the',s:12.301,e:12.361},{w:'many',s:12.481,e:12.722},{w:'cafés.',s:12.782,e:13.282}] },
+          { start: 14.242, end: 18.785, words: [{w:'Sporty',s:14.242,e:14.603},{w:'types',s:14.643,e:14.963},{w:'can',s:15.063,e:15.363},{w:'hire',s:15.523,e:15.843},{w:'a',s:15.883,e:15.923},{w:'bike',s:15.963,e:16.223},{w:'or',s:16.564,e:16.644},{w:'go',s:16.704,e:16.844},{w:'punting',s:17.024,e:17.564},{w:'on',s:17.804,e:17.884},{w:'the',s:17.924,e:18.004},{w:'River',s:18.085,e:18.325},{w:'Isis.',s:18.485,e:18.785}] }
+        ]
+      },
+      {
+        id: 'camden',
+        label: '4. Camden Market',
+        videoId: '9VswGwe1Hqk',
+        question: 'What can you find in Camden Market?',
+        answer: 'You can find everything from trendy clothes and souvenirs to antiques as well as cafés and restaurants.',
+        segments: [
+          { start: 0.763, end: 1.844, words: [{w:'Camden',s:0.763,e:1.264},{w:'Market.',s:1.364,e:1.844}] },
+          { start: 2.505, end: 5.309, words: [{w:'Camden',s:2.505,e:2.906},{w:'Market',s:2.946,e:3.286},{w:'is',s:3.366,e:3.426},{w:'one',s:3.506,e:3.607},{w:'of',s:3.627,e:3.687},{w:"London's",s:3.767,e:4.167},{w:'top',s:4.307,e:4.648},{w:'attractions.',s:4.748,e:5.309}] },
+          { start: 5.809, end: 11.817, words: [{w:'It',s:5.809,e:5.889},{w:'first',s:5.99,e:6.27},{w:'opened',s:6.35,e:6.61},{w:'in',s:6.71,e:6.791},{w:'1975',s:6.971,e:8.092},{w:'and',s:8.433,e:8.533},{w:'attracts',s:8.573,e:9.053},{w:'about',s:9.093,e:9.314},{w:'150,000',s:9.334,e:11.076},{w:'people',s:11.136,e:11.436},{w:'a',s:11.496,e:11.536},{w:'week.',s:11.576,e:11.817}] },
+          { start: 12.498, end: 18.265, words: [{w:"It's",s:12.498,e:12.598},{w:'got',s:12.618,e:12.758},{w:'everything',s:12.978,e:13.419},{w:'from',s:13.459,e:13.599},{w:'trendy',s:13.919,e:14.24},{w:'clothes',s:14.28,e:14.7},{w:'and',s:14.76,e:14.861},{w:'souvenirs',s:14.941,e:15.541},{w:'to',s:15.782,e:15.862},{w:'antiques,',s:16.022,e:16.503},{w:'as',s:16.863,e:16.923},{w:'well',s:16.963,e:17.103},{w:'as',s:17.143,e:17.224},{w:'cafés',s:17.264,e:17.644},{w:'and',s:17.684,e:17.764},{w:'restaurants.',s:17.804,e:18.265}] }
+        ]
+      },
+      {
+        id: 'buckingham',
+        label: '5. Buckingham Palace',
+        videoId: 'g48OkhWXalc',
+        question: 'What is there to see in Buckingham Palace?',
+        answer: 'You can see some of the finest furniture, art and treasures in the world.',
+        segments: [
+          { start: 1.198, end: 2.338, words: [{w:'Buckingham',s:1.198,e:1.738},{w:'Palace.',s:1.838,e:2.338}] },
+          { start: 3.039, end: 7.32, words: [{w:'Buckingham',s:3.039,e:3.459},{w:'Palace',s:3.479,e:3.879},{w:'is',s:4.039,e:4.139},{w:'probably',s:4.379,e:4.919},{w:'one',s:5.059,e:5.159},{w:'of',s:5.199,e:5.259},{w:"London's",s:5.339,e:5.719},{w:'most',s:5.779,e:5.979},{w:'famous',s:6.239,e:6.64},{w:'landmarks.',s:6.7,e:7.32}] },
+          { start: 7.96, end: 14.862, words: [{w:'If',s:7.96,e:8.02},{w:'you',s:8.06,e:8.18},{w:'visit',s:8.22,e:8.5},{w:'during',s:8.56,e:8.84},{w:'August',s:9.06,e:9.44},{w:'and',s:9.5,e:9.56},{w:'September,',s:9.62,e:10.201},{w:'you',s:10.561,e:10.661},{w:'can',s:10.701,e:10.821},{w:'go',s:10.901,e:11.061},{w:'inside',s:11.141,e:11.861},{w:'and',s:11.981,e:12.081},{w:'have',s:12.181,e:12.341},{w:'a',s:12.361,e:12.401},{w:'look',s:12.421,e:12.601},{w:'around,',s:12.621,e:13.021},{w:'as',s:13.401,e:13.482},{w:'the',s:13.522,e:13.602},{w:'Queen',s:13.642,e:13.902},{w:'is',s:13.942,e:14.002},{w:'away',s:14.042,e:14.222},{w:'in',s:14.262,e:14.342},{w:'Scotland.',s:14.402,e:14.862}] },
+          { start: 15.662, end: 23.784, words: [{w:'If',s:15.662,e:15.742},{w:'you',s:15.802,e:15.962},{w:'get',s:16.002,e:16.142},{w:'the',s:16.182,e:16.262},{w:'chance',s:16.302,e:16.582},{w:'to',s:16.622,e:16.702},{w:'tour',s:16.782,e:17.063},{w:'the',s:17.103,e:17.183},{w:'palace,',s:17.223,e:17.603},{w:'you',s:17.963,e:18.203},{w:'are',s:18.303,e:18.403},{w:'going',s:18.423,e:18.643},{w:'to',s:18.663,e:18.743},{w:'see',s:18.783,e:18.983},{w:'some',s:19.103,e:19.323},{w:'of',s:19.403,e:19.483},{w:'the',s:19.523,e:19.623},{w:'finest',s:19.903,e:20.363},{w:'furniture,',s:20.584,e:21.244},{w:'art',s:21.724,e:21.944},{w:'and',s:22.084,e:22.184},{w:'treasures',s:22.404,e:22.904},{w:'in',s:23.024,e:23.084},{w:'the',s:23.124,e:23.224},{w:'world.',s:23.344,e:23.784}] },
+          { start: 24.245, end: 25.545, words: [{w:'You',s:24.245,e:24.345},{w:"won't",s:24.385,e:24.565},{w:'believe',s:24.625,e:25.005},{w:'your',s:25.025,e:25.185},{w:'eyes!',s:25.385,e:25.545}] }
+        ]
+      }
+    ];
+
+    /* Inline Tappable Subtitle Dictionary */
+    const VOCAB_POPUP_DICT = {
+      spots: { word: 'hotspot', pos: 'n', thai: 'แหล่งท่องเที่ยวยอดนิยม' },
+      whale: { word: 'whale', pos: 'n', thai: 'ปลาวาฬ' },
+      dolphin: { word: 'dolphin', pos: 'n', thai: 'ปลาโลมา' },
+      aboard: { word: 'take a seat aboard a boat', pos: 'phr', thai: 'ขึ้นนั่งบนเรือ' },
+      boat: { word: 'take a seat aboard a boat', pos: 'phr', thai: 'ขึ้นนั่งบนเรือ' },
+      creatures: { word: 'creatures', pos: 'n', thai: 'สิ่งมีชีวิต / สัตว์' },
+      newquay: { word: 'Newquay', pos: 'n', thai: 'เมืองนิวคีย์ (เมืองหลวงแห่งการเล่นเซิร์ฟของอังกฤษ)' },
+      surfing: { word: 'surf / go surfing', pos: 'v / phr', thai: 'เล่นกระดานโต้คลื่น' },
+      friends: { word: 'make new friends', pos: 'phr', thai: 'ทำความรู้จักเพื่อนใหม่' },
+      riding: { word: 'ride the waves', pos: 'phr', thai: 'โต้คลื่น' },
+      waves: { word: 'ride the waves', pos: 'phr', thai: 'โต้คลื่น' },
+      wet: { word: 'wetsuit', pos: 'n', thai: 'ชุดเว็ทสูท (ชุดดำน้ำ/เล่นเซิร์ฟกันหนาว)' },
+      suit: { word: 'wetsuit', pos: 'n', thai: 'ชุดเว็ทสูท (ชุดดำน้ำ/เล่นเซิร์ฟกันหนาว)' },
+      charming: { word: 'charming', pos: 'adj', thai: 'มีเสน่ห์ / น่าหลงใหล' },
+      oxford: { word: 'Oxford', pos: 'n', thai: 'เมืองออกซ์ฟอร์ด' },
+      walk: { word: 'walk through the streets', pos: 'phr', thai: 'เดินเล่นไปตามถนน' },
+      streets: { word: 'walk through the streets', pos: 'phr', thai: 'เดินเล่นไปตามถนน' },
+      sporty: { word: 'sporty', pos: 'adj', thai: 'รักการเล่นกีฬา / กระฉับกระเฉง' },
+      hire: { word: 'hire', pos: 'v', thai: 'เช่า' },
+      punting: { word: 'go punting', pos: 'phr', thai: 'ล่องเรือท้องแบน (ใช้ไม้ถ่อในแม่น้ำ)' },
+      camden: { word: 'Camden Market', pos: 'n', thai: 'ตลาดแคมเดน (ตลาดดังในลอนดอน)' },
+      top: { word: 'top', pos: 'adj', thai: 'ยอดเยี่ยม / อันดับต้นๆ' },
+      attractions: { word: 'attractions', pos: 'n', thai: 'สถานที่ท่องเที่ยวที่น่าสนใจ' },
+      trendy: { word: 'trendy', pos: 'adj', thai: 'ทันสมัย / อินเทรนด์' },
+      souvenirs: { word: 'buy souvenirs', pos: 'n / phr', thai: 'ของที่ระลึก / ซื้อของที่ระลึก' },
+      antiques: { word: 'antique', pos: 'n', thai: 'ของเก่า / ของโบราณ' },
+      probably: { word: 'probably', pos: 'adv', thai: 'อาจจะ / น่าจะ' },
+      landmarks: { word: 'landmark', pos: 'n', thai: 'สถานที่สำคัญที่เป็นจุดเด่น' },
+      tour: { word: 'tour', pos: 'v', thai: 'เที่ยวชม' },
+      finest: { word: 'finest', pos: 'adj', thai: 'ดีที่สุด / ประณีตที่สุด' },
+      treasures: { word: 'treasure', pos: 'n', thai: 'สมบัติล้ำค่า' },
+      believe: { word: "You won't believe your eyes!", pos: 'phr', thai: 'คุณจะไม่อยากเชื่อสายตาตัวเองเลย!' },
+      eyes: { word: "You won't believe your eyes!", pos: 'phr', thai: 'คุณจะไม่อยากเชื่อสายตาตัวเองเลย!' }
+    };
+
+    /* Complete 33-Word Vocabulary Bank from Textbook */
+    const VOCAB_BANK = [
+      {
+        category: 'Holiday activities (phr)',
+        items: [
+          ['buy souvenirs', 'ซื้อของที่ระลึก'], ['eat local dishes', 'กินอาหารท้องถิ่น'],
+          ['go on a boat trip', 'ไปล่องเรือเที่ยว'], ['go sightseeing', 'ไปเที่ยวชมสถานที่'],
+          ['go surfing', 'ไปเล่นกระดานโต้คลื่น'], ['hire a motorbike', 'เช่ารถมอเตอร์ไซค์'],
+          ['make new friends', 'ทำความรู้จักเพื่อนใหม่'], ['visit monuments', 'เยี่ยมชมอนุสาวรีย์'],
+          ['walk through the streets', 'เดินเล่นไปตามถนน']
+        ]
+      },
+      {
+        category: 'Verbs (v)',
+        items: [['hire', 'เช่า'], ['surf', 'เล่นกระดานโต้คลื่น'], ['tour', 'เที่ยวชม']]
+      },
+      {
+        category: 'Nouns (n)',
+        items: [
+          ['antique', 'ของเก่า / ของโบราณ'], ['attractions', 'สถานที่ท่องเที่ยว'],
+          ['Camden Market', 'ตลาดแคมเดน'], ['hotspot', 'แหล่งท่องเที่ยวยอดนิยม'],
+          ['intention', 'ความตั้งใจ / เจตนา'], ['landmark', 'สถานที่สำคัญ'],
+          ['Newquay', 'เมืองนิวคีย์'], ['Oxford', 'เมืองออกซ์ฟอร์ด'],
+          ['treasure', 'สมบัติล้ำค่า'], ['wetsuit', 'ชุดเว็ทสูทกันหนาว']
+        ]
+      },
+      {
+        category: 'Adjectives (adj) & Adverbs (adv)',
+        items: [
+          ['charming (adj)', 'มีเสน่ห์'], ['finest (adj)', 'ดีที่สุด / ประณีตที่สุด'],
+          ['sporty (adj)', 'รักการเล่นกีฬา'], ['top (adj)', 'ยอดเยี่ยม / อันดับต้นๆ'],
+          ['trendy (adj)', 'ทันสมัย'], ['probably (adv)', 'อาจจะ / น่าจะ']
+        ]
+      },
+      {
+        category: 'Phrases (phr)',
+        items: [
+          ['go punting', 'ล่องเรือท้องแบน (ถ่อเรือ)'], ['ride the waves', 'โต้คลื่น'],
+          ['take a seat aboard a boat', 'ขึ้นนั่งบนเรือ'], ['travel abroad', 'เดินทางไปต่างประเทศ'],
+          ["You won't believe your eyes!", 'คุณจะไม่อยากเชื่อสายตาตัวเองเลย!']
+        ]
+      }
+    ];
+
+    /* True or False Quiz (5 Items x 2 pts = 10 pts) */
+    const TF_QUESTIONS = [
+      {
+        id: 'q1',
+        place: 'SCOTLAND',
+        statement: 'You can see whales in Scotland.',
+        answer: true,
+        hint: 'บทความ Scotland ชวนไป "whale and dolphin watching trip"'
+      },
+      {
+        id: 'q2',
+        place: 'NEWQUAY',
+        statement: "It's warm in Newquay.",
+        answer: false,
+        hint: 'บทความ Newquay เตือนว่า "But bring a wetsuit. It\'s going to be cold!"'
+      },
+      {
+        id: 'q3',
+        place: 'OXFORD',
+        statement: 'You can travel along the River Isis in Oxford.',
+        answer: true,
+        hint: 'บทความ Oxford บอกว่าสามารถไป "punting" (ล่องเรือไปตามแม่น้ำ) บน River Isis ได้'
+      },
+      {
+        id: 'q4',
+        place: 'CAMDEN MARKET',
+        statement: 'Camden Market first opened last year.',
+        answer: false,
+        hint: 'บทความ Camden Market ระบุปีที่เปิดครั้งแรกคือ "in 1975"'
+      },
+      {
+        id: 'q5',
+        place: 'BUCKINGHAM PALACE',
+        statement: 'The Queen spends her summer holiday in Oxford.',
+        answer: false,
+        hint: 'บทความ Buckingham Palace บอกว่าในเดือน ส.ค.–ก.ย. พระราชินีเสด็จไปที่ "Scotland"'
+      }
+    ];
+
+    const MAX_SCORE = TF_QUESTIONS.length * POINTS_PER_ITEM; // 10
+
+    /* =====================================================================
+       2. STATE & WEB AUDIO SFX
+       ===================================================================== */
+    let currentStudent = null;
+    let isSubmittingScore = false;
+    let currentDestIndex = 0;
+    let ytPlayer = null;
+    let ytReady = false;
+    let ccEnabled = true;
+    let rafId = null;
+    let lastRenderedSegIdx = -1;
+    let lastActiveWordIdx = -1;
+    let activePopWordText = '';
+
+    let currentQIndex = 0;
+    let correctCount = 0;
+    let answeredCurrent = false;
+    let hintedItems = new Set();
+    let autoNextTimer = null;
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let sfxCtx = null;
+    function playTone(freq, dur, type = 'triangle', delay = 0, vol = 0.14) {
+      try {
+        if (!sfxCtx) sfxCtx = new AudioCtx();
+        if (sfxCtx.state === 'suspended') sfxCtx.resume();
+        const osc = sfxCtx.createOscillator();
+        const g = sfxCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, sfxCtx.currentTime + delay);
+        g.gain.setValueAtTime(vol, sfxCtx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + delay + dur);
+        osc.connect(g); g.connect(sfxCtx.destination);
+        osc.start(sfxCtx.currentTime + delay);
+        osc.stop(sfxCtx.currentTime + delay + dur);
+      } catch (_) {}
+    }
+    const playSfxCorrect = () => { playTone(523.25, 0.12, 'triangle', 0); playTone(659.25, 0.14, 'triangle', 0.09); playTone(783.99, 0.2, 'triangle', 0.18); };
+    const playSfxWrong = () => { playTone(260, 0.16, 'sawtooth', 0, 0.1); playTone(200, 0.24, 'sawtooth', 0.13, 0.1); };
+    const playSfxFanfare = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.2, 'triangle', i * 0.09));
+
+    /* =====================================================================
+       3. YOUTUBE IFRAME API + 60FPS ZERO-LAG SUBTITLE ENGINE
+       ===================================================================== */
+    const ytScript = document.createElement('script');
+    ytScript.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(ytScript);
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('ytPlayer', {
+        videoId: DESTINATIONS[0].videoId,
+        playerVars: {
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          fs: 0, // Use our custom fullscreen wrapper so overlay subtitles stay visible
+          cc_load_policy: 0
+        },
+        events: {
+          onReady: () => { ytReady = true; },
+          onStateChange: onPlayerStateChange
+        }
+      });
+    };
+
+    function updatePlayButtons(isPlaying) {
+      const txt = isPlaying ? '⏸️ Pause' : '▶️ Play';
+      document.getElementById('btnPlayPause').textContent = txt;
+      document.getElementById('fsPlayBtn').textContent = txt;
+    }
+
+    function onPlayerStateChange(e) {
+      if (e.data === YT.PlayerState.PLAYING) {
+        updatePlayButtons(true);
+        startSyncLoop();
+      } else {
+        updatePlayButtons(false);
+        stopSyncLoop();
+      }
+    }
+
+    function startSyncLoop() {
+      stopSyncLoop();
+      const tick = () => {
+        syncSubtitles();
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function stopSyncLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    // 60fps Sync with +0.04s Lead Offset & Backwards Scan
+    function syncSubtitles() {
+      if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+      const t = ytPlayer.getCurrentTime() + 0.04;
+      const segs = DESTINATIONS[currentDestIndex].segments;
+
+      // Scan backwards to find latest active segment
+      let segIdx = -1;
+      for (let i = segs.length - 1; i >= 0; i--) {
+        if (t >= segs[i].start && t <= segs[i].end + 0.45) {
+          segIdx = i;
+          break;
+        }
+      }
+
+      const subPill = document.getElementById('subPill');
+      if (segIdx === -1) {
+        if (lastRenderedSegIdx !== -1) {
+          lastRenderedSegIdx = -1;
+          lastActiveWordIdx = -1;
+          subPill.textContent = '...';
+        }
+        return;
+      }
+
+      // Render segment words only when segment changes
+      if (segIdx !== lastRenderedSegIdx) {
+        lastRenderedSegIdx = segIdx;
+        lastActiveWordIdx = -1;
+        subPill.innerHTML = '';
+        segs[segIdx].words.forEach((wordObj, idx) => {
+          const span = document.createElement('span');
+          span.className = 'sub-word';
+          span.textContent = wordObj.w;
+          span.dataset.idx = idx;
+
+          const cleanKey = wordObj.w.toLowerCase().replace(/[^a-z']/g, '');
+          if (VOCAB_POPUP_DICT[cleanKey]) {
+            span.classList.add('vocab-link');
+            span.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              showVocabPopover(VOCAB_POPUP_DICT[cleanKey], ev);
+            });
+          }
+          subPill.appendChild(span);
+          subPill.appendChild(document.createTextNode(' '));
+        });
+      }
+
+      // Scan backwards for active word
+      const words = segs[segIdx].words;
+      let activeWordIdx = -1;
+      for (let j = words.length - 1; j >= 0; j--) {
+        if (t >= words[j].s) {
+          activeWordIdx = j;
+          break;
+        }
+      }
+
+      if (activeWordIdx !== lastActiveWordIdx) {
+        const spans = subPill.querySelectorAll('.sub-word');
+        if (lastActiveWordIdx >= 0 && spans[lastActiveWordIdx]) {
+          spans[lastActiveWordIdx].classList.remove('active');
+        }
+        if (activeWordIdx >= 0 && spans[activeWordIdx]) {
+          spans[activeWordIdx].classList.add('active');
+        }
+        lastActiveWordIdx = activeWordIdx;
+      }
+    }
+
+    /* =====================================================================
+       4. FULLSCREEN & VOCABULARY POPOVER (Fullscreen-Safe)
+       ===================================================================== */
+    const videoStage = document.getElementById('videoStage');
+    const vocabPopover = document.getElementById('vocab-popover');
+
+    function isStageFullscreen() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement || videoStage.classList.contains('pseudo-fs'));
+    }
+
+    function updateFullscreenUI() {
+      const fs = isStageFullscreen();
+      videoStage.classList.toggle('is-fs', fs);
+      document.getElementById('btnFullscreen').textContent = fs ? '✕ Exit' : '⛶ Fullscreen';
+    }
+
+    function enterFullscreen() {
+      if (videoStage.requestFullscreen) {
+        videoStage.requestFullscreen().catch(() => {
+          videoStage.classList.add('pseudo-fs');
+          updateFullscreenUI();
+        });
+      } else if (videoStage.webkitRequestFullscreen) {
+        videoStage.webkitRequestFullscreen();
+      } else {
+        videoStage.classList.add('pseudo-fs');
+        updateFullscreenUI();
+      }
+    }
+
+    function exitFullscreen() {
+      closeVocabPopover();
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else if (document.webkitFullscreenElement) {
+        document.webkitExitFullscreen();
+      } else {
+        videoStage.classList.remove('pseudo-fs');
+        updateFullscreenUI();
+      }
+    }
+
+    document.addEventListener('fullscreenchange', updateFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && videoStage.classList.contains('pseudo-fs')) exitFullscreen();
+    });
+
+    function showVocabPopover(entry, event) {
+      // Pause video immediately when inspecting vocabulary
+      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        ytPlayer.pauseVideo();
+      }
+
+      // Dynamically append popover into fullscreen element (or body) so it's never clipped/hidden
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement || document.body;
+      if (vocabPopover.parentNode !== fsEl) {
+        fsEl.appendChild(vocabPopover);
+      }
+
+      activePopWordText = entry.word;
+      document.getElementById('popWord').textContent = entry.word;
+      document.getElementById('popPos').textContent = entry.pos;
+      document.getElementById('popThai').textContent = entry.thai;
+      vocabPopover.classList.add('open');
+
+      // Position with viewport boundary checks
+      const popRect = vocabPopover.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      let left = event.clientX - popRect.width / 2;
+      let top = event.clientY - popRect.height - 16;
+
+      if (left < 12) left = 12;
+      if (left + popRect.width > vw - 12) left = vw - popRect.width - 12;
+      if (top < 12) top = Math.min(event.clientY + 18, vh - popRect.height - 12);
+
+      vocabPopover.style.left = `${left}px`;
+      vocabPopover.style.top = `${top}px`;
+    }
+
+    function closeVocabPopover() {
+      vocabPopover.classList.remove('open');
+    }
+
+    document.getElementById('popCloseBtn').addEventListener('click', closeVocabPopover);
+    document.getElementById('popSpeakBtn').addEventListener('click', () => {
+      if ('speechSynthesis' in window && activePopWordText) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(activePopWordText);
+        u.lang = 'en-GB'; u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (vocabPopover.classList.contains('open') && !vocabPopover.contains(e.target) && !e.target.classList.contains('vocab-link')) {
+        closeVocabPopover();
+      }
+    });
+
+    /* =====================================================================
+       5. DESTINATION NAVIGATION, Q&A & VOCABULARY BANK
+       ===================================================================== */
+    function renderDestNav() {
+      const nav = document.getElementById('destNav');
+      nav.innerHTML = '';
+      DESTINATIONS.forEach((d, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dest-pill' + (idx === currentDestIndex ? ' active' : '');
+        btn.textContent = d.label;
+        btn.addEventListener('click', () => selectDestination(idx, true));
+        nav.appendChild(btn);
+      });
+    }
+
+    function selectDestination(idx, autoPlay = false) {
+      closeVocabPopover();
+      currentDestIndex = (idx + DESTINATIONS.length) % DESTINATIONS.length;
+      lastRenderedSegIdx = -1;
+      lastActiveWordIdx = -1;
+      const dest = DESTINATIONS[currentDestIndex];
+
+      renderDestNav();
+      document.getElementById('subPill').textContent = `${dest.label} — Press Play to start`;
+      document.getElementById('qaPlaceTag').textContent = `${dest.label.replace(/^\d+\.\s*/, '').toUpperCase()} • READING CHECK`;
+      document.getElementById('qaQuestion').textContent = dest.question;
+      document.getElementById('qaAnswer').textContent = dest.answer;
+      document.getElementById('qaAnswer').classList.remove('show');
+      document.getElementById('btnToggleQA').textContent = 'Show Answer';
+
+      if (ytReady && ytPlayer) {
+        if (autoPlay) ytPlayer.loadVideoById(dest.videoId);
+        else ytPlayer.cueVideoById(dest.videoId);
+      }
+    }
+
+    function togglePlayPause() {
+      if (!ytReady || !ytPlayer) return;
+      const state = ytPlayer.getPlayerState();
+      if (state === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+    }
+
+    document.getElementById('btnPlayPause').addEventListener('click', togglePlayPause);
+    document.getElementById('fsPlayBtn').addEventListener('click', togglePlayPause);
+    document.getElementById('btnPrevDest').addEventListener('click', () => selectDestination(currentDestIndex - 1, true));
+    document.getElementById('btnNextDest').addEventListener('click', () => selectDestination(currentDestIndex + 1, true));
+    document.getElementById('fsPrevBtn').addEventListener('click', () => selectDestination(currentDestIndex - 1, true));
+    document.getElementById('fsNextBtn').addEventListener('click', () => selectDestination(currentDestIndex + 1, true));
+    document.getElementById('btnFullscreen').addEventListener('click', () => isStageFullscreen() ? exitFullscreen() : enterFullscreen());
+    document.getElementById('fsExitBtn').addEventListener('click', exitFullscreen);
+
+    document.getElementById('btnToggleCC').addEventListener('click', (e) => {
+      ccEnabled = !ccEnabled;
+      document.getElementById('subOverlay').classList.toggle('hidden', !ccEnabled);
+      e.currentTarget.textContent = ccEnabled ? 'CC: ON' : 'CC: OFF';
+    });
+
+    document.getElementById('btnToggleQA').addEventListener('click', (e) => {
+      const ans = document.getElementById('qaAnswer');
+      const showing = ans.classList.toggle('show');
+      e.currentTarget.textContent = showing ? 'Hide Answer' : 'Show Answer';
+    });
+
+    function renderVocabBank() {
+      const body = document.getElementById('vocabBankBody');
+      body.innerHTML = VOCAB_BANK.map(group => `
+        <div class="vocab-cat-title">${group.category}</div>
+        <div class="vocab-chips">
+          ${group.items.map(([en, th]) => `<div class="v-chip"><strong>${en}</strong><span>${th}</span></div>`).join('')}
+        </div>
+      `).join('');
+    }
+    document.getElementById('btnToggleVocabBank').addEventListener('click', (e) => {
+      const open = document.getElementById('vocabBankBody').classList.toggle('open');
+      e.currentTarget.textContent = open ? 'Hide Vocabulary' : 'Show Vocabulary';
+    });
+
+    /* =====================================================================
+       6. TRUE OR FALSE QUIZ (2 PTS / ITEM, -1 PT / UNIQUE HINT, AUTO-NEXT)
+       ===================================================================== */
+    function updateLiveScoreUI() {
+      const raw = correctCount * POINTS_PER_ITEM;
+      const penalty = hintedItems.size;
+      const net = Math.max(0, raw - penalty);
+      document.getElementById('liveScorePill').textContent = `Score: ${net}/${MAX_SCORE}`;
+      document.getElementById('livePenaltyPill').textContent = `Hint: -${penalty}`;
+    }
+
+    function startQuiz() {
+      clearTimeout(autoNextTimer);
+      currentQIndex = 0;
+      correctCount = 0;
+      hintedItems = new Set();
+      updateLiveScoreUI();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearTimeout(autoNextTimer);
+      answeredCurrent = false;
+      const q = TF_QUESTIONS[currentQIndex];
+
+      document.getElementById('qCounter').textContent = `Question ${currentQIndex + 1} / ${TF_QUESTIONS.length}`;
+      document.getElementById('progressFill').style.width = `${(currentQIndex / TF_QUESTIONS.length) * 100}%`;
+      document.getElementById('tfPlaceBadge').textContent = q.place;
+      document.getElementById('tfStatement').textContent = q.statement;
+
+      const hintBox = document.getElementById('hintBox');
+      hintBox.classList.remove('show');
+      hintBox.textContent = '';
+
+      const feedback = document.getElementById('quizFeedback');
+      feedback.textContent = '';
+      feedback.className = 'quiz-feedback';
+
+      const btnT = document.getElementById('btnTrue');
+      const btnF = document.getElementById('btnFalse');
+      [btnT, btnF].forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+      document.getElementById('btnQuizHint').disabled = false;
+
+      const btnNext = document.getElementById('btnNextQuestion');
+      btnNext.style.display = 'none';
+      btnNext.textContent = currentQIndex === TF_QUESTIONS.length - 1 ? 'Finish & Submit Score 🏆' : 'Next Question →';
+    }
+
+    function goNextStep() {
+      if (currentQIndex < TF_QUESTIONS.length - 1) {
+        currentQIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function handleTFAnswer(userChoice) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = TF_QUESTIONS[currentQIndex];
+      const btnT = document.getElementById('btnTrue');
+      const btnF = document.getElementById('btnFalse');
+      const chosenBtn = userChoice ? btnT : btnF;
+      const correctBtn = q.answer ? btnT : btnF;
+
+      btnT.disabled = true; btnF.disabled = true;
+      document.getElementById('btnQuizHint').disabled = true;
+      document.getElementById('progressFill').style.width = `${((currentQIndex + 1) / TF_QUESTIONS.length) * 100}%`;
+
+      const feedback = document.getElementById('quizFeedback');
+      if (userChoice === q.answer) {
+        correctCount++;
+        chosenBtn.classList.add('correct');
+        feedback.textContent = '✅ Correct! (+2 pts)';
+        feedback.className = 'quiz-feedback ok';
+        playSfxCorrect();
+        updateLiveScoreUI();
+        autoNextTimer = setTimeout(goNextStep, 900);
+      } else {
+        chosenBtn.classList.add('wrong');
+        correctBtn.classList.add('correct');
+        feedback.textContent = `❌ Incorrect! The answer is ${q.answer ? 'TRUE' : 'FALSE'}. (${q.hint})`;
+        feedback.className = 'quiz-feedback err';
+        playSfxWrong();
+        updateLiveScoreUI();
+        document.getElementById('btnNextQuestion').style.display = 'inline-flex';
+      }
+    }
+
+    document.getElementById('btnTrue').addEventListener('click', () => handleTFAnswer(true));
+    document.getElementById('btnFalse').addEventListener('click', () => handleTFAnswer(false));
+    document.getElementById('btnNextQuestion').addEventListener('click', goNextStep);
+
+    document.getElementById('btnQuizHint').addEventListener('click', () => {
+      if (answeredCurrent) return;
+      const q = TF_QUESTIONS[currentQIndex];
+      if (!hintedItems.has(q.id)) {
+        hintedItems.add(q.id);
+        updateLiveScoreUI();
+      }
+      const hintBox = document.getElementById('hintBox');
+      hintBox.innerHTML = `💡 <strong>Hint:</strong> ${q.hint}`;
+      hintBox.classList.add('show');
+    });
+
+    /* =====================================================================
+       7. LOGIN, ACCOUNT SWITCH & GOOGLE SHEETS SUBMISSION
+       ===================================================================== */
+    const loginModal = document.getElementById('loginModal');
+    const loginForm = document.getElementById('loginForm');
+    const inputFullName = document.getElementById('inputFullName');
+    const inputRoom = document.getElementById('inputRoom');
+    const inputStudentId = document.getElementById('inputStudentId');
+    const loginError = document.getElementById('loginError');
+    const profileBar = document.getElementById('profileBar');
+
+    function formatThaiRoom(raw) {
+      const val = raw.trim().replace(/\s+/g, '');
+      if (!val) return '';
+      if (/^ม\.\d+\/\d+$/.test(val)) return val;
+      if (/^ม\d+\/\d+$/.test(val)) return 'ม.' + val.slice(1);
+      if (/^\d+\/\d+$/.test(val)) return 'ม.' + val;
+      return val;
+    }
+
+    inputRoom.addEventListener('blur', () => {
+      if (inputRoom.value.trim()) inputRoom.value = formatThaiRoom(inputRoom.value);
+    });
+
+    function renderProfileBar() {
+      if (!currentStudent) { profileBar.classList.remove('visible'); return; }
+      document.getElementById('studentAvatar').textContent = currentStudent.name.charAt(0).toUpperCase();
+      document.getElementById('displayStudentName').textContent = currentStudent.name;
+      document.getElementById('displayStudentInfo').textContent = `${currentStudent.room} • ID: ${currentStudent.studentId}`;
+      profileBar.classList.add('visible');
+    }
+
+    function openLoginModal() {
+      loginError.textContent = '';
+      loginModal.classList.add('open');
+      setTimeout(() => inputFullName.focus(), 100);
+    }
+
+    function loadSavedStudent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.studentId) {
+          currentStudent = saved;
+          renderProfileBar();
+          return;
+        }
+      } catch (_) {}
+      openLoginModal();
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inputFullName.value.trim();
+      const room = formatThaiRoom(inputRoom.value);
+      const studentId = inputStudentId.value.trim();
+      if (!name) { loginError.textContent = 'Please enter your full name.'; inputFullName.focus(); return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room.'; inputRoom.focus(); return; }
+      if (!/^\d{5}$/.test(studentId)) { loginError.textContent = 'Please enter a valid 5-digit student ID.'; inputStudentId.focus(); return; }
+
+      inputRoom.value = room;
+      currentStudent = { name, room, studentId };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentStudent));
+      loginError.textContent = '';
+      loginModal.classList.remove('open');
+      renderProfileBar();
+    });
+
+    document.getElementById('btnSwitchAccount').addEventListener('click', async () => {
+      const result = await Swal.fire({
+        title: 'Switch Account?',
+        text: 'Sign out current student and open check-in for a new student?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#1e3a8a',
+        cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Switch',
+        cancelButtonText: 'Cancel'
+      });
+      if (result.isConfirmed) {
+        clearTimeout(autoNextTimer);
+        localStorage.removeItem(STORAGE_KEY);
+        currentStudent = null;
+        isSubmittingScore = false;
+        profileBar.classList.remove('visible');
+        document.getElementById('scoreModal').classList.remove('open');
+        inputFullName.value = ''; inputRoom.value = ''; inputStudentId.value = '';
+        openLoginModal();
+      }
+    });
+
+    function resolveScriptEndpoint() {
+      try {
+        if (typeof QUIZ_CONFIG !== 'undefined' && QUIZ_CONFIG) {
+          return QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.GAS_URL || QUIZ_CONFIG.WEB_APP_URL || QUIZ_CONFIG.API_URL || QUIZ_CONFIG.url || '';
+        }
+      } catch (_) {}
+      try { if (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) return GOOGLE_SCRIPT_URL; } catch (_) {}
+      try { if (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) return SCRIPT_URL; } catch (_) {}
+      try { if (typeof WEB_APP_URL !== 'undefined' && WEB_APP_URL) return WEB_APP_URL; } catch (_) {}
+      try { if (typeof API_URL !== 'undefined' && API_URL) return API_URL; } catch (_) {}
+      return (
+        (window.QUIZ_CONFIG && (window.QUIZ_CONFIG.SCRIPT_URL || window.QUIZ_CONFIG.GAS_URL || window.QUIZ_CONFIG.WEB_APP_URL || window.QUIZ_CONFIG.API_URL || window.QUIZ_CONFIG.url)) ||
+        window.GOOGLE_SCRIPT_URL || window.SCRIPT_URL || window.WEB_APP_URL || window.API_URL || ''
+      );
+    }
+
+    async function finishQuiz() {
+      playSfxFanfare();
+      const rawScore = correctCount * POINTS_PER_ITEM;
+      const penalty = hintedItems.size;
+      const netScore = Math.max(0, rawScore - penalty);
+
+      document.getElementById('finalNetScore').textContent = netScore;
+      document.getElementById('finalMaxScore').textContent = `out of ${MAX_SCORE}`;
+      document.getElementById('correctCountText').textContent = correctCount;
+      document.getElementById('rawScoreText').textContent = rawScore;
+      document.getElementById('hintCountText').textContent = penalty;
+      document.getElementById('penaltyScoreText').textContent = `-${penalty}`;
+      document.getElementById('netScoreText').textContent = `${netScore} / ${MAX_SCORE}`;
+
+      const btnPlayAgain = document.getElementById('btnPlayAgain');
+      btnPlayAgain.disabled = true;
+
+      const saveStatus = document.getElementById('saveStatus');
+      saveStatus.className = 'save-status';
+      saveStatus.textContent = '⏳ Saving score to Google Sheets...';
+
+      document.getElementById('scoreModal').classList.add('open');
+      await submitScoreToSheets(netScore, MAX_SCORE);
+    }
+
+    async function submitScoreToSheets(score, maxScore) {
+      if (isSubmittingScore) return;
+      isSubmittingScore = true;
+      const btnPlayAgain = document.getElementById('btnPlayAgain');
+      const saveStatus = document.getElementById('saveStatus');
+
+      const payload = {
+        name: currentStudent ? currentStudent.name : 'Guest',
+        room: currentStudent ? currentStudent.room : '-',
+        studentId: currentStudent ? currentStudent.studentId : '00000',
+        lesson: LESSON_NAME,
+        score: score,
+        maxScore: maxScore
+      };
+
+      try {
+        if (typeof window.submitQuizScore === 'function') {
+          await window.submitQuizScore(payload);
+        } else {
+          const endpoint = resolveScriptEndpoint();
+          if (!endpoint) throw new Error('Endpoint not found in quiz-config.js');
+          await fetch(endpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        }
+        saveStatus.className = 'save-status success';
+        saveStatus.textContent = '✅ Score saved successfully!';
+      } catch (err) {
+        console.error(err);
+        saveStatus.className = 'save-status error';
+        saveStatus.textContent = '⚠️ Could not save score. Please check connection.';
+      } finally {
+        isSubmittingScore = false;
+        btnPlayAgain.disabled = false;
+      }
+    }
+
+    /* =====================================================================
+       8. TAB SWITCHING & INIT
+       ===================================================================== */
+    const tabWatch = document.getElementById('tabWatch');
+    const tabQuiz = document.getElementById('tabQuiz');
+    const watchSection = document.getElementById('watchSection');
+    const quizSection = document.getElementById('quizSection');
+
+    function switchTab(mode) {
+      clearTimeout(autoNextTimer);
+      closeVocabPopover();
+      if (mode === 'watch') {
+        tabWatch.classList.add('active'); tabQuiz.classList.remove('active');
+        watchSection.classList.add('active'); quizSection.classList.remove('active');
+      } else {
+        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
+        tabQuiz.classList.add('active'); tabWatch.classList.remove('active');
+        quizSection.classList.add('active'); watchSection.classList.remove('active');
+        startQuiz();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabWatch.addEventListener('click', () => switchTab('watch'));
+    tabQuiz.addEventListener('click', () => switchTab('quiz'));
+    document.getElementById('btnGoQuiz').addEventListener('click', () => switchTab('quiz'));
+    document.getElementById('btnPlayAgain').addEventListener('click', () => { document.getElementById('scoreModal').classList.remove('open'); switchTab('quiz'); });
+    document.getElementById('btnBackWatch').addEventListener('click', () => { document.getElementById('scoreModal').classList.remove('open'); switchTab('watch'); });
+
+    renderVocabBank();
+    selectDestination(0, false);
+    loadSavedStudent();
+  </script>
+</body>
+</html>
