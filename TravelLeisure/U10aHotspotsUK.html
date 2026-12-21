@@ -195,16 +195,16 @@
       background: rgba(15, 23, 42, 0.82);
       backdrop-filter: blur(6px);
       color: #f8fafc;
-      padding: 9px 16px; border-radius: 14px;
+      padding: 10px 18px; border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.18);
       font-size: clamp(0.95rem, 2.3vw, 1.32rem);
-      line-height: 1.45; font-weight: 500;
+      line-height: 1.7; font-weight: 500;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
       pointer-events: auto;
     }
     .video-stage.is-fs .sub-pill {
       font-size: clamp(1.15rem, 2.8vw, 1.75rem);
-      padding: 12px 22px;
+      padding: 12px 24px;
     }
 
     .sub-word {
@@ -215,12 +215,28 @@
     .sub-word.active {
       background: #fbbf24; color: #0f172a; font-weight: 700; transform: scale(1.05);
     }
+
+    /* Continuous Phrase-Level Dotted Underline (Multi-word vocab) */
+    .vocab-phrase {
+      display: inline;
+      border-bottom: 2px dotted #38bdf8;
+      padding-bottom: 3px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.12s ease;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .vocab-phrase:hover { background: rgba(56, 189, 248, 0.25); }
+
+    /* Single-Word Dotted Underline */
     .sub-word.vocab-link {
-      text-decoration: underline dotted #38bdf8 2px;
-      text-underline-offset: 4px; cursor: pointer;
+      border-bottom: 2px dotted #38bdf8;
+      padding-bottom: 2px;
+      cursor: pointer;
     }
     .sub-word.vocab-link:hover { background: rgba(56, 189, 248, 0.35); }
-    .sub-word.active.vocab-link { text-decoration-color: #0f172a; }
+    .sub-word.active.vocab-link { border-bottom-color: #0f172a; }
 
     /* Stage Controls Below Video */
     .stage-toolbar {
@@ -249,9 +265,9 @@
       font-size: 0.8rem; color: var(--muted); margin-top: 8px; text-align: center;
     }
 
-    /* Vocabulary Bank */
+    /* Info Cards (Reading Text & Vocabulary Bank) */
     .info-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
-    .vocab-bank-card {
+    .info-card {
       background: #fff; border-radius: var(--radius-lg); padding: 18px;
       box-shadow: var(--shadow-card); border: 2px solid rgba(30, 58, 138, 0.1);
     }
@@ -259,12 +275,38 @@
       font-family: 'Fredoka', sans-serif; font-size: 0.82rem; letter-spacing: 0.5px;
       color: var(--crimson); text-transform: uppercase; margin-bottom: 6px;
     }
-    .vocab-bank-header {
+    .card-toggle-header {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .vocab-bank-body { display: none; margin-top: 14px; }
-    .vocab-bank-body.open { display: block; animation: fadeIn 0.25s ease; }
+    .collapsible-body { display: none; margin-top: 14px; }
+    .collapsible-body.open { display: block; animation: fadeIn 0.25s ease; }
 
+    /* Reading Text / Dialogue Passages (Static, No Highlight Sync) */
+    .reading-intro {
+      background: #eff6ff; border-left: 4px solid var(--navy);
+      padding: 10px 14px; border-radius: 10px;
+      font-family: 'Sarabun', 'Prompt', sans-serif; font-size: 0.98rem;
+      color: var(--navy-dark); line-height: 1.6; margin-bottom: 12px;
+      font-style: italic;
+    }
+    .reading-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .reading-item {
+      background: #faf8f5; border: 1.5px solid #e2e8f0; border-radius: 14px;
+      padding: 13px 16px;
+    }
+    .reading-item h3 {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1rem;
+      color: var(--crimson-dark); margin-bottom: 5px;
+    }
+    .reading-item p {
+      font-family: 'Sarabun', 'Prompt', sans-serif; font-size: 0.98rem;
+      color: var(--ink); line-height: 1.65;
+    }
+    .reading-footnote {
+      font-size: 0.82rem; color: var(--muted); margin-top: 5px; font-style: italic;
+    }
+
+    /* Vocabulary Bank */
     .vocab-cat-title {
       font-family: 'Fredoka', sans-serif; font-size: 0.92rem; color: var(--navy);
       margin: 12px 0 6px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 4px;
@@ -280,7 +322,7 @@
     /* ================= FULLSCREEN-SAFE VOCAB POPOVER ================= */
     #vocab-popover {
       position: fixed; z-index: 99999; display: none;
-      width: min(290px, 88vw);
+      width: min(295px, 88vw);
       background: #ffffff; color: var(--ink);
       border-radius: 16px; padding: 14px 16px;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
@@ -289,9 +331,9 @@
     }
     #vocab-popover.open { display: block; animation: fadeIn 0.16s ease; }
     .pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-    .pop-word { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; color: var(--navy); }
-    .pop-pos { font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: var(--navy); padding: 2px 8px; border-radius: 999px; }
-    .pop-thai { font-size: 0.98rem; font-weight: 600; color: var(--ink); margin: 4px 0 10px; }
+    .pop-word { font-family: 'Fredoka', sans-serif; font-size: 1.12rem; color: var(--navy); line-height: 1.25; }
+    .pop-pos { font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: var(--navy); padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
+    .pop-thai { font-size: 0.98rem; font-weight: 600; color: var(--ink); margin: 4px 0 10px; line-height: 1.4; }
     .pop-actions { display: flex; gap: 8px; }
     .pop-btn {
       flex: 1; border: none; border-radius: 10px; padding: 7px 10px;
@@ -487,20 +529,35 @@
             <button id="btnFullscreen" class="btn-3d gold" type="button">⛶ Fullscreen</button>
           </div>
         </div>
-        <div class="tap-vocab-note">💡 Tip: Tap any <u>underlined word</u> in the subtitle to pause and see its Thai meaning.</div>
+        <div class="tap-vocab-note">💡 Tip: Tap any <u>underlined word or phrase</u> in the subtitle to pause and see its Thai meaning.</div>
       </div>
 
       <div class="info-grid">
+        <!-- Reading Text / Full Dialogue (All 5 Destinations, Static & Collapsible) -->
+        <div class="info-card">
+          <div class="card-toggle-header">
+            <div>
+              <div class="section-label" style="margin-bottom:2px;">UNIT 10a READING TEXT</div>
+              <strong style="font-size:1rem;">Full Passage (5 Destinations)</strong>
+            </div>
+            <button id="btnToggleReading" class="btn-3d navy" type="button">Show Text</button>
+          </div>
+          <div id="readingBody" class="collapsible-body">
+            <div class="reading-intro">It's almost summer time. Any plans for this year's holiday? How about the UK?</div>
+            <div id="readingList" class="reading-list"></div>
+          </div>
+        </div>
+
         <!-- Complete Vocabulary Bank (33 Words) -->
-        <div class="vocab-bank-card">
-          <div class="vocab-bank-header">
+        <div class="info-card">
+          <div class="card-toggle-header">
             <div>
               <div class="section-label" style="margin-bottom:2px;">UNIT 10a VOCABULARY BANK</div>
               <strong style="font-size:1rem;">33 Key Words &amp; Phrases</strong>
             </div>
             <button id="btnToggleVocabBank" class="btn-3d ghost" type="button">Show Vocabulary</button>
           </div>
-          <div id="vocabBankBody" class="vocab-bank-body"></div>
+          <div id="vocabBankBody" class="collapsible-body"></div>
         </div>
       </div>
 
@@ -634,7 +691,7 @@
 
   <script>
     /* =====================================================================
-       1. LESSON DATA, EXACT TIMESTAMPS & VOCABULARY
+       1. LESSON DATA, EXACT TIMESTAMPS, READING TEXT & VOCABULARY
        ===================================================================== */
     const LESSON_NAME = 'ม.1 Unit 10a Travel and leisure Reading Hotspots in the UK';
     const STORAGE_KEY = 'kruyanisa_student_profile';
@@ -645,6 +702,8 @@
         id: 'scotland',
         label: '1. Scotland',
         videoId: 'accGFrI_Nd8',
+        passageTitle: 'Scotland',
+        passage: "They're not going to come to you, so why not join us on a whale and dolphin watching trip in Scotland. Take a seat aboard a boat and come and see these beautiful creatures at play.",
         segments: [
           { start: 0.091, end: 1.753, words: [{w:'Hot',s:0.091,e:0.291},{w:'spots',s:0.351,e:0.712},{w:'in',s:0.872,e:0.932},{w:'the',s:0.972,e:1.052},{w:'UK.',s:1.312,e:1.753}] },
           { start: 2.433, end: 3.574, words: [{w:"It's",s:2.433,e:2.573},{w:'almost',s:2.673,e:2.994},{w:'summertime.',s:3.034,e:3.574}] },
@@ -660,6 +719,8 @@
         id: 'newquay',
         label: '2. Newquay',
         videoId: 'wMOXPY0lzuo',
+        passageTitle: 'Newquay',
+        passage: "Are you going to try anything new this summer? Well, how about Newquay, the surfing capital of England? Have fun and make new friends riding the waves. You'll love it. But bring a wetsuit. It's going to be cold!",
         segments: [
           { start: 0.616, end: 1.177, words: [{w:'Newquay.',s:0.616,e:1.177}] },
           { start: 2.098, end: 4.5, words: [{w:'Are',s:2.098,e:2.198},{w:'you',s:2.238,e:2.378},{w:'going',s:2.418,e:2.638},{w:'to',s:2.678,e:2.738},{w:'try',s:2.798,e:3.039},{w:'anything',s:3.099,e:3.439},{w:'new',s:3.459,e:3.879},{w:'this',s:4.0,e:4.16},{w:'summer?',s:4.2,e:4.5}] },
@@ -674,6 +735,9 @@
         id: 'oxford',
         label: '3. Oxford',
         videoId: 'ny4_F2BnKfE',
+        passageTitle: 'Oxford',
+        passage: "Those of you who choose the charming town of Oxford are going to have the time of your life. Enjoy a walk through the streets and have afternoon tea in one of the many cafés. Sporty types can hire a bike or go 'punting'¹ on the River Isis.",
+        footnote: '¹ travel along a river in a boat',
         segments: [
           { start: 0.975, end: 1.375, words: [{w:'Oxford.',s:0.975,e:1.375}] },
           { start: 2.036, end: 7.599, words: [{w:'Those',s:2.036,e:2.316},{w:'of',s:2.356,e:2.416},{w:'you',s:2.476,e:2.636},{w:'who',s:2.716,e:2.856},{w:'choose',s:2.956,e:3.276},{w:'the',s:3.336,e:3.436},{w:'charming',s:3.617,e:4.117},{w:'town',s:4.177,e:4.457},{w:'of',s:4.497,e:4.557},{w:'Oxford',s:4.657,e:5.037},{w:'are',s:5.277,e:5.377},{w:'going',s:5.438,e:5.678},{w:'to',s:5.738,e:5.838},{w:'have',s:5.878,e:6.118},{w:'the',s:6.178,e:6.298},{w:'time',s:6.498,e:6.878},{w:'of',s:6.938,e:6.998},{w:'your',s:7.038,e:7.239},{w:'life.',s:7.359,e:7.599}] },
@@ -685,6 +749,8 @@
         id: 'camden',
         label: '4. Camden Market',
         videoId: '9VswGwe1Hqk',
+        passageTitle: 'Camden Market',
+        passage: "Camden Market is one of London's top attractions. It first opened in 1975 and attracts about 150,000 people a week. It's got everything from trendy clothes and souvenirs to antiques, as well as cafés and restaurants.",
         segments: [
           { start: 0.763, end: 1.844, words: [{w:'Camden',s:0.763,e:1.264},{w:'Market.',s:1.364,e:1.844}] },
           { start: 2.505, end: 5.309, words: [{w:'Camden',s:2.505,e:2.906},{w:'Market',s:2.946,e:3.286},{w:'is',s:3.366,e:3.426},{w:'one',s:3.506,e:3.607},{w:'of',s:3.627,e:3.687},{w:"London's",s:3.767,e:4.167},{w:'top',s:4.307,e:4.648},{w:'attractions.',s:4.748,e:5.309}] },
@@ -696,6 +762,8 @@
         id: 'buckingham',
         label: '5. Buckingham Palace',
         videoId: 'g48OkhWXalc',
+        passageTitle: 'Buckingham Palace',
+        passage: "Buckingham Palace is probably one of London's most famous landmarks. If you visit during August and September, you can go inside and have a look around, as the Queen is away in Scotland. If you get the chance to tour the palace, you are going to see some of the finest furniture, art and treasures in the world. You won't believe your eyes!",
         segments: [
           { start: 1.198, end: 2.338, words: [{w:'Buckingham',s:1.198,e:1.738},{w:'Palace.',s:1.838,e:2.338}] },
           { start: 3.039, end: 7.32, words: [{w:'Buckingham',s:3.039,e:3.459},{w:'Palace',s:3.479,e:3.879},{w:'is',s:4.039,e:4.139},{w:'probably',s:4.379,e:4.919},{w:'one',s:5.059,e:5.159},{w:'of',s:5.199,e:5.259},{w:"London's",s:5.339,e:5.719},{w:'most',s:5.779,e:5.979},{w:'famous',s:6.239,e:6.64},{w:'landmarks.',s:6.7,e:7.32}] },
@@ -706,29 +774,30 @@
       }
     ];
 
-    /* Inline Tappable Subtitle Dictionary */
+    /* Multi-Word Phrases (Matched greedily longest-first for continuous dotted underline) */
+    const VOCAB_PHRASES = [
+      { tokens: ['take', 'a', 'seat', 'aboard', 'a', 'boat'], word: 'take a seat aboard a boat', pos: 'phr', thai: 'ขึ้นนั่งบนเรือ' },
+      { tokens: ['you', "won't", 'believe', 'your', 'eyes'], word: "You won't believe your eyes!", pos: 'phr', thai: 'คุณจะไม่อยากเชื่อสายตาตัวเองเลย!' },
+      { tokens: ['walk', 'through', 'the', 'streets'], word: 'walk through the streets', pos: 'phr', thai: 'เดินเล่นไปตามถนน' },
+      { tokens: ['make', 'new', 'friends'], word: 'make new friends', pos: 'phr', thai: 'ทำความรู้จักเพื่อนใหม่' },
+      { tokens: ['riding', 'the', 'waves'], word: 'ride the waves', pos: 'phr', thai: 'โต้คลื่น' },
+      { tokens: ['go', 'punting'], word: 'go punting', pos: 'phr', thai: 'ล่องเรือท้องแบน (ใช้ไม้ถ่อในแม่น้ำ)' },
+      { tokens: ['camden', 'market'], word: 'Camden Market', pos: 'n', thai: 'ตลาดแคมเดน (ตลาดดังในลอนดอน)' },
+      { tokens: ['hot', 'spots'], word: 'hotspot', pos: 'n', thai: 'แหล่งท่องเที่ยวยอดนิยม' },
+      { tokens: ['wet', 'suit'], word: 'wetsuit', pos: 'n', thai: 'ชุดเว็ทสูท (ชุดดำน้ำ/เล่นเซิร์ฟกันหนาว)' }
+    ];
+
+    /* Single-Word Tappable Subtitle Dictionary */
     const VOCAB_POPUP_DICT = {
-      spots: { word: 'hotspot', pos: 'n', thai: 'แหล่งท่องเที่ยวยอดนิยม' },
       whale: { word: 'whale', pos: 'n', thai: 'ปลาวาฬ' },
       dolphin: { word: 'dolphin', pos: 'n', thai: 'ปลาโลมา' },
-      aboard: { word: 'take a seat aboard a boat', pos: 'phr', thai: 'ขึ้นนั่งบนเรือ' },
-      boat: { word: 'take a seat aboard a boat', pos: 'phr', thai: 'ขึ้นนั่งบนเรือ' },
       creatures: { word: 'creatures', pos: 'n', thai: 'สิ่งมีชีวิต / สัตว์' },
       newquay: { word: 'Newquay', pos: 'n', thai: 'เมืองนิวคีย์ (เมืองหลวงแห่งการเล่นเซิร์ฟของอังกฤษ)' },
       surfing: { word: 'surf / go surfing', pos: 'v / phr', thai: 'เล่นกระดานโต้คลื่น' },
-      friends: { word: 'make new friends', pos: 'phr', thai: 'ทำความรู้จักเพื่อนใหม่' },
-      riding: { word: 'ride the waves', pos: 'phr', thai: 'โต้คลื่น' },
-      waves: { word: 'ride the waves', pos: 'phr', thai: 'โต้คลื่น' },
-      wet: { word: 'wetsuit', pos: 'n', thai: 'ชุดเว็ทสูท (ชุดดำน้ำ/เล่นเซิร์ฟกันหนาว)' },
-      suit: { word: 'wetsuit', pos: 'n', thai: 'ชุดเว็ทสูท (ชุดดำน้ำ/เล่นเซิร์ฟกันหนาว)' },
       charming: { word: 'charming', pos: 'adj', thai: 'มีเสน่ห์ / น่าหลงใหล' },
       oxford: { word: 'Oxford', pos: 'n', thai: 'เมืองออกซ์ฟอร์ด' },
-      walk: { word: 'walk through the streets', pos: 'phr', thai: 'เดินเล่นไปตามถนน' },
-      streets: { word: 'walk through the streets', pos: 'phr', thai: 'เดินเล่นไปตามถนน' },
       sporty: { word: 'sporty', pos: 'adj', thai: 'รักการเล่นกีฬา / กระฉับกระเฉง' },
       hire: { word: 'hire', pos: 'v', thai: 'เช่า' },
-      punting: { word: 'go punting', pos: 'phr', thai: 'ล่องเรือท้องแบน (ใช้ไม้ถ่อในแม่น้ำ)' },
-      camden: { word: 'Camden Market', pos: 'n', thai: 'ตลาดแคมเดน (ตลาดดังในลอนดอน)' },
       top: { word: 'top', pos: 'adj', thai: 'ยอดเยี่ยม / อันดับต้นๆ' },
       attractions: { word: 'attractions', pos: 'n', thai: 'สถานที่ท่องเที่ยวที่น่าสนใจ' },
       trendy: { word: 'trendy', pos: 'adj', thai: 'ทันสมัย / อินเทรนด์' },
@@ -738,9 +807,7 @@
       landmarks: { word: 'landmark', pos: 'n', thai: 'สถานที่สำคัญที่เป็นจุดเด่น' },
       tour: { word: 'tour', pos: 'v', thai: 'เที่ยวชม' },
       finest: { word: 'finest', pos: 'adj', thai: 'ดีที่สุด / ประณีตที่สุด' },
-      treasures: { word: 'treasure', pos: 'n', thai: 'สมบัติล้ำค่า' },
-      believe: { word: "You won't believe your eyes!", pos: 'phr', thai: 'คุณจะไม่อยากเชื่อสายตาตัวเองเลย!' },
-      eyes: { word: "You won't believe your eyes!", pos: 'phr', thai: 'คุณจะไม่อยากเชื่อสายตาตัวเองเลย!' }
+      treasures: { word: 'treasure', pos: 'n', thai: 'สมบัติล้ำค่า' }
     };
 
     /* Complete 33-Word Vocabulary Bank */
@@ -942,7 +1009,7 @@
     const playSfxFanfare = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.2, 'triangle', i * 0.09));
 
     /* =====================================================================
-       3. YOUTUBE IFRAME API + 60FPS ZERO-LAG SUBTITLE ENGINE
+       3. YOUTUBE IFRAME API + 60FPS SUBTITLE ENGINE WITH PHRASE GROUPING
        ===================================================================== */
     const ytScript = document.createElement('script');
     ytScript.src = 'https://www.youtube.com/iframe_api';
@@ -997,6 +1064,73 @@
       }
     }
 
+    function normalizeToken(str) {
+      return str.toLowerCase().replace(/[^a-z']/g, '');
+    }
+
+    function findPhraseMatch(words, startIdx) {
+      for (const phrase of VOCAB_PHRASES) {
+        const len = phrase.tokens.length;
+        if (startIdx + len > words.length) continue;
+        let ok = true;
+        for (let k = 0; k < len; k++) {
+          if (normalizeToken(words[startIdx + k].w) !== phrase.tokens[k]) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) return phrase;
+      }
+      return null;
+    }
+
+    function createWordSpan(text, idx) {
+      const span = document.createElement('span');
+      span.className = 'sub-word';
+      span.textContent = text;
+      span.dataset.idx = idx;
+      return span;
+    }
+
+    function renderSegmentWords(subPill, words) {
+      subPill.innerHTML = '';
+      let i = 0;
+      while (i < words.length) {
+        const phraseMatch = findPhraseMatch(words, i);
+        if (phraseMatch) {
+          const phraseWrap = document.createElement('span');
+          phraseWrap.className = 'vocab-phrase vocab-link';
+          phraseWrap.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            showVocabPopover(phraseMatch, ev);
+          });
+
+          const len = phraseMatch.tokens.length;
+          for (let k = 0; k < len; k++) {
+            phraseWrap.appendChild(createWordSpan(words[i + k].w, i + k));
+            if (k < len - 1) phraseWrap.appendChild(document.createTextNode(' '));
+          }
+          subPill.appendChild(phraseWrap);
+          subPill.appendChild(document.createTextNode(' '));
+          i += len;
+          continue;
+        }
+
+        const span = createWordSpan(words[i].w, i);
+        const cleanKey = normalizeToken(words[i].w);
+        if (VOCAB_POPUP_DICT[cleanKey]) {
+          span.classList.add('vocab-link');
+          span.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            showVocabPopover(VOCAB_POPUP_DICT[cleanKey], ev);
+          });
+        }
+        subPill.appendChild(span);
+        subPill.appendChild(document.createTextNode(' '));
+        i++;
+      }
+    }
+
     function syncSubtitles() {
       if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
       const t = ytPlayer.getCurrentTime() + 0.04;
@@ -1023,24 +1157,7 @@
       if (segIdx !== lastRenderedSegIdx) {
         lastRenderedSegIdx = segIdx;
         lastActiveWordIdx = -1;
-        subPill.innerHTML = '';
-        segs[segIdx].words.forEach((wordObj, idx) => {
-          const span = document.createElement('span');
-          span.className = 'sub-word';
-          span.textContent = wordObj.w;
-          span.dataset.idx = idx;
-
-          const cleanKey = wordObj.w.toLowerCase().replace(/[^a-z']/g, '');
-          if (VOCAB_POPUP_DICT[cleanKey]) {
-            span.classList.add('vocab-link');
-            span.addEventListener('click', (ev) => {
-              ev.stopPropagation();
-              showVocabPopover(VOCAB_POPUP_DICT[cleanKey], ev);
-            });
-          }
-          subPill.appendChild(span);
-          subPill.appendChild(document.createTextNode(' '));
-        });
+        renderSegmentWords(subPill, segs[segIdx].words);
       }
 
       const words = segs[segIdx].words;
@@ -1155,13 +1272,13 @@
       }
     });
     document.addEventListener('click', (e) => {
-      if (vocabPopover.classList.contains('open') && !vocabPopover.contains(e.target) && !e.target.classList.contains('vocab-link')) {
+      if (vocabPopover.classList.contains('open') && !vocabPopover.contains(e.target) && !e.target.closest('.vocab-link')) {
         closeVocabPopover();
       }
     });
 
     /* =====================================================================
-       5. DESTINATION NAVIGATION & VOCABULARY BANK
+       5. DESTINATION NAVIGATION, READING TEXT & VOCABULARY BANK
        ===================================================================== */
     function renderDestNav() {
       const nav = document.getElementById('destNav');
@@ -1212,6 +1329,21 @@
       ccEnabled = !ccEnabled;
       document.getElementById('subOverlay').classList.toggle('hidden', !ccEnabled);
       e.currentTarget.textContent = ccEnabled ? 'CC: ON' : 'CC: OFF';
+    });
+
+    function renderReadingText() {
+      const list = document.getElementById('readingList');
+      list.innerHTML = DESTINATIONS.map(d => `
+        <article class="reading-item">
+          <h3>${d.passageTitle}</h3>
+          <p>${d.passage}</p>
+          ${d.footnote ? `<div class="reading-footnote">${d.footnote}</div>` : ''}
+        </article>
+      `).join('');
+    }
+    document.getElementById('btnToggleReading').addEventListener('click', (e) => {
+      const open = document.getElementById('readingBody').classList.toggle('open');
+      e.currentTarget.textContent = open ? 'Hide Text' : 'Show Text';
     });
 
     function renderVocabBank() {
@@ -1615,6 +1747,7 @@
     document.getElementById('btnPlayAgain').addEventListener('click', () => { document.getElementById('scoreModal').classList.remove('open'); switchTab('quiz'); });
     document.getElementById('btnBackWatch').addEventListener('click', () => { document.getElementById('scoreModal').classList.remove('open'); switchTab('watch'); });
 
+    renderReadingText();
     renderVocabBank();
     selectDestination(0, false);
     loadSavedStudent();
