@@ -110,6 +110,15 @@
     .score-chip.teal { background: #f0fdfa; border-color: #99f6e4; color: var(--teal-dark); }
     .score-chip.amber { background: #fffbeb; border-color: #fde68a; color: var(--amber-dark); }
 
+    .btn-restart-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.86rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 999px; cursor: pointer;
+      background: #fff7ed; border: 1.5px solid #fdba74; color: var(--terra-dark);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .btn-restart-pill:hover { background: #ffedd5; }
+    .btn-restart-pill:active { transform: scale(0.96); }
+
     /* Mode Tabs */
     .mode-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
@@ -419,6 +428,7 @@
       <span id="chipListen" class="score-chip teal">Part 1 Listen: 0/10</span>
       <span id="chipSpeak" class="score-chip teal">Part 2 Speak: 0/10</span>
       <span id="chipPenalty" class="score-chip amber">Hint: -0</span>
+      <button id="btnRestartTop" class="btn-restart-pill" type="button">🔄 Restart</button>
     </div>
 
     <nav class="mode-tabs" aria-label="Activity Steps">
@@ -479,6 +489,9 @@
           <button id="btnGoSpeak" class="btn-3d terra" type="button" style="display:none; padding:13px 28px; font-size:0.98rem;">
             Continue to Speaking Practice →
           </button>
+          <button id="btnRestartPart1" class="btn-3d ghost" type="button" style="display:none; padding:13px 22px; font-size:0.95rem;">
+            🔄 Play Again
+          </button>
         </div>
       </div>
     </section>
@@ -494,6 +507,9 @@
         <div id="speakList" class="speak-list"></div>
 
         <div class="section-cta">
+          <button id="btnRestartPart2" class="btn-3d ghost" type="button" style="padding:14px 22px; font-size:0.96rem;">
+            🔄 Play Again
+          </button>
           <button id="btnFinishAll" class="btn-3d terra" type="button" style="padding:14px 30px; font-size:1rem;">
             Finish &amp; Submit Score (20 pts) 🏆
           </button>
@@ -840,6 +856,7 @@
       document.getElementById('scriptWrap').classList.add('unlocked');
       document.getElementById('btnCheckPart1').style.display = 'none';
       document.getElementById('btnGoSpeak').style.display = 'inline-flex';
+      document.getElementById('btnRestartPart1').style.display = 'inline-flex';
       document.getElementById('tabSpeak').classList.remove('locked');
     });
 
@@ -1279,6 +1296,8 @@
       stopActiveMic();
       audioEl.pause();
       audioEl.currentTime = 0;
+      audioSeek.value = 0;
+      audioTime.textContent = `0:00 / ${fmtTime(audioEl.duration)}`;
       btnPlayAudio.textContent = '▶️ Play Audio';
 
       userTicks = {};
@@ -1294,6 +1313,7 @@
       document.getElementById('btnToggleScript').textContent = '📄 Show Audio Script';
       document.getElementById('btnCheckPart1').style.display = 'inline-flex';
       document.getElementById('btnGoSpeak').style.display = 'none';
+      document.getElementById('btnRestartPart1').style.display = 'none';
       tabSpeak.classList.add('locked');
 
       renderTickList();
@@ -1302,6 +1322,29 @@
       switchTab('listen');
     }
 
+    async function confirmRestart() {
+      if (isSubmittingScore) return;
+      const hasProgress = Object.keys(userTicks).length > 0 || part1Checked || speakPassed.size > 0;
+      if (!hasProgress || hasSubmittedFinal) {
+        resetAll();
+        return;
+      }
+      const res = await Swal.fire({
+        title: 'Restart Lesson?',
+        text: 'Clear all answers and start again from Part 1?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#ea580c',
+        cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Restart',
+        cancelButtonText: 'Cancel'
+      });
+      if (res.isConfirmed) resetAll();
+    }
+
+    document.getElementById('btnRestartTop').addEventListener('click', confirmRestart);
+    document.getElementById('btnRestartPart1').addEventListener('click', confirmRestart);
+    document.getElementById('btnRestartPart2').addEventListener('click', confirmRestart);
     document.getElementById('btnPlayAgain').addEventListener('click', resetAll);
     document.getElementById('btnCloseScore').addEventListener('click', () => {
       document.getElementById('scoreModal').classList.remove('open');
