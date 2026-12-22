@@ -96,7 +96,7 @@
     .hero h1 span { color: var(--coral); }
     .hero p { color: var(--muted); font-size: 0.92rem; }
 
-    /* Collapsible Grammar & Example Card */
+    /* Collapsible Grammar Guide */
     .guide-card {
       background: #fff; border-radius: 18px; padding: 14px 16px;
       border: 2px solid #ddd6fe; box-shadow: 0 8px 20px rgba(79, 70, 229, 0.08);
@@ -363,13 +363,13 @@
     <section class="hero">
       <div class="unit-pill">🧩 M.1 UNIT 10a • GOING TO (QUESTIONS)</div>
       <h1>Put the <span>Words</span> in Order</h1>
-      <p>Build 4 questions with <strong>be going to</strong>, then choose a correct short answer (16 pts).</p>
+      <p>Build 5 questions with <strong>be going to</strong>, then choose a correct short answer (20 pts).</p>
     </section>
 
-    <!-- Collapsible Grammar Formula & Example 1 -->
+    <!-- Collapsible Grammar Formula & Example -->
     <div class="guide-card">
       <div class="guide-header">
-        <div class="guide-title">📘 Question Formula &amp; Example 1</div>
+        <div class="guide-title">📘 Question Formula &amp; Example</div>
         <button id="btnToggleGuide" class="btn-3d ghost" type="button" style="padding:7px 14px; font-size:0.84rem;">Show Guide</button>
       </div>
       <div id="guideBody" class="guide-body">
@@ -382,8 +382,8 @@
         </div>
         <div class="example-box">
           <div>
-            <strong>Example 1: Are / play / you / football / going to / tomorrow ?</strong>
-            <span>▸ Are you going to play football tomorrow? <em>Yes, I am.</em></span>
+            <strong>Grammar Table Example:</strong>
+            <span>▸ Are you going to travel abroad? <em>Yes, I am. / No, I'm not.</em></span>
           </div>
           <button id="btnListenEx" class="btn-3d indigo" type="button" style="padding:7px 13px; font-size:0.82rem;">🔊 Listen</button>
         </div>
@@ -393,9 +393,9 @@
     <!-- Interactive Quiz Stage -->
     <section class="quiz-card">
       <div class="quiz-topbar">
-        <div id="qCounter" class="q-counter">Question 1 / 4 (Ex. 2)</div>
+        <div id="qCounter" class="q-counter">Question 1 / 5</div>
         <div class="q-stats">
-          <span id="liveScorePill" class="stat-pill">Score: 0/16</span>
+          <span id="liveScorePill" class="stat-pill">Score: 0/20</span>
           <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
           <button id="btnRestartTop" class="btn-restart-pill" type="button">🔄 Restart</button>
         </div>
@@ -484,16 +484,16 @@
 
       <div class="score-circle">
         <div id="finalNetScore" class="big">0</div>
-        <div class="small">out of 16</div>
+        <div class="small">out of 20</div>
       </div>
 
       <div class="breakdown-box">
         <div class="breakdown-row">
-          <span>Question Order (<span id="resOrderCount">0</span>/4 × 2 pts)</span>
+          <span>Question Order (<span id="resOrderCount">0</span>/5 × 2 pts)</span>
           <strong id="resOrderPts">0</strong>
         </div>
         <div class="breakdown-row">
-          <span>Short Answers (<span id="resAnsCount">0</span>/4 × 2 pts)</span>
+          <span>Short Answers (<span id="resAnsCount">0</span>/5 × 2 pts)</span>
           <strong id="resAnsPts">0</strong>
         </div>
         <div class="breakdown-row" style="color:#b45309;">
@@ -502,7 +502,7 @@
         </div>
         <div class="breakdown-row total">
           <span>Final Score</span>
-          <span id="resFinalText">0 / 16</span>
+          <span id="resFinalText">0 / 20</span>
         </div>
       </div>
 
@@ -517,14 +517,29 @@
 
   <script>
     /* =====================================================================
-       1. LESSON DATA (EXERCISES 2-5 FROM TEXTBOOK: 8 SUB-ITEMS x 2 = 16 PTS)
+       1. LESSON DATA (EXERCISES 1-5 FROM TEXTBOOK: 10 SUB-ITEMS x 2 = 20 PTS)
        ===================================================================== */
     const LESSON_NAME = 'ม.1 Unit 10 Travel leisure put the words';
     const STORAGE_KEY = 'kruyanisa_student_profile';
     const POINTS_PER_STEP = 2;
-    const MAX_SCORE = 16;
+    const MAX_SCORE = 20;
 
     const QUESTIONS = [
+      {
+        id: 'q1',
+        bookNum: 1,
+        scrambled: ['Are', 'play', 'you', 'football', 'going to', 'tomorrow'],
+        correctOrder: ['Are', 'you', 'going to', 'play', 'football', 'tomorrow'],
+        fullQuestion: 'Are you going to play football tomorrow?',
+        orderHint: 'เรียงตามสูตร: Are + ประธาน (you) + going to + กริยา (play football) + เวลา (tomorrow)',
+        ansHint: 'คำถามขึ้นต้นด้วย "Are you..." เวลาตอบต้องเปลี่ยนเป็นประธาน "I" (Yes, I am. หรือ No, I\'m not.)',
+        answers: [
+          { text: 'Yes, I am.', valid: true },
+          { text: "No, I'm not.", valid: true },
+          { text: 'Yes, he is.', valid: false },
+          { text: "No, they aren't.", valid: false }
+        ]
+      },
       {
         id: 'q2',
         bookNum: 2,
@@ -594,13 +609,13 @@
     let isSubmittingScore = false;
 
     let currentIdx = 0;
-    let placedIndices = []; // indices into q.scrambled
+    let placedIndices = [];
     let orderChecked = false;
     let answerChecked = false;
 
     let orderCorrectCount = 0;
     let ansCorrectCount = 0;
-    let hintedItems = new Set(); // unique step keys e.g. q2_order, q2_ans
+    let hintedItems = new Set();
     let autoNextTimer = null;
 
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -673,7 +688,7 @@
       orderChecked = false;
       answerChecked = false;
 
-      document.getElementById('qCounter').textContent = `Question ${currentIdx + 1} / ${QUESTIONS.length} (Ex. ${q.bookNum})`;
+      document.getElementById('qCounter').textContent = `Question ${currentIdx + 1} / ${QUESTIONS.length}`;
       document.getElementById('progressFill').style.width = `${(currentIdx / QUESTIONS.length) * 100}%`;
 
       const dropZone = document.getElementById('dropZone');
@@ -702,7 +717,6 @@
       const dropZone = document.getElementById('dropZone');
       const wordBank = document.getElementById('wordBank');
 
-      // Render Drop Zone
       dropZone.innerHTML = '';
       if (placedIndices.length === 0) {
         const ph = document.createElement('span');
@@ -735,7 +749,6 @@
       qm.textContent = '?';
       dropZone.appendChild(qm);
 
-      // Render Word Bank
       wordBank.innerHTML = '';
       q.scrambled.forEach((word, origIdx) => {
         const btn = document.createElement('button');
@@ -918,7 +931,7 @@
     });
 
     document.getElementById('btnListenEx').addEventListener('click', () => {
-      speakText('Are you going to play football tomorrow? Yes, I am.');
+      speakText("Are you going to travel abroad? Yes, I am.");
     });
 
     document.getElementById('btnRestartTop').addEventListener('click', async () => {
