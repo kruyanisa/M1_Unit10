@@ -98,7 +98,7 @@
     }
     .hero p { color: var(--muted); font-size: 0.95rem; }
 
-    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 480px; margin: 0 auto 24px; }
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 480px; margin: 0 auto 22px; }
     .tab-btn {
       font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.98rem; font-weight: 600;
       padding: 13px 16px; border-radius: 16px; border: 2px solid var(--border);
@@ -113,6 +113,23 @@
     .view-section { display: none; }
     .view-section.active { display: block; animation: fadeIn 0.3s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* EXPLORE SET SUB-TABS */
+    .set-tabs {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .set-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.92rem; font-weight: 600;
+      padding: 9px 18px; border-radius: 999px; border: 2px solid #bae6fd;
+      background: rgba(255, 255, 255, 0.9); color: var(--ocean-dark); cursor: pointer;
+      transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .set-pill:hover { border-color: var(--ocean); }
+    .set-pill.active {
+      background: var(--coral); border-color: var(--coral); color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 107, 74, 0.3);
+    }
 
     /* EXPLORE MODE */
     .explore-tip {
@@ -151,7 +168,7 @@
     .img-fallback.show { display: flex; }
 
     .card-body { padding: 14px 16px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .word-title { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; color: var(--ink); line-height: 1.2; }
+    .word-title { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; color: var(--ink); line-height: 1.2; }
     .word-tap-hint { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 
     .btn-audio {
@@ -162,9 +179,9 @@
     }
     .btn-audio:active, .btn-audio.playing { transform: translateY(3px); box-shadow: 0 1px 0 var(--coral-dark); background: #f97316; }
 
-    .back-thai { font-size: 1.55rem; font-weight: 700; }
-    .back-eng { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; opacity: 0.92; background: rgba(255, 255, 255, 0.18); padding: 4px 14px; border-radius: 999px; }
-    .back-ex { font-family: 'Sarabun', sans-serif; font-size: 0.95rem; line-height: 1.45; background: rgba(15, 23, 42, 0.18); padding: 10px 14px; border-radius: 12px; margin-top: 4px; }
+    .back-thai { font-size: 1.4rem; font-weight: 700; }
+    .back-eng { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; opacity: 0.92; background: rgba(255, 255, 255, 0.18); padding: 4px 14px; border-radius: 999px; }
+    .back-ex { font-family: 'Sarabun', sans-serif; font-size: 0.92rem; line-height: 1.45; background: rgba(15, 23, 42, 0.18); padding: 10px 14px; border-radius: 12px; margin-top: 4px; }
 
     .cta-quiz-wrap { text-align: center; margin-top: 26px; }
 
@@ -184,12 +201,15 @@
 
     /* QUIZ MODE */
     .quiz-card {
-      max-width: 660px; margin: 0 auto; background: #fff;
+      max-width: 680px; margin: 0 auto; background: #fff;
       border-radius: var(--radius-lg); padding: 20px;
       box-shadow: var(--shadow-soft); border: 2px solid rgba(2, 132, 199, 0.14);
     }
     .quiz-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .q-counter-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .q-counter { font-family: 'Fredoka', sans-serif; font-size: 1rem; color: var(--ocean-dark); background: #e0f2fe; padding: 6px 14px; border-radius: 999px; }
+    .q-part-badge { font-family: 'Fredoka', sans-serif; font-size: 0.78rem; color: #9a3412; background: #ffedd5; padding: 5px 12px; border-radius: 999px; }
+
     .q-stats { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 600; }
     .stat-pill { padding: 5px 12px; border-radius: 999px; background: #ecfdf5; color: var(--mint-dark); }
     .stat-pill.penalty { background: #fef3c7; color: #b45309; }
@@ -197,8 +217,20 @@
     .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--turquoise), var(--ocean)); border-radius: 999px; transition: width 0.35s ease; }
 
+    /* Part 1: Image Prompt Box (Original) */
     .quiz-media-box { position: relative; border-radius: 18px; overflow: hidden; border: 2px solid #e0f2fe; margin-bottom: 14px; }
     .quiz-media-box .img-frame { aspect-ratio: 16 / 10; border-bottom: none; }
+
+    /* Part 2: Word Prompt Box (New: Word -> Image) */
+    .quiz-word-box {
+      display: none; text-align: center; padding: 24px 18px;
+      border-radius: 18px; border: 2px solid #bae6fd;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fff7ed 100%);
+      margin-bottom: 14px;
+    }
+    .quiz-word-box.show { display: block; animation: fadeIn 0.25s ease; }
+    .quiz-word-sub { font-size: 0.82rem; font-weight: 600; color: var(--ocean-dark); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
+    .quiz-word-main { font-family: 'Fredoka', sans-serif; font-size: clamp(1.65rem, 5vw, 2.35rem); color: var(--ink); line-height: 1.2; }
 
     .quiz-tools { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 
@@ -209,6 +241,7 @@
     }
     .hint-box.show { display: block; }
 
+    /* Part 1 Choices: Text Buttons */
     .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
     @media (max-width: 520px) { .choices-grid { grid-template-columns: 1fr; } }
 
@@ -223,6 +256,36 @@
     .choice-btn.correct { background: var(--mint) !important; border-color: var(--mint-dark) !important; color: #fff !important; box-shadow: 0 5px 0 var(--mint-dark) !important; }
     .choice-btn.wrong { background: var(--rose) !important; border-color: var(--rose-dark) !important; color: #fff !important; box-shadow: 0 5px 0 var(--rose-dark) !important; }
     .choice-btn:disabled { cursor: default; }
+
+    /* Part 2 Choices: Image Cards (2x2 Grid) */
+    .img-choices-grid {
+      display: none; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px;
+    }
+    .img-choices-grid.show { display: grid; }
+    @media (max-width: 420px) { .img-choices-grid { gap: 10px; } }
+
+    .img-choice-btn {
+      position: relative; padding: 6px; border-radius: 18px;
+      border: 3px solid #cbd5e1; background: #fff; cursor: pointer;
+      box-shadow: 0 5px 0 #cbd5e1; transition: all 0.15s ease;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .img-choice-btn:hover:not(:disabled) { border-color: var(--ocean); transform: translateY(-2px); }
+    .img-choice-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .img-choice-btn .img-frame { border-radius: 12px; border-bottom: none; aspect-ratio: 4 / 3; background: #f8fafc; }
+
+    .img-choice-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 2;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.72); color: #fff;
+      font-family: 'Fredoka', sans-serif; font-size: 0.85rem; font-weight: 700;
+      display: grid; place-items: center;
+    }
+    .img-choice-btn.correct { border-color: var(--mint-dark) !important; background: #dcfce7 !important; box-shadow: 0 5px 0 var(--mint-dark) !important; }
+    .img-choice-btn.correct .img-choice-badge { background: var(--mint-dark); }
+    .img-choice-btn.wrong { border-color: var(--rose-dark) !important; background: #fee2e2 !important; box-shadow: 0 5px 0 var(--rose-dark) !important; }
+    .img-choice-btn.wrong .img-choice-badge { background: var(--rose-dark); }
+    .img-choice-btn:disabled { cursor: default; }
 
     .quiz-feedback { min-height: 28px; text-align: center; font-weight: 600; font-size: 0.98rem; margin-bottom: 14px; }
     .quiz-feedback.ok { color: var(--mint-dark); }
@@ -298,23 +361,28 @@
     <section class="hero">
       <div class="unit-pill">☀️ M.1 UNIT 10 • HOLIDAYS</div>
       <h1>Holiday Activities</h1>
-      <p>Listen, repeat, and master 9 holiday activity words</p>
+      <p>Listen, repeat, and master 16 holiday activity words &amp; phrases</p>
     </section>
 
     <nav class="mode-tabs" aria-label="Lesson Modes">
       <button id="tabExplore" class="tab-btn active" type="button">🎧 Explore &amp; Listen</button>
-      <button id="tabQuiz" class="tab-btn" type="button">🏆 Quiz (18 pts)</button>
+      <button id="tabQuiz" class="tab-btn" type="button">🏆 Quiz (32 pts)</button>
     </nav>
 
     <!-- MODE 1: EXPLORE -->
     <section id="exploreSection" class="view-section active">
+      <div class="set-tabs" role="tablist" aria-label="Vocabulary Sets">
+        <button id="setTab1" class="set-pill active" type="button" role="tab" aria-selected="true">🏖️ Set 1: Outdoor Fun (9)</button>
+        <button id="setTab2" class="set-pill" type="button" role="tab" aria-selected="false">🇬🇧 Set 2: UK Activities (7)</button>
+      </div>
+
       <div class="explore-tip">
         💡 Tap the <strong>Speaker</strong> button to listen, or <strong>tap any card</strong> to flip for Thai meaning &amp; example.
       </div>
       <div id="vocabGrid" class="vocab-grid"></div>
       <div class="cta-quiz-wrap">
         <button id="btnStartQuizFromExplore" class="btn-3d coral" type="button">
-          Start Quiz (18 pts) →
+          Start Quiz (32 pts) →
         </button>
       </div>
     </section>
@@ -323,9 +391,12 @@
     <section id="quizSection" class="view-section">
       <div class="quiz-card">
         <div class="quiz-topbar">
-          <div id="qCounter" class="q-counter">Question 1 / 9</div>
+          <div class="q-counter-wrap">
+            <div id="qCounter" class="q-counter">Question 1 / 16</div>
+            <div id="qPartBadge" class="q-part-badge">Part 1 • Picture → Word</div>
+          </div>
           <div class="q-stats">
-            <span id="liveScorePill" class="stat-pill">Score: 0/18</span>
+            <span id="liveScorePill" class="stat-pill">Score: 0/32</span>
             <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
           </div>
         </div>
@@ -334,7 +405,8 @@
           <div id="progressFill" class="progress-fill"></div>
         </div>
 
-        <div class="quiz-media-box">
+        <!-- Part 1 Prompt: Picture -->
+        <div id="quizMediaBox" class="quiz-media-box">
           <div class="img-frame">
             <img id="quizImage" src="" alt="Holiday Activity" />
             <div id="quizImgFallback" class="img-fallback">
@@ -342,6 +414,12 @@
               <span id="quizImgFilename">image.jpg</span>
             </div>
           </div>
+        </div>
+
+        <!-- Part 2 Prompt: Word -->
+        <div id="quizWordBox" class="quiz-word-box">
+          <div class="quiz-word-sub">Choose the matching picture</div>
+          <div id="quizWordPrompt" class="quiz-word-main">go surfing</div>
         </div>
 
         <div class="quiz-tools">
@@ -354,7 +432,13 @@
         </div>
 
         <div id="hintBox" class="hint-box"></div>
+
+        <!-- Part 1 Answers: 4 Text Buttons -->
         <div id="choicesGrid" class="choices-grid"></div>
+
+        <!-- Part 2 Answers: 4 Image Cards -->
+        <div id="imgChoicesGrid" class="img-choices-grid"></div>
+
         <div id="quizFeedback" class="quiz-feedback"></div>
 
         <div class="quiz-footer">
@@ -404,12 +488,12 @@
 
       <div class="score-circle">
         <div id="finalNetScore" class="big">0</div>
-        <div id="finalMaxScore" class="small">out of 18</div>
+        <div id="finalMaxScore" class="small">out of 32</div>
       </div>
 
       <div class="breakdown-box">
         <div class="breakdown-row">
-          <span>Correct (<span id="correctCountText">0</span>/9 × 2 pts)</span>
+          <span>Correct (<span id="correctCountText">0</span>/16 × 2 pts)</span>
           <strong id="rawScoreText">0</strong>
         </div>
         <div class="breakdown-row" style="color:#b45309;">
@@ -418,7 +502,7 @@
         </div>
         <div class="breakdown-row total">
           <span>Final Score</span>
-          <span id="netScoreText">0 / 18</span>
+          <span id="netScoreText">0 / 32</span>
         </div>
       </div>
 
@@ -436,24 +520,38 @@
     const STORAGE_KEY = 'kruyanisa_student_profile';
     const POINTS_PER_ITEM = 2;
 
-    const VOCAB_LIST = [
-      { id: 'hiking', word: 'hiking', thai: 'เดินป่า / เดินเขา', example: 'We are going hiking in the mountains this weekend.', img: 'hiking.jpg', audio: 'hiking.mp3' },
-      { id: 'sunbathing', word: 'sunbathing', thai: 'อาบแดด', example: 'She loves sunbathing on the warm sandy beach.', img: 'sunbathing.jpg', audio: 'sunbathing.mp3' },
-      { id: 'swimming', word: 'swimming', thai: 'ว่ายน้ำ', example: 'The water is clear and great for swimming.', img: 'swimming.jpg', audio: 'swimming.mp3' },
-      { id: 'windsurfing', word: 'windsurfing', thai: 'เล่นวินด์เซิร์ฟ', example: 'Windsurfing is exciting when the sea breeze is strong.', img: 'windsurfing.jpg', audio: 'windsurfing.mp3' },
-      { id: 'white_water_rafting', word: 'white-water rafting', thai: 'ล่องแก่ง', example: 'They went white-water rafting down the fast river.', img: 'white_water_rafting.jpg', audio: 'white_water_rafting.mp3' },
-      { id: 'fishing', word: 'fishing', thai: 'ตกปลา', example: 'My dad enjoys fishing by the quiet lake.', img: 'fishing.jpg', audio: 'fishing.mp3' },
-      { id: 'jet_skiing', word: 'jet-skiing', thai: 'ขี่เจ็ตสกี', example: 'Jet-skiing across the waves is super fast and fun.', img: 'jet_skiing.jpg', audio: 'jet_skiing.mp3' },
-      { id: 'scuba_diving', word: 'scuba diving', thai: 'ดำน้ำลึก', example: 'You can see colorful coral reefs when scuba diving.', img: 'scuba_diving.jpg', audio: 'scuba_diving.mp3' },
-      { id: 'sailing', word: 'sailing', thai: 'ล่องเรือใบ', example: 'We spent the afternoon sailing around the island.', img: 'sailing.jpg', audio: 'sailing.mp3' }
+    /* Set 1: Original 9 Words (Quiz: Picture -> Word) */
+    const VOCAB_SET_1 = [
+      { id: 'hiking', word: 'hiking', thai: 'เดินป่า / เดินเขา', example: 'We are going hiking in the mountains this weekend.', img: 'hiking.jpg', audio: 'hiking.mp3', quizType: 'img-to-word' },
+      { id: 'sunbathing', word: 'sunbathing', thai: 'อาบแดด', example: 'She loves sunbathing on the warm sandy beach.', img: 'sunbathing.jpg', audio: 'sunbathing.mp3', quizType: 'img-to-word' },
+      { id: 'swimming', word: 'swimming', thai: 'ว่ายน้ำ', example: 'The water is clear and great for swimming.', img: 'swimming.jpg', audio: 'swimming.mp3', quizType: 'img-to-word' },
+      { id: 'windsurfing', word: 'windsurfing', thai: 'เล่นวินด์เซิร์ฟ', example: 'Windsurfing is exciting when the sea breeze is strong.', img: 'windsurfing.jpg', audio: 'windsurfing.mp3', quizType: 'img-to-word' },
+      { id: 'white_water_rafting', word: 'white-water rafting', thai: 'ล่องแก่ง', example: 'They went white-water rafting down the fast river.', img: 'white_water_rafting.jpg', audio: 'white_water_rafting.mp3', quizType: 'img-to-word' },
+      { id: 'fishing', word: 'fishing', thai: 'ตกปลา', example: 'My dad enjoys fishing by the quiet lake.', img: 'fishing.jpg', audio: 'fishing.mp3', quizType: 'img-to-word' },
+      { id: 'jet_skiing', word: 'jet-skiing', thai: 'ขี่เจ็ตสกี', example: 'Jet-skiing across the waves is super fast and fun.', img: 'jet_skiing.jpg', audio: 'jet_skiing.mp3', quizType: 'img-to-word' },
+      { id: 'scuba_diving', word: 'scuba diving', thai: 'ดำน้ำลึก', example: 'You can see colorful coral reefs when scuba diving.', img: 'scuba_diving.jpg', audio: 'scuba_diving.mp3', quizType: 'img-to-word' },
+      { id: 'sailing', word: 'sailing', thai: 'ล่องเรือใบ', example: 'We spent the afternoon sailing around the island.', img: 'sailing.jpg', audio: 'sailing.mp3', quizType: 'img-to-word' }
     ];
 
-    const MAX_SCORE = VOCAB_LIST.length * POINTS_PER_ITEM;
+    /* Set 2: New 7 UK Holiday Activity Phrases (Quiz: Word -> Picture) */
+    const VOCAB_SET_2 = [
+      { id: 'go_surfing', word: 'go surfing', thai: 'ไปเล่นกระดานโต้คลื่น', example: 'You can go surfing in Newquay, the surfing capital of England.', img: '01_go_surfing.jpg', audio: 'go_surfing.mp3', quizType: 'word-to-img' },
+      { id: 'buy_souvenirs', word: 'buy souvenirs', thai: 'ซื้อของที่ระลึก', example: 'Tourists love to buy souvenirs at Camden Market.', img: '02_buy_souvenirs.jpg', audio: 'buy_souvenirs.mp3', quizType: 'word-to-img' },
+      { id: 'see_treasures', word: 'see treasures', thai: 'ชมสมบัติล้ำค่า', example: 'Visitors can tour Buckingham Palace and see treasures.', img: '03_see_treasures.jpg', audio: 'see_treasures.mp3', quizType: 'word-to-img' },
+      { id: 'go_punting', word: 'go punting', thai: 'ล่องเรือท้องแบน (ถ่อเรือ)', example: 'Sporty types can go punting on the River Isis in Oxford.', img: '04_go_punting.jpg', audio: 'go_punting.mp3', quizType: 'word-to-img' },
+      { id: 'make_new_friends', word: 'make new friends', thai: 'ทำความรู้จักเพื่อนใหม่', example: 'Have fun and make new friends riding the waves.', img: '05_make_new_friends.jpg', audio: 'make_new_friends.mp3', quizType: 'word-to-img' },
+      { id: 'walk_through_the_streets', word: 'walk through the streets', thai: 'เดินเล่นไปตามถนน', example: 'Enjoy a walk through the streets of charming Oxford.', img: '06_walk_through_the_streets.jpg', audio: 'walk_through_the_streets.mp3', quizType: 'word-to-img' },
+      { id: 'go_on_a_boat_trip', word: 'go on a boat trip', thai: 'ไปล่องเรือเที่ยว', example: 'Join us to go on a boat trip in Scotland.', img: '07_go_on_a_boat_trip.jpg', audio: 'go_on_a_boat_trip.mp3', quizType: 'word-to-img' }
+    ];
+
+    const ALL_VOCAB = [...VOCAB_SET_1, ...VOCAB_SET_2];
+    const MAX_SCORE = ALL_VOCAB.length * POINTS_PER_ITEM; // 32
 
     let currentStudent = null;
     let currentAudio = null;
     let isSubmittingScore = false;
     let autoNextTimer = null;
+    let activeExploreSet = 1;
 
     let quizQuestions = [];
     let currentQIndex = 0;
@@ -497,7 +595,7 @@
         if ('speechSynthesis' in window) {
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(item.word);
-          u.lang = 'en-US'; u.rate = 0.88;
+          u.lang = 'en-GB'; u.rate = 0.88;
           window.speechSynthesis.speak(u);
         }
       };
@@ -597,11 +695,21 @@
       }
     });
 
-    // Explore Mode
-    function renderExploreCards() {
+    // Explore Mode (Tabbed by Set 1 / Set 2)
+    function renderExploreCards(setNum = activeExploreSet) {
+      activeExploreSet = setNum;
+      const tab1 = document.getElementById('setTab1');
+      const tab2 = document.getElementById('setTab2');
+      tab1.classList.toggle('active', setNum === 1);
+      tab1.setAttribute('aria-selected', setNum === 1 ? 'true' : 'false');
+      tab2.classList.toggle('active', setNum === 2);
+      tab2.setAttribute('aria-selected', setNum === 2 ? 'true' : 'false');
+
+      const list = setNum === 1 ? VOCAB_SET_1 : VOCAB_SET_2;
       const grid = document.getElementById('vocabGrid');
       grid.innerHTML = '';
-      VOCAB_LIST.forEach((item) => {
+
+      list.forEach((item) => {
         const card = document.createElement('div');
         card.className = 'flip-card';
         card.innerHTML = `
@@ -642,7 +750,10 @@
       });
     }
 
-    // Quiz Mode
+    document.getElementById('setTab1').addEventListener('click', () => renderExploreCards(1));
+    document.getElementById('setTab2').addEventListener('click', () => renderExploreCards(2));
+
+    // Quiz Mode (Part 1: 9 Picture->Word + Part 2: 7 Word->Picture)
     function shuffle(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -662,7 +773,7 @@
 
     function startQuiz() {
       clearTimeout(autoNextTimer);
-      quizQuestions = shuffle(VOCAB_LIST);
+      quizQuestions = [...shuffle(VOCAB_SET_1), ...shuffle(VOCAB_SET_2)];
       currentQIndex = 0;
       correctCount = 0;
       hintedItems = new Set();
@@ -687,14 +798,6 @@
       document.getElementById('qCounter').textContent = `Question ${currentQIndex + 1} / ${quizQuestions.length}`;
       document.getElementById('progressFill').style.width = `${(currentQIndex / quizQuestions.length) * 100}%`;
 
-      const quizImg = document.getElementById('quizImage');
-      const fallback = document.getElementById('quizImgFallback');
-      document.getElementById('quizImgFilename').textContent = item.img;
-      quizImg.style.display = 'block';
-      fallback.classList.remove('show');
-      quizImg.src = item.img;
-      quizImg.onerror = () => { quizImg.style.display = 'none'; fallback.classList.add('show'); };
-
       const hintBox = document.getElementById('hintBox');
       hintBox.classList.remove('show');
       hintBox.textContent = '';
@@ -706,30 +809,86 @@
       const btnNext = document.getElementById('btnNextQuestion');
       btnNext.style.display = 'none';
       btnNext.textContent = currentQIndex === quizQuestions.length - 1 ? 'Finish & Submit Score 🏆' : 'Next Question →';
-
       document.getElementById('btnQuizHint').disabled = false;
 
-      const distractors = shuffle(VOCAB_LIST.filter((v) => v.id !== item.id)).slice(0, 3);
-      const options = shuffle([item, ...distractors]);
-
+      const mediaBox = document.getElementById('quizMediaBox');
+      const wordBox = document.getElementById('quizWordBox');
       const choicesGrid = document.getElementById('choicesGrid');
-      choicesGrid.innerHTML = '';
-      options.forEach((opt) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'choice-btn';
-        btn.textContent = opt.word;
-        btn.dataset.id = opt.id;
-        btn.addEventListener('click', () => handleChoiceClick(btn, opt, item));
-        choicesGrid.appendChild(btn);
-      });
+      const imgChoicesGrid = document.getElementById('imgChoicesGrid');
+      const partBadge = document.getElementById('qPartBadge');
+
+      if (item.quizType === 'img-to-word') {
+        // Part 1: Original 9 Words (Picture -> Choose Word)
+        partBadge.textContent = 'Part 1 • Picture → Word';
+        mediaBox.style.display = 'block';
+        wordBox.classList.remove('show');
+        choicesGrid.style.display = 'grid';
+        imgChoicesGrid.classList.remove('show');
+        imgChoicesGrid.innerHTML = '';
+
+        const quizImg = document.getElementById('quizImage');
+        const fallback = document.getElementById('quizImgFallback');
+        document.getElementById('quizImgFilename').textContent = item.img;
+        quizImg.style.display = 'block';
+        fallback.classList.remove('show');
+        quizImg.src = item.img;
+        quizImg.onerror = () => { quizImg.style.display = 'none'; fallback.classList.add('show'); };
+
+        const distractors = shuffle(VOCAB_SET_1.filter((v) => v.id !== item.id)).slice(0, 3);
+        const options = shuffle([item, ...distractors]);
+
+        choicesGrid.innerHTML = '';
+        options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.textContent = opt.word;
+          btn.dataset.id = opt.id;
+          btn.addEventListener('click', () => handleChoiceClick(btn, opt, item, '#choicesGrid .choice-btn'));
+          choicesGrid.appendChild(btn);
+        });
+      } else {
+        // Part 2: New 7 Phrases (Word -> Choose Picture)
+        partBadge.textContent = 'Part 2 • Word → Picture';
+        mediaBox.style.display = 'none';
+        wordBox.classList.add('show');
+        document.getElementById('quizWordPrompt').textContent = item.word;
+        choicesGrid.style.display = 'none';
+        choicesGrid.innerHTML = '';
+        imgChoicesGrid.classList.add('show');
+
+        const distractors = shuffle(VOCAB_SET_2.filter((v) => v.id !== item.id)).slice(0, 3);
+        const options = shuffle([item, ...distractors]);
+        const letters = ['A', 'B', 'C', 'D'];
+
+        imgChoicesGrid.innerHTML = '';
+        options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'img-choice-btn';
+          btn.dataset.id = opt.id;
+          btn.setAttribute('aria-label', `Option ${letters[idx]}`);
+          btn.innerHTML = `
+            <span class="img-choice-badge">${letters[idx]}</span>
+            <div class="img-frame">
+              <img src="${opt.img}" alt="Choice ${letters[idx]}" loading="lazy" />
+              <div class="img-fallback"><span style="font-size:1.8rem;">🖼️</span><span>${opt.img}</span></div>
+            </div>
+          `;
+          const imgEl = btn.querySelector('img');
+          const fbEl = btn.querySelector('.img-fallback');
+          imgEl.addEventListener('error', () => { imgEl.style.display = 'none'; fbEl.classList.add('show'); });
+          btn.addEventListener('click', () => handleChoiceClick(btn, opt, item, '#imgChoicesGrid .img-choice-btn'));
+          imgChoicesGrid.appendChild(btn);
+        });
+      }
     }
 
-    function handleChoiceClick(clickedBtn, chosenOpt, correctItem) {
+    function handleChoiceClick(clickedBtn, chosenOpt, correctItem, selector) {
       if (answeredCurrent) return;
       answeredCurrent = true;
 
-      const allBtns = document.querySelectorAll('#choicesGrid .choice-btn');
+      const allBtns = document.querySelectorAll(selector);
       allBtns.forEach((b) => (b.disabled = true));
       document.getElementById('btnQuizHint').disabled = true;
 
@@ -744,7 +903,6 @@
         playSfxCorrect();
         updateLiveScoreUI();
 
-        // Auto-advance on correct answer
         autoNextTimer = setTimeout(() => {
           goToNextStep();
         }, 900);
@@ -773,13 +931,17 @@
         updateLiveScoreUI();
       }
       const hintBox = document.getElementById('hintBox');
-      hintBox.innerHTML = `💡 <strong>Hint:</strong> "${item.thai}" (starts with <strong>${item.word.charAt(0).toUpperCase()}</strong>)`;
+      if (item.quizType === 'img-to-word') {
+        hintBox.innerHTML = `💡 <strong>Hint:</strong> "${item.thai}" (starts with <strong>${item.word.charAt(0).toUpperCase()}</strong>)`;
+      } else {
+        hintBox.innerHTML = `💡 <strong>Hint:</strong> "${item.word}" = <strong>${item.thai}</strong>`;
+      }
       hintBox.classList.add('show');
     });
 
     document.getElementById('btnNextQuestion').addEventListener('click', goToNextStep);
 
-    // Resolve Google Apps Script Endpoint from quiz-config.js (supports const/let/var/window)
+    // Resolve Google Apps Script Endpoint from quiz-config.js
     function resolveScriptEndpoint() {
       try {
         if (typeof QUIZ_CONFIG !== 'undefined' && QUIZ_CONFIG) {
@@ -887,7 +1049,7 @@
     document.getElementById('btnPlayAgain').addEventListener('click', () => { document.getElementById('scoreModal').classList.remove('open'); switchMode('quiz'); });
     document.getElementById('btnBackExplore').addEventListener('click', () => { document.getElementById('scoreModal').classList.remove('open'); switchMode('explore'); });
 
-    renderExploreCards();
+    renderExploreCards(1);
     loadSavedStudent();
   </script>
 </body>
