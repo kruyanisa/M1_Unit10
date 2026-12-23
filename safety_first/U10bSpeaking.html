@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.1 Unit 10b: Safety First – Speaking</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+  <style>
+    :root {
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --sky: #0284c7;
+      --coral: #f43f5e;
+      --coral-dark: #be123c;
+      --sun: #f59e0b;
+      --sun-dark: #b45309;
+      --must-green: #10b981;
+      --must-dark: #047857;
+      --navy: #0f172a;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #ccfbf1;
+      --radius-lg: 24px;
+      --shadow-card: 0 14px 32px rgba(13, 148, 136, 0.13);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 6%, rgba(13, 148, 136, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 92% 10%, rgba(244, 63, 94, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 96%, rgba(245, 158, 11, 0.16) 0%, transparent 45%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 52px;
+    }
+
+    /* Student Profile Bar */
+    .profile-bar {
+      position: sticky; top: 0; z-index: 60;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(13, 148, 136, 0.18);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .profile-bar.visible { display: flex; }
+
+    .student-badge { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .student-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--coral));
+      color: #fff; display: grid; place-items: center;
+      font-family: 'Fredoka', sans-serif; font-weight: 700; flex-shrink: 0;
+    }
+    .student-meta { font-size: 0.85rem; line-height: 1.25; overflow: hidden; }
+    .student-meta strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .student-meta span { color: var(--muted); font-size: 0.78rem; }
+
+    .btn-switch {
+      border: none; background: #ffe4e6; color: var(--coral-dark);
+      font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-switch:hover { background: #fecdd3; }
+
+    .app-wrap { max-width: 760px; margin: 0 auto; padding: 18px 14px 30px; }
+
+    /* Hero */
+    .hero { text-align: center; margin-bottom: 16px; }
+    .unit-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, var(--teal), var(--sky));
+      color: #fff; font-family: 'Fredoka', sans-serif; font-size: 0.82rem;
+      letter-spacing: 0.5px; padding: 6px 16px; border-radius: 999px;
+      box-shadow: 0 5px 14px rgba(13, 148, 136, 0.26); margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.7rem, 5vw, 2.45rem);
+      color: var(--navy); line-height: 1.15; margin-bottom: 4px;
+    }
+    .hero h1 span { color: var(--coral); }
+    .hero p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Speaking Pattern Strip */
+    .pattern-strip {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .pattern-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.88rem; font-weight: 600;
+      padding: 7px 15px; border-radius: 999px; background: #fff;
+      border: 2px solid transparent; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .pattern-pill.must { border-color: #6ee7b7; color: var(--must-dark); background: #ecfdf5; }
+    .pattern-pill.mustnt { border-color: #fda4af; color: var(--coral-dark); background: #fff1f2; }
+
+    /* Main Studio Card */
+    .studio-card {
+      background: var(--card); border-radius: var(--radius-lg); padding: 18px 16px 22px;
+      box-shadow: var(--shadow-card); border: 2px solid var(--border);
+    }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .q-counter {
+      font-family: 'Fredoka', sans-serif; font-size: 0.94rem;
+      color: var(--teal-dark); background: #ccfbf1;
+      padding: 6px 14px; border-radius: 999px;
+    }
+    .stats-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .stat-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.83rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px; background: #dcfce7; color: var(--must-dark);
+    }
+    .stat-pill.penalty { background: #fef3c7; color: var(--sun-dark); }
+    .btn-restart-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      background: #ffe4e6; border: 1.5px solid #fda4af; color: var(--coral-dark);
+    }
+
+    .progress-track {
+      width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px;
+      overflow: hidden; margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--sun), var(--coral));
+      transition: width 0.35s ease;
+    }
+
+    /* 16:9 Visual Prompt Stage */
+    .visual-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #0f172a; border-radius: 18px; overflow: hidden;
+      border: 3px solid #99f6e4; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .visual-stage img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
+    .rule-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 4;
+      font-family: 'Fredoka', sans-serif; font-size: 0.98rem; font-weight: 700;
+      letter-spacing: 0.5px; padding: 6px 16px; border-radius: 999px;
+      color: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+    }
+    .rule-badge.must { background: var(--must-green); }
+    .rule-badge.mustnt { background: var(--coral); }
+
+    .prompt-instruction {
+      text-align: center; font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: clamp(1.05rem, 3.2vw, 1.28rem); color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    /* Hint Reveal Box */
+    .hint-box {
+      display: none; text-align: center; background: #fffbeb;
+      border: 2px dashed #fbbf24; border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+    .hint-box.show { display: block; }
+    .hint-sentence {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.2rem;
+      color: #92400e; font-weight: 600; margin-bottom: 4px;
+    }
+    .hint-thai { font-size: 0.88rem; color: #78350f; margin-bottom: 9px; }
+
+    /* Live Microphone Dock */
+    .mic-dock {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .mic-btn-wrap { position: relative; display: grid; place-items: center; }
+
+    .btn-mic {
+      position: relative; z-index: 2;
+      width: 86px; height: 86px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(145deg, var(--teal), var(--sky)); color: #fff;
+      display: grid; place-items: center;
+      box-shadow: 0 7px 0 var(--teal-dark), 0 12px 24px rgba(13, 148, 136, 0.32);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
+    }
+    .btn-mic:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 3px 0 var(--teal-dark); }
+    .btn-mic.listening {
+      background: linear-gradient(145deg, var(--coral), #fb7185);
+      box-shadow: 0 6px 0 var(--coral-dark), 0 12px 26px rgba(244, 63, 94, 0.4);
+    }
+    .btn-mic:disabled { background: #cbd5e1; box-shadow: 0 4px 0 #94a3b8; cursor: not-allowed; }
+
+    .pulse-ring {
+      position: absolute; width: 86px; height: 86px; border-radius: 50%;
+      border: 3px solid var(--coral); opacity: 0; pointer-events: none;
+    }
+    .mic-btn-wrap.listening .pulse-ring {
+      animation: micPulse 1.25s ease-out infinite;
+    }
+    @keyframes micPulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .mic-status {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.92rem;
+      color: var(--muted); text-align: center;
+    }
+    .mic-status.listening { color: var(--coral-dark); font-weight: 600; }
+
+    /* Transcript Box */
+    .transcript-box {
+      width: 100%; min-height: 52px; border-radius: 14px;
+      background: #f8fafc; border: 2px solid #e2e8f0;
+      padding: 11px 14px; text-align: center;
+      font-family: 'Prompt', sans-serif; font-size: 1rem; color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .transcript-box.ok { background: #ecfdf5; border-color: var(--must-green); color: var(--must-dark); font-weight: 600; }
+    .transcript-box.err { background: #fff1f2; border-color: #fda4af; color: var(--coral-dark); }
+
+    /* Secondary Action Row */
+    .tools-row {
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+
+    /* Optional Type Fallback */
+    .type-fallback {
+      display: none; gap: 8px; margin-bottom: 12px;
+    }
+    .type-fallback.open { display: flex; }
+    .type-fallback input {
+      flex: 1; padding: 11px 14px; border-radius: 13px; border: 2px solid #cbd5e1;
+      font-family: 'Prompt', sans-serif; font-size: 0.96rem; outline: none;
+    }
+    .type-fallback input:focus { border-color: var(--teal); }
+
+    .feedback-msg {
+      min-height: 26px; text-align: center; font-weight: 600; font-size: 0.96rem;
+      margin-bottom: 10px; line-height: 1.4;
+    }
+    .feedback-msg.ok { color: var(--must-dark); }
+    .feedback-msg.err { color: var(--coral-dark); }
+
+    /* 3D Buttons */
+    .btn-3d {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-weight: 600; font-size: 0.9rem;
+      padding: 10px 16px; border-radius: 13px; border: none; cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+    }
+    .btn-3d.teal { background: var(--teal); color: #fff; box-shadow: 0 4px 0 var(--teal-dark); }
+    .btn-3d.teal:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--teal-dark); }
+    .btn-3d.coral { background: var(--coral); color: #fff; box-shadow: 0 4px 0 var(--coral-dark); }
+    .btn-3d.coral:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--coral-dark); }
+    .btn-3d.sun { background: var(--sun); color: #451a03; box-shadow: 0 4px 0 var(--sun-dark); }
+    .btn-3d.sun:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--sun-dark); }
+    .btn-3d.ghost { background: #f1f5f9; color: var(--ink); box-shadow: 0 4px 0 #cbd5e1; }
+    .btn-3d.ghost:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .btn-3d:disabled { background: #cbd5e1 !important; color: #64748b !important; box-shadow: 0 3px 0 #94a3b8 !important; cursor: not-allowed; opacity: 0.82; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 120; background: rgba(15, 23, 42, 0.66);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .modal-card {
+      width: 100%; max-width: 430px; background: #fff; border-radius: 22px;
+      padding: 26px 22px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.3);
+      border: 2px solid #99f6e4;
+    }
+    .modal-tag { display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.78rem; background: #ccfbf1; color: var(--teal-dark); padding: 5px 12px; border-radius: 999px; margin-bottom: 8px; }
+    .modal-title { font-family: 'Fredoka', sans-serif; font-size: 1.6rem; color: var(--ink); margin-bottom: 6px; }
+    .modal-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input {
+      width: 100%; padding: 11px 14px; border-radius: 13px; border: 2px solid #cbd5e1;
+      font-family: 'Prompt', sans-serif; font-size: 0.95rem; outline: none;
+    }
+    .form-group input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.15); }
+    .form-error { color: var(--coral-dark); font-size: 0.84rem; font-weight: 500; min-height: 20px; margin-bottom: 10px; }
+
+    .score-circle {
+      width: 116px; height: 116px; margin: 8px auto 16px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--coral)); color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.28);
+    }
+    .score-circle .big { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; line-height: 1; }
+    .score-circle .small { font-size: 0.82rem; opacity: 0.94; }
+
+    .breakdown-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem; }
+    .breakdown-row { display: flex; justify-content: space-between; padding: 4px 0; }
+    .breakdown-row.total { border-top: 1.5px dashed #cbd5e1; margin-top: 6px; padding-top: 8px; font-weight: 700; color: var(--teal-dark); font-size: 1rem; }
+
+    .save-status { text-align: center; font-size: 0.86rem; font-weight: 600; padding: 9px; border-radius: 11px; margin-bottom: 16px; background: #fef3c7; color: #92400e; }
+    .save-status.success { background: #dcfce7; color: #166534; }
+    .save-status.error { background: #fee2e2; color: #991b1b; }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions .btn-3d { flex: 1; }
+  </style>
+</head>
+<body>
+  <!-- Top Student Profile Bar -->
+  <header id="profileBar" class="profile-bar">
+    <div class="student-badge">
+      <div id="studentAvatar" class="student-avatar">S</div>
+      <div class="student-meta">
+        <strong id="displayStudentName">Student Name</strong>
+        <span id="displayStudentInfo">Room • ID</span>
+      </div>
+    </div>
+    <button id="btnSwitchAccount" class="btn-switch" type="button">Switch Account</button>
+  </header>
+
+  <main class="app-wrap">
+    <section class="hero">
+      <div class="unit-pill">🎙️ M.1 UNIT 10b • SAFETY FIRST (EX. 3)</div>
+      <h1>Beach Safety <span>Speaking</span></h1>
+      <p>Look at each picture and say what you <strong>must</strong> or <strong>mustn't</strong> do at the beach!</p>
+    </section>
+
+    <div class="pattern-strip" aria-label="Sentence Patterns">
+      <span class="pattern-pill must">✅ You must + V.1</span>
+      <span class="pattern-pill mustnt">🚫 You mustn't + V.1</span>
+    </div>
+
+    <section class="studio-card">
+      <div class="topbar">
+        <div id="qCounter" class="q-counter">Card 1 / 6</div>
+        <div class="stats-group">
+          <span id="liveScorePill" class="stat-pill">Score: 0/12</span>
+          <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
+          <button id="btnRestart" class="btn-restart-pill" type="button">🔄 Restart</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <!-- 16:9 Action Picture -->
+      <div class="visual-stage">
+        <span id="ruleBadge" class="rule-badge must">✅ MUST</span>
+        <img id="cardImage" src="protect_your_eyes.jpg" alt="Beach Safety Action" />
+      </div>
+
+      <div id="promptInstruction" class="prompt-instruction">
+        Tap the microphone and speak the rule!
+      </div>
+
+      <!-- Hint Box (Revealed on Hint Click -1 pt) -->
+      <div id="hintBox" class="hint-box">
+        <div id="hintSentence" class="hint-sentence"></div>
+        <div id="hintThai" class="hint-thai"></div>
+        <button id="btnHintListen" class="btn-3d teal" type="button" style="padding:7px 14px; font-size:0.84rem;">
+          🔊 Listen Model
+        </button>
+      </div>
+
+      <!-- Microphone Area -->
+      <div class="mic-dock">
+        <div id="micWrap" class="mic-btn-wrap">
+          <span class="pulse-ring" aria-hidden="true"></span>
+          <button id="btnMic" class="btn-mic" type="button" aria-label="Tap to Speak">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="11" rx="3"/>
+              <path d="M5 10a7 7 0 0 0 14 0"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+              <line x1="8" y1="22" x2="16" y2="22"/>
+            </svg>
+          </button>
+        </div>
+        <div id="micStatus" class="mic-status">Tap the microphone and speak clearly</div>
+        <div id="transcriptBox" class="transcript-box">Your spoken sentence will appear here...</div>
+      </div>
+
+      <!-- Tools Row -->
+      <div class="tools-row">
+        <button id="btnHint" class="btn-3d sun" type="button">💡 Hint (-1 pt)</button>
+        <button id="btnToggleType" class="btn-3d ghost" type="button">⌨️ Type Answer</button>
+        <button id="btnSkip" class="btn-3d ghost" type="button">Skip →</button>
+      </div>
+
+      <!-- Keyboard Fallback -->
+      <form id="typeFallback" class="type-fallback" novalidate>
+        <input id="typeInput" type="text" placeholder="Type: You must / mustn't ..." autocomplete="off" />
+        <button type="submit" class="btn-3d teal">Check ✓</button>
+      </form>
+
+      <div id="feedbackMsg" class="feedback-msg"></div>
+
+      <button id="btnNext" class="btn-3d coral" type="button" style="display:none; width:100%;">
+        Next Question →
+      </button>
+    </section>
+  </main>
+
+  <!-- ENGLISH-ONLY LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+    <div class="modal-card">
+      <span class="modal-tag">M.1 • UNIT 10b SPEAKING</span>
+      <h2 id="loginHeading" class="modal-title">Student Check-In</h2>
+      <p class="modal-sub">Enter your details to start the Beach Safety Speaking activity and save your score.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="inputFullName">Full Name</label>
+          <input id="inputFullName" type="text" placeholder="e.g. Somchai Jaidee" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="inputRoom">Class / Room</label>
+          <input id="inputRoom" type="text" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="inputStudentId">Student ID (5 digits)</label>
+          <input id="inputStudentId" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div id="loginError" class="form-error"></div>
+        <button type="submit" class="btn-3d teal" style="width:100%;">Start Lesson →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCORE MODAL -->
+  <div id="scoreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoreHeading">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag">SPEAKING COMPLETED</span>
+      <h2 id="scoreHeading" class="modal-title">Great Speaking! 🎙️</h2>
+
+      <div class="score-circle">
+        <div id="finalNetScore" class="big">0</div>
+        <div class="small">out of 12</div>
+      </div>
+
+      <div class="breakdown-box">
+        <div class="breakdown-row">
+          <span>Passed (<span id="resCorrectCount">0</span>/6 × 2 pts)</span>
+          <strong id="resRawPts">0</strong>
+        </div>
+        <div class="breakdown-row" style="color:#b45309;">
+          <span>Hint Penalty (<span id="resHintCount">0</span> × -1 pt)</span>
+          <strong id="resHintPts">-0</strong>
+        </div>
+        <div class="breakdown-row total">
+          <span>Final Score</span>
+          <span id="resFinalText">0 / 12</span>
+        </div>
+      </div>
+
+      <div id="saveStatus" class="save-status">⏳ Saving score to Google Sheets...</div>
+
+      <div class="modal-actions">
+        <button id="btnPlayAgain" class="btn-3d coral" type="button" disabled>Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. SPEAKING ITEMS (EX. 3: 6 ACTION CARDS x 2 PTS = 12 PTS)
+       ===================================================================== */
+    const LESSON_NAME = 'ม.1 Unit 10 safety first speaking';
+    const STORAGE_KEY = 'kruyanisa_student_profile';
+    const POINTS_PER_ITEM = 2;
+
+    const SPEAKING_ITEMS = [
+      {
+        id: 'sp_sunglasses',
+        img: 'protect_your_eyes.jpg',
+        mode: 'must',
+        answer: 'You must wear sunglasses.',
+        thai: 'คุณต้องสวมแว่นกันแดด',
+        matchGroups: [['wear', 'put on', 'use'], ['sunglass', 'glasses']]
+      },
+      {
+        id: 'sp_eating',
+        img: 'snacking_and_swimming.jpg',
+        mode: 'mustnt',
+        answer: "You mustn't swim after eating.",
+        thai: 'คุณต้องไม่ว่ายน้ำหลังรับประทานอาหาร',
+        matchGroups: [['swim'], ['eat', 'snack', 'food', 'stomach', 'meal']]
+      },
+      {
+        id: 'sp_water',
+        img: 'stay_cool.jpg',
+        mode: 'must',
+        answer: 'You must drink plenty of water.',
+        thai: 'คุณต้องดื่มน้ำให้มากๆ',
+        matchGroups: [['drink'], ['water']]
+      },
+      {
+        id: 'sp_flipflops',
+        img: 'protect_your_feet.jpg',
+        mode: 'must',
+        answer: 'You must wear flip-flops.',
+        thai: 'คุณต้องสวมรองเท้าแตะแบบคีบ',
+        matchGroups: [['wear', 'put on'], ['flip', 'flop', 'sandal']]
+      },
+      {
+        id: 'sp_hat',
+        img: 'wear_a_hat.jpg',
+        mode: 'must',
+        answer: 'You must wear a hat.',
+        thai: 'คุณต้องสวมหมวก',
+        matchGroups: [['wear', 'put on'], ['hat', 'cap']]
+      },
+      {
+        id: 'sp_windsurfers',
+        img: 'beware_of_windsurfers.jpg',
+        mode: 'mustnt',
+        answer: "You mustn't swim near windsurfers.",
+        thai: 'คุณต้องไม่ว่ายน้ำใกล้นักเล่นวินด์เซิร์ฟ',
+        matchGroups: [['swim'], ['windsurf', 'wind surf', 'wind surface', 'surfer']]
+      }
+    ];
+
+    const MAX_SCORE = SPEAKING_ITEMS.length * POINTS_PER_ITEM; // 12
+
+    /* =====================================================================
+       2. STATE, SFX & SPEECH ENGINES (STT + TTS)
+       ===================================================================== */
+    let currentStudent = null;
+    let isSubmittingScore = false;
+
+    let currentIdx = 0;
+    let passedCount = 0;
+    let itemDone = false;
+    let hintedItems = new Set();
+    let autoNextTimer = null;
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isListening = false;
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let sfxCtx = null;
+    function playTone(freq, dur, type = 'triangle', delay = 0, vol = 0.14) {
+      try {
+        if (!sfxCtx) sfxCtx = new AudioCtx();
+        if (sfxCtx.state === 'suspended') sfxCtx.resume();
+        const osc = sfxCtx.createOscillator();
+        const g = sfxCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, sfxCtx.currentTime + delay);
+        g.gain.setValueAtTime(vol, sfxCtx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + delay + dur);
+        osc.connect(g); g.connect(sfxCtx.destination);
+        osc.start(sfxCtx.currentTime + delay);
+        osc.stop(sfxCtx.currentTime + delay + dur);
+      } catch (_) {}
+    }
+    const playSfxStart = () => playTone(620, 0.08, 'sine', 0, 0.12);
+    const playSfxCorrect = () => { playTone(523.25, 0.12, 'triangle', 0); playTone(659.25, 0.14, 'triangle', 0.09); playTone(783.99, 0.22, 'triangle', 0.18); };
+    const playSfxWrong = () => { playTone(260, 0.16, 'sawtooth', 0, 0.1); playTone(200, 0.22, 'sawtooth', 0.13, 0.1); };
+    const playSfxFanfare = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.2, 'triangle', i * 0.09));
+
+    function speakModel(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* =====================================================================
+       3. SMART SPOKEN & TYPED ANSWER MATCHER
+       ===================================================================== */
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/[’'`]/g, "'")
+        .replace(/[^a-z'\s-]/g, ' ')
+        .replace(/-/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function evaluateUtterance(rawText, item) {
+      const text = normalizeText(rawText);
+      const hasMustnt = /\b(mustn't|mustnt|must not|musn't|musnt|masan|mussen)\b/.test(text);
+      const hasMust = /\bmust\b/.test(text) && !hasMustnt;
+
+      const modalOk = item.mode === 'must' ? hasMust : hasMustnt;
+      if (!modalOk) {
+        return {
+          ok: false,
+          reason: item.mode === 'must'
+            ? 'Remember to use "You must ..."'
+            : 'Remember to use "You mustn\'t ..." (or "must not")'
+        };
+      }
+
+      const groupsOk = item.matchGroups.every((group) =>
+        group.some((kw) => text.includes(kw))
+      );
+
+      if (!groupsOk) {
+        return {
+          ok: false,
+          reason: 'Almost there! Say the full action shown in the picture (or tap Hint).'
+        };
+      }
+      return { ok: true };
+    }
+
+    /* =====================================================================
+       4. LESSON RENDER & FLOW
+       ===================================================================== */
+    const micWrap = document.getElementById('micWrap');
+    const btnMic = document.getElementById('btnMic');
+    const micStatus = document.getElementById('micStatus');
+    const transcriptBox = document.getElementById('transcriptBox');
+    const feedbackMsg = document.getElementById('feedbackMsg');
+    const btnNext = document.getElementById('btnNext');
+    const typeFallback = document.getElementById('typeFallback');
+    const typeInput = document.getElementById('typeInput');
+
+    function updateStatsUI() {
+      const raw = passedCount * POINTS_PER_ITEM;
+      const pen = hintedItems.size;
+      const net = Math.max(0, raw - pen);
+      document.getElementById('liveScorePill').textContent = `Score: ${net}/${MAX_SCORE}`;
+      document.getElementById('livePenaltyPill').textContent = `Hint: -${pen}`;
+    }
+
+    function stopRecognition() {
+      if (recognition && isListening) {
+        try { recognition.abort(); } catch (_) {}
+      }
+      isListening = false;
+      micWrap.classList.remove('listening');
+      btnMic.classList.remove('listening');
+    }
+
+    function startLesson() {
+      clearTimeout(autoNextTimer);
+      stopRecognition();
+      currentIdx = 0;
+      passedCount = 0;
+      hintedItems = new Set();
+      document.getElementById('scoreModal').classList.remove('open');
+      updateStatsUI();
+      renderCard();
+    }
+
+    function renderCard() {
+      clearTimeout(autoNextTimer);
+      stopRecognition();
+      itemDone = false;
+
+      const item = SPEAKING_ITEMS[currentIdx];
+      document.getElementById('qCounter').textContent = `Card ${currentIdx + 1} / ${SPEAKING_ITEMS.length}`;
+      document.getElementById('progressFill').style.width = `${(currentIdx / SPEAKING_ITEMS.length) * 100}%`;
+
+      const img = document.getElementById('cardImage');
+      img.src = item.img;
+      img.alt = item.answer;
+
+      const badge = document.getElementById('ruleBadge');
+      badge.className = `rule-badge ${item.mode}`;
+      badge.textContent = item.mode === 'must' ? '✅ MUST' : "🚫 MUSTN'T";
+
+      document.getElementById('promptInstruction').innerHTML =
+        item.mode === 'must'
+          ? 'Say what you <strong>must</strong> do at the beach:'
+          : "Say what you <strong>mustn't</strong> do at the beach:";
+
+      document.getElementById('hintBox').classList.remove('show');
+      document.getElementById('hintSentence').textContent = item.answer;
+      document.getElementById('hintThai').textContent = item.thai;
+
+      btnMic.disabled = !SpeechRecognition;
+      document.getElementById('btnHint').disabled = false;
+      document.getElementById('btnSkip').disabled = false;
+      typeInput.value = '';
+      typeInput.disabled = false;
+
+      micStatus.className = 'mic-status';
+      micStatus.textContent = SpeechRecognition
+        ? 'Tap the microphone and speak clearly'
+        : 'Microphone unavailable on this browser — use Type Answer below';
+      if (!SpeechRecognition) typeFallback.classList.add('open');
+
+      transcriptBox.className = 'transcript-box';
+      transcriptBox.textContent = 'Your spoken sentence will appear here...';
+
+      feedbackMsg.className = 'feedback-msg';
+      feedbackMsg.textContent = '';
+
+      btnNext.style.display = 'none';
+      btnNext.textContent = currentIdx === SPEAKING_ITEMS.length - 1
+        ? 'Finish & Submit Score 🏆'
+        : 'Next Question →';
+    }
+
+    function handleAttempt(rawText) {
+      if (itemDone) return;
+      const item = SPEAKING_ITEMS[currentIdx];
+      transcriptBox.textContent = `"${rawText}"`;
+
+      const result = evaluateUtterance(rawText, item);
+      if (result.ok) {
+        itemDone = true;
+        passedCount++;
+        btnMic.disabled = true;
+        document.getElementById('btnHint').disabled = true;
+        document.getElementById('btnSkip').disabled = true;
+        typeInput.disabled = true;
+
+        transcriptBox.className = 'transcript-box ok';
+        feedbackMsg.className = 'feedback-msg ok';
+        feedbackMsg.textContent = `✅ Great! "${item.answer}" (+2 pts)`;
+        document.getElementById('progressFill').style.width = `${((currentIdx + 1) / SPEAKING_ITEMS.length) * 100}%`;
+
+        playSfxCorrect();
+        updateStatsUI();
+
+        autoNextTimer = setTimeout(goNextCard, 1000);
+      } else {
+        transcriptBox.className = 'transcript-box err';
+        feedbackMsg.className = 'feedback-msg err';
+        feedbackMsg.textContent = `❌ ${result.reason}`;
+        playSfxWrong();
+      }
+    }
+
+    function goNextCard() {
+      if (currentIdx < SPEAKING_ITEMS.length - 1) {
+        currentIdx++;
+        renderCard();
+      } else {
+        finishSpeaking();
+      }
+    }
+
+    // Microphone Interaction
+    btnMic.addEventListener('click', () => {
+      if (itemDone || !SpeechRecognition) return;
+      if (isListening) {
+        stopRecognition();
+        micStatus.className = 'mic-status';
+        micStatus.textContent = 'Tap the microphone and speak clearly';
+        return;
+      }
+
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 3;
+
+      recognition.onstart = () => {
+        isListening = true;
+        playSfxStart();
+        micWrap.classList.add('listening');
+        btnMic.classList.add('listening');
+        micStatus.className = 'mic-status listening';
+        micStatus.textContent = '🔴 Listening... Speak now!';
+        transcriptBox.className = 'transcript-box';
+        transcriptBox.textContent = 'Listening...';
+      };
+
+      recognition.onresult = (event) => {
+        let interim = '';
+        let finalAlternatives = [];
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const res = event.results[i];
+          if (res.isFinal) {
+            for (let a = 0; a < res.length; a++) {
+              finalAlternatives.push(res[a].transcript.trim());
+            }
+          } else {
+            interim += res[0].transcript;
+          }
+        }
+        if (interim) transcriptBox.textContent = `"${interim}..."`;
+
+        if (finalAlternatives.length) {
+          stopRecognition();
+          micStatus.className = 'mic-status';
+          micStatus.textContent = 'Tap the microphone to try again';
+          const item = SPEAKING_ITEMS[currentIdx];
+          const best = finalAlternatives.find((alt) => evaluateUtterance(alt, item).ok) || finalAlternatives[0];
+          handleAttempt(best);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        stopRecognition();
+        micStatus.className = 'mic-status';
+        micStatus.textContent = event.error === 'not-allowed'
+          ? 'Microphone permission blocked — please allow mic or use Type Answer.'
+          : 'Could not hear clearly. Tap the microphone to try again.';
+        if (event.error === 'not-allowed') typeFallback.classList.add('open');
+      };
+
+      recognition.onend = () => {
+        if (isListening) {
+          stopRecognition();
+          micStatus.className = 'mic-status';
+          micStatus.textContent = 'Tap the microphone and speak clearly';
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch (_) {
+        stopRecognition();
+      }
+    });
+
+    // Hint Button (-1 pt per unique card)
+    document.getElementById('btnHint').addEventListener('click', () => {
+      if (itemDone) return;
+      const item = SPEAKING_ITEMS[currentIdx];
+      if (!hintedItems.has(item.id)) {
+        hintedItems.add(item.id);
+        updateStatsUI();
+      }
+      document.getElementById('hintBox').classList.add('show');
+    });
+
+    document.getElementById('btnHintListen').addEventListener('click', () => {
+      stopRecognition();
+      speakModel(SPEAKING_ITEMS[currentIdx].answer);
+    });
+
+    // Type Answer Toggle & Submit
+    document.getElementById('btnToggleType').addEventListener('click', () => {
+      typeFallback.classList.toggle('open');
+      if (typeFallback.classList.contains('open')) typeInput.focus();
+    });
+
+    typeFallback.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (itemDone) return;
+      const val = typeInput.value.trim();
+      if (!val) return;
+      stopRecognition();
+      handleAttempt(val);
+    });
+
+    // Skip Card (0 pts, reveals answer & manual Next)
+    document.getElementById('btnSkip').addEventListener('click', () => {
+      if (itemDone) return;
+      stopRecognition();
+      itemDone = true;
+      const item = SPEAKING_ITEMS[currentIdx];
+      btnMic.disabled = true;
+      document.getElementById('btnHint').disabled = true;
+      document.getElementById('btnSkip').disabled = true;
+      typeInput.disabled = true;
+
+      document.getElementById('progressFill').style.width = `${((currentIdx + 1) / SPEAKING_ITEMS.length) * 100}%`;
+      transcriptBox.className = 'transcript-box err';
+      transcriptBox.textContent = 'Skipped (0 pts)';
+      feedbackMsg.className = 'feedback-msg err';
+      feedbackMsg.textContent = `Answer: "${item.answer}"`;
+      btnNext.style.display = 'inline-flex';
+      speakModel(item.answer);
+    });
+
+    btnNext.addEventListener('click', goNextCard);
+
+    document.getElementById('btnRestart').addEventListener('click', async () => {
+      if (isSubmittingScore) return;
+      if (currentIdx === 0 && !itemDone && hintedItems.size === 0) { startLesson(); return; }
+      const res = await Swal.fire({
+        title: 'Restart Speaking?',
+        text: 'Clear your progress and start again from Card 1?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#f43f5e',
+        cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Restart',
+        cancelButtonText: 'Cancel'
+      });
+      if (res.isConfirmed) startLesson();
+    });
+
+    /* =====================================================================
+       5. GOOGLE SHEETS SCORE SUBMISSION
+       ===================================================================== */
+    function resolveScriptEndpoint() {
+      try {
+        if (typeof QUIZ_CONFIG !== 'undefined' && QUIZ_CONFIG) {
+          return QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.GAS_URL || QUIZ_CONFIG.WEB_APP_URL || QUIZ_CONFIG.API_URL || QUIZ_CONFIG.url || '';
+        }
+      } catch (_) {}
+      try { if (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) return GOOGLE_SCRIPT_URL; } catch (_) {}
+      try { if (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) return SCRIPT_URL; } catch (_) {}
+      try { if (typeof WEB_APP_URL !== 'undefined' && WEB_APP_URL) return WEB_APP_URL; } catch (_) {}
+      try { if (typeof API_URL !== 'undefined' && API_URL) return API_URL; } catch (_) {}
+      return (
+        (window.QUIZ_CONFIG && (window.QUIZ_CONFIG.SCRIPT_URL || window.QUIZ_CONFIG.GAS_URL || window.QUIZ_CONFIG.WEB_APP_URL || window.QUIZ_CONFIG.API_URL || window.QUIZ_CONFIG.url)) ||
+        window.GOOGLE_SCRIPT_URL || window.SCRIPT_URL || window.WEB_APP_URL || window.API_URL || ''
+      );
+    }
+
+    async function finishSpeaking() {
+      stopRecognition();
+      playSfxFanfare();
+
+      const rawPts = passedCount * POINTS_PER_ITEM;
+      const pen = hintedItems.size;
+      const netScore = Math.max(0, rawPts - pen);
+
+      document.getElementById('finalNetScore').textContent = netScore;
+      document.getElementById('resCorrectCount').textContent = passedCount;
+      document.getElementById('resRawPts').textContent = rawPts;
+      document.getElementById('resHintCount').textContent = pen;
+      document.getElementById('resHintPts').textContent = `-${pen}`;
+      document.getElementById('resFinalText').textContent = `${netScore} / ${MAX_SCORE}`;
+
+      const btnPlayAgain = document.getElementById('btnPlayAgain');
+      btnPlayAgain.disabled = true;
+
+      const saveStatus = document.getElementById('saveStatus');
+      saveStatus.className = 'save-status';
+      saveStatus.textContent = '⏳ Saving score to Google Sheets...';
+
+      document.getElementById('scoreModal').classList.add('open');
+      await submitScoreToSheets(netScore, MAX_SCORE);
+    }
+
+    async function submitScoreToSheets(score, maxScore) {
+      if (isSubmittingScore) return;
+      isSubmittingScore = true;
+
+      const btnPlayAgain = document.getElementById('btnPlayAgain');
+      const saveStatus = document.getElementById('saveStatus');
+
+      const payload = {
+        name: currentStudent ? currentStudent.name : 'Guest',
+        room: currentStudent ? currentStudent.room : '-',
+        studentId: currentStudent ? currentStudent.studentId : '00000',
+        lesson: LESSON_NAME,
+        score: score,
+        maxScore: maxScore
+      };
+
+      try {
+        if (typeof window.submitQuizScore === 'function') {
+          await window.submitQuizScore(payload);
+        } else {
+          const endpoint = resolveScriptEndpoint();
+          if (!endpoint) throw new Error('Endpoint not found in quiz-config.js');
+          await fetch(endpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        }
+        saveStatus.className = 'save-status success';
+        saveStatus.textContent = '✅ Score saved successfully!';
+      } catch (err) {
+        console.error(err);
+        saveStatus.className = 'save-status error';
+        saveStatus.textContent = '⚠️ Could not save score. Please check connection.';
+      } finally {
+        isSubmittingScore = false;
+        btnPlayAgain.disabled = false;
+      }
+    }
+
+    document.getElementById('btnPlayAgain').addEventListener('click', startLesson);
+
+    /* =====================================================================
+       6. ENGLISH-ONLY LOGIN & ACCOUNT SWITCHING
+       ===================================================================== */
+    const loginModal = document.getElementById('loginModal');
+    const loginForm = document.getElementById('loginForm');
+    const inputFullName = document.getElementById('inputFullName');
+    const inputRoom = document.getElementById('inputRoom');
+    const inputStudentId = document.getElementById('inputStudentId');
+    const loginError = document.getElementById('loginError');
+    const profileBar = document.getElementById('profileBar');
+
+    function formatThaiRoom(raw) {
+      const val = raw.trim().replace(/\s+/g, '');
+      if (!val) return '';
+      if (/^ม\.\d+\/\d+$/.test(val)) return val;
+      if (/^ม\d+\/\d+$/.test(val)) return 'ม.' + val.slice(1);
+      if (/^\d+\/\d+$/.test(val)) return 'ม.' + val;
+      return val;
+    }
+
+    inputRoom.addEventListener('blur', () => {
+      if (inputRoom.value.trim()) inputRoom.value = formatThaiRoom(inputRoom.value);
+    });
+
+    function renderProfileBar() {
+      if (!currentStudent) { profileBar.classList.remove('visible'); return; }
+      document.getElementById('studentAvatar').textContent = currentStudent.name.charAt(0).toUpperCase();
+      document.getElementById('displayStudentName').textContent = currentStudent.name;
+      document.getElementById('displayStudentInfo').textContent = `${currentStudent.room} • ID: ${currentStudent.studentId}`;
+      profileBar.classList.add('visible');
+    }
+
+    function openLoginModal() {
+      loginError.textContent = '';
+      loginModal.classList.add('open');
+      setTimeout(() => inputFullName.focus(), 100);
+    }
+
+    function loadSavedStudent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.studentId) {
+          currentStudent = saved;
+          renderProfileBar();
+          return;
+        }
+      } catch (_) {}
+      openLoginModal();
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inputFullName.value.trim();
+      const room = formatThaiRoom(inputRoom.value);
+      const studentId = inputStudentId.value.trim();
+
+      if (!name) { loginError.textContent = 'Please enter your full name.'; inputFullName.focus(); return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room.'; inputRoom.focus(); return; }
+      if (!/^\d{5}$/.test(studentId)) { loginError.textContent = 'Please enter a valid 5-digit student ID.'; inputStudentId.focus(); return; }
+
+      inputRoom.value = room;
+      currentStudent = { name, room, studentId };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentStudent));
+      loginError.textContent = '';
+      loginModal.classList.remove('open');
+      renderProfileBar();
+    });
+
+    document.getElementById('btnSwitchAccount').addEventListener('click', async () => {
+      const result = await Swal.fire({
+        title: 'Switch Account?',
+        text: 'Sign out current student and open check-in for a new student?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#0d9488',
+        cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Switch',
+        cancelButtonText: 'Cancel'
+      });
+
+      if (result.isConfirmed) {
+        clearTimeout(autoNextTimer);
+        stopRecognition();
+        localStorage.removeItem(STORAGE_KEY);
+        currentStudent = null;
+        isSubmittingScore = false;
+        profileBar.classList.remove('visible');
+        inputFullName.value = '';
+        inputRoom.value = '';
+        inputStudentId.value = '';
+        startLesson();
+        openLoginModal();
+      }
+    });
+
+    startLesson();
+    loadSavedStudent();
+  </script>
+</body>
+</html>
