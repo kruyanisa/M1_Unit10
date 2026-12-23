@@ -178,6 +178,7 @@
       display: none; text-align: center; background: #fffbeb;
       border: 2px dashed #fbbf24; border-radius: 16px;
       padding: 12px 14px; margin-bottom: 14px;
+      user-select: none; -webkit-user-select: none;
       animation: fadeIn 0.2s ease;
     }
     .hint-box.show { display: block; }
@@ -196,7 +197,7 @@
 
     .btn-mic {
       position: relative; z-index: 2;
-      width: 86px; height: 86px; border-radius: 50%; border: none; cursor: pointer;
+      width: 88px; height: 88px; border-radius: 50%; border: none; cursor: pointer;
       background: linear-gradient(145deg, var(--teal), var(--sky)); color: #fff;
       display: grid; place-items: center;
       box-shadow: 0 7px 0 var(--teal-dark), 0 12px 24px rgba(13, 148, 136, 0.32);
@@ -210,7 +211,7 @@
     .btn-mic:disabled { background: #cbd5e1; box-shadow: 0 4px 0 #94a3b8; cursor: not-allowed; }
 
     .pulse-ring {
-      position: absolute; width: 86px; height: 86px; border-radius: 50%;
+      position: absolute; width: 88px; height: 88px; border-radius: 50%;
       border: 3px solid var(--coral); opacity: 0; pointer-events: none;
     }
     .mic-btn-wrap.listening .pulse-ring {
@@ -240,20 +241,9 @@
 
     /* Secondary Action Row */
     .tools-row {
-      display: flex; align-items: center; justify-content: center; gap: 9px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
       flex-wrap: wrap; margin-bottom: 12px;
     }
-
-    /* Optional Type Fallback */
-    .type-fallback {
-      display: none; gap: 8px; margin-bottom: 12px;
-    }
-    .type-fallback.open { display: flex; }
-    .type-fallback input {
-      flex: 1; padding: 11px 14px; border-radius: 13px; border: 2px solid #cbd5e1;
-      font-family: 'Prompt', sans-serif; font-size: 0.96rem; outline: none;
-    }
-    .type-fallback input:focus { border-color: var(--teal); }
 
     .feedback-msg {
       min-height: 26px; text-align: center; font-weight: 600; font-size: 0.96rem;
@@ -384,7 +374,7 @@
         </button>
       </div>
 
-      <!-- Microphone Area -->
+      <!-- Microphone Area (Voice Only) -->
       <div class="mic-dock">
         <div id="micWrap" class="mic-btn-wrap">
           <span class="pulse-ring" aria-hidden="true"></span>
@@ -404,15 +394,8 @@
       <!-- Tools Row -->
       <div class="tools-row">
         <button id="btnHint" class="btn-3d sun" type="button">💡 Hint (-1 pt)</button>
-        <button id="btnToggleType" class="btn-3d ghost" type="button">⌨️ Type Answer</button>
         <button id="btnSkip" class="btn-3d ghost" type="button">Skip →</button>
       </div>
-
-      <!-- Keyboard Fallback -->
-      <form id="typeFallback" class="type-fallback" novalidate>
-        <input id="typeInput" type="text" placeholder="Type: You must / mustn't ..." autocomplete="off" />
-        <button type="submit" class="btn-3d teal">Check ✓</button>
-      </form>
 
       <div id="feedbackMsg" class="feedback-msg"></div>
 
@@ -591,7 +574,7 @@
     }
 
     /* =====================================================================
-       3. SMART SPOKEN & TYPED ANSWER MATCHER
+       3. SPOKEN ANSWER MATCHER
        ===================================================================== */
     function normalizeText(str) {
       return str
@@ -640,8 +623,6 @@
     const transcriptBox = document.getElementById('transcriptBox');
     const feedbackMsg = document.getElementById('feedbackMsg');
     const btnNext = document.getElementById('btnNext');
-    const typeFallback = document.getElementById('typeFallback');
-    const typeInput = document.getElementById('typeInput');
 
     function updateStatsUI() {
       const raw = passedCount * POINTS_PER_ITEM;
@@ -700,14 +681,11 @@
       btnMic.disabled = !SpeechRecognition;
       document.getElementById('btnHint').disabled = false;
       document.getElementById('btnSkip').disabled = false;
-      typeInput.value = '';
-      typeInput.disabled = false;
 
       micStatus.className = 'mic-status';
       micStatus.textContent = SpeechRecognition
         ? 'Tap the microphone and speak clearly'
-        : 'Microphone unavailable on this browser — use Type Answer below';
-      if (!SpeechRecognition) typeFallback.classList.add('open');
+        : 'Speech recognition is not supported on this browser — please open in Chrome or Edge.';
 
       transcriptBox.className = 'transcript-box';
       transcriptBox.textContent = 'Your spoken sentence will appear here...';
@@ -733,7 +711,6 @@
         btnMic.disabled = true;
         document.getElementById('btnHint').disabled = true;
         document.getElementById('btnSkip').disabled = true;
-        typeInput.disabled = true;
 
         transcriptBox.className = 'transcript-box ok';
         feedbackMsg.className = 'feedback-msg ok';
@@ -817,9 +794,8 @@
         stopRecognition();
         micStatus.className = 'mic-status';
         micStatus.textContent = event.error === 'not-allowed'
-          ? 'Microphone permission blocked — please allow mic or use Type Answer.'
+          ? 'Microphone permission blocked — please allow microphone access.'
           : 'Could not hear clearly. Tap the microphone to try again.';
-        if (event.error === 'not-allowed') typeFallback.classList.add('open');
       };
 
       recognition.onend = () => {
@@ -853,21 +829,6 @@
       speakModel(SPEAKING_ITEMS[currentIdx].answer);
     });
 
-    // Type Answer Toggle & Submit
-    document.getElementById('btnToggleType').addEventListener('click', () => {
-      typeFallback.classList.toggle('open');
-      if (typeFallback.classList.contains('open')) typeInput.focus();
-    });
-
-    typeFallback.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (itemDone) return;
-      const val = typeInput.value.trim();
-      if (!val) return;
-      stopRecognition();
-      handleAttempt(val);
-    });
-
     // Skip Card (0 pts, reveals answer & manual Next)
     document.getElementById('btnSkip').addEventListener('click', () => {
       if (itemDone) return;
@@ -877,7 +838,6 @@
       btnMic.disabled = true;
       document.getElementById('btnHint').disabled = true;
       document.getElementById('btnSkip').disabled = true;
-      typeInput.disabled = true;
 
       document.getElementById('progressFill').style.width = `${((currentIdx + 1) / SPEAKING_ITEMS.length) * 100}%`;
       transcriptBox.className = 'transcript-box err';
