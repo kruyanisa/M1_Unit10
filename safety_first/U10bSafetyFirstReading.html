@@ -352,7 +352,7 @@
     .pop-actions { display: flex; justify-content: space-between; align-items: center; }
 
     /* =====================================================================
-       QUIZ SECTION (EX 1a + EX 2 = 5 ITEMS x 2 PTS = 10 PTS)
+       QUIZ SECTION (EX 1a + EX 1b + EX 2 [5 ITEMS] = 7 ITEMS x 2 = 14 PTS)
        ===================================================================== */
     .quiz-card {
       max-width: 680px; margin: 0 auto; background: #fff;
@@ -390,18 +390,19 @@
       transition: width 0.35s ease;
     }
 
-    .ex-note {
-      background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 13px;
-      padding: 9px 13px; font-size: 0.85rem; color: #92400e; margin-bottom: 14px;
-      display: none;
-    }
-    .ex-note.show { display: block; }
-
     .quiz-visual {
       width: 100%; max-width: 340px; margin: 0 auto 14px;
       border-radius: 16px; overflow: hidden; border: 2px solid #cffafe;
       background: #0c1e35; aspect-ratio: 16 / 9;
       display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .quiz-visual.square {
+      max-width: 230px;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border-color: #bae6fd;
+      box-shadow: 0 8px 20px rgba(8, 145, 178, 0.12);
     }
     .quiz-visual img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
@@ -523,12 +524,12 @@
     <section class="hero">
       <div class="unit-pill">🏖️ M.1 UNIT 10b • SAFETY FIRST</div>
       <h1>How to Stay <span>Safe</span> at the Beach!</h1>
-      <p>Watch &amp; listen with live subtitles, tap highlighted words, then complete the Quiz (10 pts).</p>
+      <p>Watch &amp; listen with live subtitles, tap highlighted words, then complete the Quiz (14 pts).</p>
     </section>
 
     <nav class="mode-tabs" aria-label="Lesson Modes">
       <button id="tabRead" class="tab-btn active" type="button">🎬 Watch &amp; Read</button>
-      <button id="tabQuiz" class="tab-btn" type="button">🏆 Quiz (10 pts)</button>
+      <button id="tabQuiz" class="tab-btn" type="button">🏆 Quiz (14 pts)</button>
     </nav>
 
     <!-- TAB 1: WATCH & READ (SYNCED 60FPS STAGE + CARDS) -->
@@ -583,18 +584,18 @@
 
       <div style="text-align:center;">
         <button id="btnStartQuiz" class="btn-3d lifeguard" type="button" style="padding:14px 30px; font-size:1rem;">
-          Start Reading Quiz (10 pts) →
+          Start Reading Quiz (14 pts) →
         </button>
       </div>
     </section>
 
-    <!-- TAB 2: READING QUIZ (EX 1a + EX 2 = 10 PTS) -->
+    <!-- TAB 2: READING QUIZ (EX 1a + EX 1b + EX 2 [5 ITEMS] = 14 PTS) -->
     <section id="quizSection" class="view-section">
       <div class="quiz-card">
         <div class="quiz-topbar">
-          <div id="qCounter" class="q-counter">Question 1 / 5</div>
+          <div id="qCounter" class="q-counter">Question 1 / 7</div>
           <div class="q-stats">
-            <span id="liveScorePill" class="stat-pill">Score: 0/10</span>
+            <span id="liveScorePill" class="stat-pill">Score: 0/14</span>
             <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
             <button id="btnRestartQuiz" class="btn-restart-pill" type="button">🔄 Restart</button>
           </div>
@@ -604,11 +605,7 @@
           <div id="progressFill" class="progress-fill"></div>
         </div>
 
-        <div id="ex2ExampleNote" class="ex-note">
-          📌 <strong>Example (Ex. 2):</strong> <em>Sunscreen protects your skin from the hot sun.</em>
-        </div>
-
-        <div class="quiz-visual">
+        <div id="quizVisual" class="quiz-visual">
           <img id="quizImage" src="00_intro.jpg" alt="Quiz Visual" />
         </div>
 
@@ -682,12 +679,12 @@
 
       <div class="score-circle">
         <div id="finalNetScore" class="big">0</div>
-        <div class="small">out of 10</div>
+        <div class="small">out of 14</div>
       </div>
 
       <div class="breakdown-box">
         <div class="breakdown-row">
-          <span>Correct (<span id="resCorrectCount">0</span>/5 × 2 pts)</span>
+          <span>Correct (<span id="resCorrectCount">0</span>/7 × 2 pts)</span>
           <strong id="resRawPts">0</strong>
         </div>
         <div class="breakdown-row" style="color:#b45309;">
@@ -696,7 +693,7 @@
         </div>
         <div class="breakdown-row total">
           <span>Final Score</span>
-          <span id="resFinalText">0 / 10</span>
+          <span id="resFinalText">0 / 14</span>
         </div>
       </div>
 
@@ -713,7 +710,7 @@
     /* =====================================================================
        1. LESSON CONFIG, SLIDES, VOCABULARY & VALIDATED TIMESTAMPS
        ===================================================================== */
-    const LESSON_NAME = 'ม.1 Unit 10 safety first Reading';
+    const LESSON_NAME = 'ม.1 Unit 10 safety first Reading Listen';
     const STORAGE_KEY = 'kruyanisa_student_profile';
     const AUDIO_FILE = 'safety_beach.mp3';
     const POINTS_PER_ITEM = 2;
@@ -748,7 +745,7 @@
       windsurfer: { word: 'windsurfer', pos: 'n', thai: 'นักเล่นวินด์เซิร์ฟ' }
     };
 
-    /* Exact Word-Level Timestamps from safety_beach.json (merged "wind surface." -> "windsurfers.") */
+    /* Exact Word-Level Timestamps from safety_beach.json */
     const SUBTITLE_SEGMENTS = [
       { slide: 0, start: 0.031, end: 2.156, words: [{w:"How",s:0.031,e:0.292},{w:"to",s:0.372,e:0.492},{w:"stay",s:0.592,e:0.913},{w:"safe",s:1.033,e:1.354},{w:"at",s:1.595,e:1.675},{w:"the",s:1.735,e:1.835},{w:"beach!",s:1.855,e:2.156}] },
       { slide: 0, start: 3.258, end: 5.023, words: [{w:"Summer",s:3.258,e:3.619},{w:"is",s:3.76,e:3.86},{w:"here",s:3.98,e:4.281},{w:"at",s:4.361,e:4.421},{w:"last.",s:4.561,e:5.023}] },
@@ -789,12 +786,12 @@
       { slide: 7, start: 84.049, end: 86.193, words: [{w:"There",s:84.049,e:84.19},{w:"is",s:84.23,e:84.31},{w:"always",s:84.47,e:84.771},{w:"the",s:84.811,e:84.891},{w:"danger",s:84.951,e:85.331},{w:"of",s:85.412,e:85.472},{w:"an",s:85.512,e:85.572},{w:"accident.",s:85.712,e:86.193}] }
     ];
 
-    /* Quiz Data: Exercise 1a (1 item) + Exercise 2 (4 items) = 5 items x 2 pts = 10 pts */
+    /* Quiz Data: Ex 1a + Ex 1b + Ex 2 (5 Items with 1:1 600x600px images) = 7 items x 2 pts = 14 pts */
     const QUIZ_ITEMS = [
       {
         id: 'ex1a',
         tag: 'Exercise 1a • Text Type',
-        showEx2Note: false,
+        isSquare: false,
         img: '00_intro.jpg',
         question: 'Look at the text. Where can you see texts like this?',
         hint: 'บทความนี้เป็นคู่มือแนะนำความปลอดภัยแบบมีหัวข้อและภาพประกอบ ซึ่งมักพบได้บนเว็บไซต์ (online)',
@@ -804,10 +801,38 @@
         ]
       },
       {
+        id: 'ex1b',
+        tag: "Exercise 1b • Author's Purpose",
+        isSquare: false,
+        img: '00_intro.jpg',
+        question: "Read and listen to the text. What's the author's purpose?",
+        hint: 'ผู้เขียนต้องการให้คำแนะนำเกี่ยวกับวิธีป้องกันตัวเองให้ปลอดภัยที่ชายหาด (give us advice on how to protect ourselves)',
+        options: [
+          { text: 'The author wants to give us advice on how to protect ourselves at the beach.', correct: true },
+          { text: 'The author wants to tell a funny story about a family holiday.', correct: false },
+          { text: 'The author wants to advertise new sunglasses and hats for summer.', correct: false },
+          { text: 'The author wants to invite readers to join a windsurfing race.', correct: false }
+        ]
+      },
+      {
+        id: 'ex2_sunscreen',
+        tag: 'Exercise 2 • Sunscreen',
+        isSquare: true,
+        img: 'sunscreen.jpg',
+        question: 'How can sunscreen help you stay safe at the beach?',
+        hint: 'ดูหัวข้อ "Sunburn" — ครีมกันแดดช่วยปกป้องผิวของคุณจากแสงแดดร้อน (protect your skin from the hot sun)',
+        options: [
+          { text: 'Sunscreen protects your skin from the hot Sun.', correct: true },
+          { text: 'Sunscreen protects your feet from broken glass.', correct: false },
+          { text: 'Sunscreen keeps your body cool when you swim.', correct: false },
+          { text: 'Sunscreen stops you from getting cramps.', correct: false }
+        ]
+      },
+      {
         id: 'ex2_sunglasses',
         tag: 'Exercise 2 • Sunglasses',
-        showEx2Note: true,
-        img: 'protect_your_eyes.jpg',
+        isSquare: true,
+        img: 'sunglasses.jpg',
         question: 'How can sunglasses help you stay safe at the beach?',
         hint: 'ดูหัวข้อ "Protect your eyes" — แว่นกันแดดช่วยปกป้องดวงตาจากอันตรายของรังสียูวี (UV rays)',
         options: [
@@ -820,8 +845,8 @@
       {
         id: 'ex2_water',
         tag: 'Exercise 2 • Water',
-        showEx2Note: true,
-        img: 'stay_cool.jpg',
+        isSquare: true,
+        img: 'water.jpg',
         question: 'How can water help you stay safe at the beach?',
         hint: 'ดูหัวข้อ "Stay cool" — ร่างกายต้องการน้ำเพื่อให้ความเย็น (keep cool)',
         options: [
@@ -834,8 +859,8 @@
       {
         id: 'ex2_flipflops',
         tag: 'Exercise 2 • Flip-flops',
-        showEx2Note: true,
-        img: 'protect_your_feet.jpg',
+        isSquare: true,
+        img: 'flipflop.jpg',
         question: 'How can flip-flops help you stay safe at the beach?',
         hint: 'ดูหัวข้อ "Protect your feet" — รองเท้าแตะช่วยป้องกันเท้าจากทรายร้อน (hot sand) และเศษแก้วแตก (broken glass)',
         options: [
@@ -848,8 +873,8 @@
       {
         id: 'ex2_hat',
         tag: 'Exercise 2 • A Hat',
-        showEx2Note: true,
-        img: 'wear_a_hat.jpg',
+        isSquare: true,
+        img: 'hat.jpg',
         question: 'How can a hat help you stay safe at the beach?',
         hint: 'ดูหัวข้อ "Wear a hat" — หมวกช่วยปกป้องศีรษะของคุณจากแสงแดด (protects your head from the Sun)',
         options: [
@@ -861,7 +886,7 @@
       }
     ];
 
-    const MAX_SCORE = QUIZ_ITEMS.length * POINTS_PER_ITEM; // 10
+    const MAX_SCORE = QUIZ_ITEMS.length * POINTS_PER_ITEM; // 14
 
     /* =====================================================================
        2. STATE & WEB AUDIO SFX
@@ -999,20 +1024,17 @@
     function syncAtTime(rawTime) {
       const t = rawTime + LEAD_OFFSET;
 
-      // Update timeline
       if (audio.duration) {
         seekSlider.value = (rawTime / audio.duration) * 100;
         timeLabel.textContent = `${fmtTime(rawTime)} / ${fmtTime(audio.duration)}`;
       }
 
-      // Scan backwards for active slide
       let sIdx = 0;
       for (let i = SLIDES.length - 1; i >= 0; i--) {
         if (t >= SLIDES[i].start) { sIdx = i; break; }
       }
       setActiveSlide(sIdx);
 
-      // Scan backwards for latest segment whose start <= t
       let segIdx = -1;
       for (let i = SUBTITLE_SEGMENTS.length - 1; i >= 0; i--) {
         if (t >= SUBTITLE_SEGMENTS[i].start) { segIdx = i; break; }
@@ -1034,7 +1056,6 @@
         renderSegmentHTML(seg);
       }
 
-      // Scan backwards for latest active word inside segment
       let wIdx = -1;
       for (let j = seg.words.length - 1; j >= 0; j--) {
         if (t >= seg.words[j].s) { wIdx = j; break; }
@@ -1170,16 +1191,13 @@
       }
     });
 
-    // Fullscreen-Safe Vocabulary Popover
     const popover = document.getElementById('vocab-popover');
     function openVocabPopover(vKey, event) {
       const entry = VOCAB_DICT[vKey];
       if (!entry) return;
 
-      // Pause audio whenever student taps a vocabulary word
       if (!audio.paused) audio.pause();
 
-      // Append popover inside active fullscreen element (or body) so it never hides behind fullscreen layer
       const host = document.fullscreenElement || document.webkitFullscreenElement || document.body;
       if (popover.parentElement !== host) host.appendChild(popover);
 
@@ -1190,7 +1208,6 @@
 
       popover.classList.add('open');
 
-      // Position with strict viewport boundary checks (above tapped word)
       const pw = popover.offsetWidth || 270;
       const ph = popover.offsetHeight || 130;
       const vw = window.innerWidth;
@@ -1286,7 +1303,7 @@
     }
 
     /* =====================================================================
-       6. QUIZ MODE (EX 1a + EX 2 = 5 ITEMS x 2 PTS = 10 PTS)
+       6. QUIZ MODE (EX 1a + EX 1b + EX 2 [5 ITEMS] = 7 ITEMS x 2 = 14 PTS)
        ===================================================================== */
     function shuffle(arr) {
       const copy = [...arr];
@@ -1322,7 +1339,9 @@
 
       document.getElementById('qCounter').textContent = `Question ${quizIdx + 1} / ${QUIZ_ITEMS.length}`;
       document.getElementById('progressFill').style.width = `${(quizIdx / QUIZ_ITEMS.length) * 100}%`;
-      document.getElementById('ex2ExampleNote').classList.toggle('show', item.showEx2Note);
+
+      const visualWrap = document.getElementById('quizVisual');
+      visualWrap.classList.toggle('square', !!item.isSquare);
       document.getElementById('quizImage').src = item.img;
       document.getElementById('quizImage').alt = item.tag;
       document.getElementById('quizQTag').textContent = item.tag;
