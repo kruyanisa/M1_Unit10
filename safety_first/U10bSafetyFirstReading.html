@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.1 Unit 10b: Safety First – Reading</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+  <style>
+    :root {
+      --ocean: #0891b2;
+      --ocean-dark: #0e7490;
+      --lifeguard: #e11d48;
+      --lifeguard-dark: #be123c;
+      --sun: #f59e0b;
+      --sun-dark: #b45309;
+      --mint: #10b981;
+      --mint-dark: #059669;
+      --sand-bg: #fff8eb;
+      --stage-bg: #0c1e35;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius-lg: 22px;
+      --shadow-card: 0 14px 32px rgba(8, 145, 178, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      color: var(--ink);
+      background-color: var(--sand-bg);
+      background-image:
+        radial-gradient(circle at 8% 6%, rgba(8, 145, 178, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 92% 14%, rgba(245, 158, 11, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(225, 29, 72, 0.1) 0%, transparent 45%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 56px;
+    }
+
+    body.pseudo-fs-lock { overflow: hidden !important; }
+
+    /* Top Student Profile Bar */
+    .profile-bar {
+      position: sticky; top: 0; z-index: 60;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(8, 145, 178, 0.15);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .profile-bar.visible { display: flex; }
+
+    .student-badge { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .student-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--lifeguard), var(--sun));
+      color: #fff; display: grid; place-items: center;
+      font-family: 'Fredoka', sans-serif; font-weight: 700; flex-shrink: 0;
+    }
+    .student-meta { font-size: 0.85rem; line-height: 1.25; overflow: hidden; }
+    .student-meta strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .student-meta span { color: var(--muted); font-size: 0.78rem; }
+
+    .btn-switch {
+      border: none; background: #ffe4e6; color: var(--lifeguard-dark);
+      font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-switch:hover { background: #fecdd3; }
+
+    .app-wrap { max-width: 920px; margin: 0 auto; padding: 18px 14px 32px; }
+
+    /* Hero */
+    .hero { text-align: center; margin-bottom: 18px; }
+    .unit-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, var(--lifeguard), #fb7185);
+      color: #fff; font-family: 'Fredoka', sans-serif; font-size: 0.82rem;
+      letter-spacing: 0.6px; padding: 6px 16px; border-radius: 999px;
+      box-shadow: 0 5px 14px rgba(225, 29, 72, 0.28); margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.7rem, 5vw, 2.55rem);
+      color: var(--stage-bg); line-height: 1.15; margin-bottom: 4px;
+    }
+    .hero h1 span { color: var(--ocean); }
+    .hero p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      max-width: 500px; margin: 0 auto 20px;
+    }
+    .tab-btn {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.96rem; font-weight: 600;
+      padding: 13px 14px; border-radius: 16px; border: 2px solid #cbd5e1;
+      background: #fff; color: var(--muted); cursor: pointer;
+      box-shadow: 0 5px 0 #cbd5e1; transition: all 0.14s ease;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .tab-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #cbd5e1; }
+    .tab-btn.active {
+      background: var(--ocean); border-color: var(--ocean); color: #fff;
+      box-shadow: 0 5px 0 var(--ocean-dark);
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* =====================================================================
+       INTERACTIVE STORY STAGE (16:9 + 60fps OVERLAY SUBTITLES + FULLSCREEN)
+       ===================================================================== */
+    .stage-shell {
+      background: var(--card); border-radius: var(--radius-lg); padding: 14px;
+      border: 2px solid rgba(8, 145, 178, 0.18); box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    .media-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: var(--stage-bg); border-radius: 16px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      user-select: none;
+    }
+
+    .media-stage img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+      transition: opacity 0.2s ease;
+    }
+
+    .stage-top-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 5;
+      background: rgba(12, 30, 53, 0.78); backdrop-filter: blur(8px);
+      color: #fde68a; border: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.84rem; font-weight: 600;
+      padding: 5px 13px; border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Floating Fullscreen Controls (Strictly Hidden Outside Fullscreen) */
+    .fs-floating-bar {
+      display: none;
+      position: absolute; top: 14px; right: 14px; z-index: 30;
+      align-items: center; gap: 6px;
+      background: rgba(12, 30, 53, 0.84); backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 8px; border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .fs-btn {
+      border: none; background: rgba(255, 255, 255, 0.14); color: #fff;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+    .fs-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .fs-btn.exit { background: rgba(225, 29, 72, 0.85); }
+    .fs-btn.exit:hover { background: var(--lifeguard); }
+
+    /* Native Fullscreen & Pseudo-Fullscreen States */
+    .media-stage:fullscreen,
+    .media-stage:-webkit-full-screen,
+    .media-stage.pseudo-fs {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      aspect-ratio: auto !important;
+      border-radius: 0 !important;
+      background: #060f1d !important;
+    }
+    .media-stage.pseudo-fs {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9990 !important;
+    }
+    .media-stage:fullscreen .fs-floating-bar,
+    .media-stage:-webkit-full-screen .fs-floating-bar,
+    .media-stage.pseudo-fs .fs-floating-bar {
+      display: flex;
+    }
+
+    /* Overlay Subtitle Box */
+    .subtitle-overlay {
+      position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 10;
+      display: flex; justify-content: center;
+      pointer-events: none;
+    }
+    .subtitle-overlay.cc-hidden { display: none; }
+
+    .subtitle-box {
+      pointer-events: auto;
+      max-width: 94%;
+      background: rgba(10, 22, 40, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 10px 16px;
+      text-align: center;
+      color: #f8fafc;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      font-size: clamp(0.95rem, 2.5vw, 1.3rem);
+      line-height: 1.55;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .media-stage:fullscreen .subtitle-box,
+    .media-stage:-webkit-full-screen .subtitle-box,
+    .media-stage.pseudo-fs .subtitle-box {
+      font-size: clamp(1.15rem, 3vw, 1.75rem);
+      padding: 14px 22px;
+      margin-bottom: 10px;
+    }
+
+    /* 60fps Word Highlighting (Snappy 0.04s transition) */
+    .sub-word {
+      display: inline-block;
+      padding: 1px 4px;
+      margin: 0 1px;
+      border-radius: 6px;
+      transition: background-color 0.04s linear, color 0.04s linear, transform 0.04s linear;
+    }
+    .sub-word.active-word {
+      background: #facc15;
+      color: #0f172a !important;
+      font-weight: 700;
+      transform: scale(1.04);
+    }
+    .sub-word.spoken-word {
+      color: #bae6fd;
+    }
+
+    /* Interactive Vocab Highlight inside Subtitles */
+    .vocab-group {
+      display: inline;
+      border-bottom: 2.5px dashed #38bdf8;
+      padding-bottom: 1px;
+      cursor: pointer;
+      color: #7dd3fc;
+      border-radius: 4px;
+    }
+    .vocab-group:hover { background: rgba(56, 189, 248, 0.18); }
+
+    /* Player Control Dock */
+    .player-dock {
+      margin-top: 12px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .timeline-row {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .seek-slider { flex: 1; accent-color: var(--lifeguard); height: 6px; cursor: pointer; }
+    .time-text { font-family: 'Fredoka', sans-serif; font-size: 0.84rem; color: var(--muted); min-width: 82px; text-align: right; }
+
+    .controls-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    /* Slide Strip Thumbnails */
+    .slides-strip {
+      display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 4px;
+      margin-top: 10px; border-top: 1.5px dashed #e2e8f0;
+      scrollbar-width: thin;
+    }
+    .slide-chip {
+      flex-shrink: 0; border: 2px solid #cbd5e1; background: #f8fafc;
+      color: var(--ink); border-radius: 12px; padding: 7px 12px;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .slide-chip:hover { border-color: var(--ocean); background: #ecfeff; }
+    .slide-chip.active {
+      background: var(--ocean); border-color: var(--ocean-dark); color: #fff;
+      box-shadow: 0 4px 10px rgba(8, 145, 178, 0.26);
+    }
+
+    /* Vocabulary Quick-Tap Tip */
+    .vocab-hint-bar {
+      text-align: center; font-size: 0.86rem; color: var(--ocean-dark);
+      background: rgba(255, 255, 255, 0.86); border: 1.5px dashed #67e8f9;
+      border-radius: 14px; padding: 9px 14px; margin-bottom: 16px;
+    }
+
+    /* Reading Reference Cards (Below Stage) */
+    .guide-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 680px) { .guide-grid { grid-template-columns: 1fr; } }
+
+    .tip-card {
+      background: #fff; border-radius: 18px; padding: 15px 16px;
+      border: 2px solid #e2e8f0; border-left: 6px solid var(--ocean);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .tip-card.active-card { border-color: var(--lifeguard); border-left-color: var(--lifeguard); background: #fff1f2; }
+    .tip-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tip-card-title { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: var(--stage-bg); }
+    .btn-jump {
+      border: none; background: #ecfeff; color: var(--ocean-dark);
+      font-family: 'Fredoka', sans-serif; font-size: 0.76rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .btn-jump:hover { background: #cffafe; }
+    .tip-card-body { font-family: 'Sarabun', sans-serif; font-size: 0.96rem; line-height: 1.55; color: #334155; }
+    .inline-vocab {
+      color: var(--ocean-dark); font-weight: 700;
+      border-bottom: 2px dashed var(--ocean); cursor: pointer;
+    }
+
+    /* Fullscreen-Safe Vocabulary Popover */
+    #vocab-popover {
+      position: fixed;
+      z-index: 99999;
+      display: none;
+      width: 270px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--ocean);
+      border-radius: 16px;
+      padding: 13px 15px;
+      box-shadow: 0 18px 42px rgba(12, 30, 53, 0.36);
+      animation: fadeIn 0.14s ease;
+    }
+    #vocab-popover.open { display: block; }
+    .pop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .pop-word { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; color: var(--ocean-dark); line-height: 1.2; }
+    .pop-pos { display: inline-block; font-size: 0.72rem; font-weight: 600; background: #e0f2fe; color: var(--ocean-dark); padding: 2px 8px; border-radius: 999px; margin-top: 2px; }
+    .pop-close {
+      border: none; background: #f1f5f9; color: var(--muted);
+      width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-weight: 700; flex-shrink: 0;
+    }
+    .pop-thai { font-size: 1rem; font-weight: 700; color: var(--lifeguard-dark); margin: 6px 0 8px; }
+    .pop-actions { display: flex; justify-content: space-between; align-items: center; }
+
+    /* =====================================================================
+       QUIZ SECTION (EX 1a + EX 2 = 5 ITEMS x 2 PTS = 10 PTS)
+       ===================================================================== */
+    .quiz-card {
+      max-width: 680px; margin: 0 auto; background: #fff;
+      border-radius: var(--radius-lg); padding: 20px 18px;
+      box-shadow: var(--shadow-card); border: 2px solid rgba(8, 145, 178, 0.16);
+    }
+    .quiz-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .q-counter {
+      font-family: 'Fredoka', sans-serif; font-size: 0.96rem;
+      color: var(--ocean-dark); background: #cffafe;
+      padding: 6px 14px; border-radius: 999px;
+    }
+    .q-stats { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .stat-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.84rem; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px; background: #dcfce7; color: var(--mint-dark);
+    }
+    .stat-pill.penalty { background: #fef3c7; color: var(--sun-dark); }
+    .btn-restart-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      background: #ffe4e6; border: 1.5px solid #fda4af; color: var(--lifeguard-dark);
+    }
+
+    .progress-track {
+      width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px;
+      overflow: hidden; margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--ocean), var(--lifeguard));
+      transition: width 0.35s ease;
+    }
+
+    .ex-note {
+      background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 13px;
+      padding: 9px 13px; font-size: 0.85rem; color: #92400e; margin-bottom: 14px;
+      display: none;
+    }
+    .ex-note.show { display: block; }
+
+    .quiz-visual {
+      width: 100%; max-width: 340px; margin: 0 auto 14px;
+      border-radius: 16px; overflow: hidden; border: 2px solid #cffafe;
+      background: #0c1e35; aspect-ratio: 16 / 9;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .quiz-visual img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .quiz-q-tag {
+      display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.78rem;
+      background: #ffe4e6; color: var(--lifeguard-dark); padding: 4px 12px;
+      border-radius: 999px; margin-bottom: 8px;
+    }
+    .quiz-question-text {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: clamp(1.12rem, 3.5vw, 1.38rem);
+      color: var(--stage-bg); text-align: center; line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .quiz-tools { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+
+    .hint-box {
+      display: none; text-align: center; background: #fffbeb; border: 1.5px solid #fcd34d;
+      color: #92400e; padding: 10px 14px; border-radius: 13px; font-size: 0.92rem;
+      margin-bottom: 14px; line-height: 1.45;
+    }
+    .hint-box.show { display: block; animation: fadeIn 0.2s ease; }
+
+    .choices-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .choice-btn {
+      font-family: 'Prompt', 'Sarabun', sans-serif; font-size: 0.98rem; font-weight: 600;
+      padding: 14px 16px; border-radius: 15px; border: 2px solid #cbd5e1;
+      background: #f8fafc; color: var(--ink); cursor: pointer; text-align: left;
+      box-shadow: 0 4px 0 #cbd5e1; transition: all 0.13s ease; line-height: 1.4;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--ocean); background: #ecfeff; }
+    .choice-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .choice-btn.correct { background: var(--mint) !important; border-color: var(--mint-dark) !important; color: #fff !important; box-shadow: 0 4px 0 var(--mint-dark) !important; }
+    .choice-btn.wrong { background: var(--lifeguard) !important; border-color: var(--lifeguard-dark) !important; color: #fff !important; box-shadow: 0 4px 0 var(--lifeguard-dark) !important; }
+    .choice-btn:disabled { cursor: default; }
+
+    .quiz-feedback { min-height: 26px; text-align: center; font-weight: 600; font-size: 0.95rem; margin-bottom: 12px; }
+    .quiz-feedback.ok { color: var(--mint-dark); }
+    .quiz-feedback.err { color: var(--lifeguard-dark); }
+
+    /* 3D Buttons */
+    .btn-3d {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-weight: 600; font-size: 0.9rem;
+      padding: 10px 16px; border-radius: 13px; border: none; cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+    }
+    .btn-3d.ocean { background: var(--ocean); color: #fff; box-shadow: 0 4px 0 var(--ocean-dark); }
+    .btn-3d.ocean:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--ocean-dark); }
+    .btn-3d.lifeguard { background: var(--lifeguard); color: #fff; box-shadow: 0 4px 0 var(--lifeguard-dark); }
+    .btn-3d.lifeguard:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--lifeguard-dark); }
+    .btn-3d.sun { background: var(--sun); color: #451a03; box-shadow: 0 4px 0 var(--sun-dark); }
+    .btn-3d.sun:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--sun-dark); }
+    .btn-3d.ghost { background: #f1f5f9; color: var(--ink); box-shadow: 0 4px 0 #cbd5e1; }
+    .btn-3d.ghost:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .btn-3d:disabled { background: #cbd5e1 !important; color: #64748b !important; box-shadow: 0 3px 0 #94a3b8 !important; cursor: not-allowed; opacity: 0.82; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 120; background: rgba(12, 30, 53, 0.65);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+
+    .modal-card {
+      width: 100%; max-width: 430px; background: #fff; border-radius: 22px;
+      padding: 26px 22px; box-shadow: 0 24px 48px rgba(12, 30, 53, 0.3);
+      border: 2px solid #a5f3fc;
+    }
+    .modal-tag { display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.78rem; background: #cffafe; color: var(--ocean-dark); padding: 5px 12px; border-radius: 999px; margin-bottom: 8px; }
+    .modal-title { font-family: 'Fredoka', sans-serif; font-size: 1.6rem; color: var(--ink); margin-bottom: 6px; }
+    .modal-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input {
+      width: 100%; padding: 11px 14px; border-radius: 13px; border: 2px solid var(--border);
+      font-family: 'Prompt', sans-serif; font-size: 0.95rem; outline: none;
+    }
+    .form-group input:focus { border-color: var(--ocean); box-shadow: 0 0 0 4px rgba(8, 145, 178, 0.14); }
+    .form-error { color: var(--lifeguard-dark); font-size: 0.84rem; font-weight: 500; min-height: 20px; margin-bottom: 10px; }
+
+    .score-circle {
+      width: 116px; height: 116px; margin: 8px auto 16px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--ocean), var(--lifeguard)); color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(8, 145, 178, 0.28);
+    }
+    .score-circle .big { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; line-height: 1; }
+    .score-circle .small { font-size: 0.82rem; opacity: 0.94; }
+
+    .breakdown-box { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem; }
+    .breakdown-row { display: flex; justify-content: space-between; padding: 4px 0; }
+    .breakdown-row.total { border-top: 1.5px dashed #cbd5e1; margin-top: 6px; padding-top: 8px; font-weight: 700; color: var(--ocean-dark); font-size: 1rem; }
+
+    .save-status { text-align: center; font-size: 0.86rem; font-weight: 600; padding: 9px; border-radius: 11px; margin-bottom: 16px; background: #fef3c7; color: #92400e; }
+    .save-status.success { background: #dcfce7; color: #166534; }
+    .save-status.error { background: #fee2e2; color: #991b1b; }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions .btn-3d { flex: 1; }
+  </style>
+</head>
+<body>
+  <!-- Top Student Profile Bar -->
+  <header id="profileBar" class="profile-bar">
+    <div class="student-badge">
+      <div id="studentAvatar" class="student-avatar">S</div>
+      <div class="student-meta">
+        <strong id="displayStudentName">Student Name</strong>
+        <span id="displayStudentInfo">Room • ID</span>
+      </div>
+    </div>
+    <button id="btnSwitchAccount" class="btn-switch" type="button">Switch Account</button>
+  </header>
+
+  <main class="app-wrap">
+    <section class="hero">
+      <div class="unit-pill">🏖️ M.1 UNIT 10b • SAFETY FIRST</div>
+      <h1>How to Stay <span>Safe</span> at the Beach!</h1>
+      <p>Watch &amp; listen with live subtitles, tap highlighted words, then complete the Quiz (10 pts).</p>
+    </section>
+
+    <nav class="mode-tabs" aria-label="Lesson Modes">
+      <button id="tabRead" class="tab-btn active" type="button">🎬 Watch &amp; Read</button>
+      <button id="tabQuiz" class="tab-btn" type="button">🏆 Quiz (10 pts)</button>
+    </nav>
+
+    <!-- TAB 1: WATCH & READ (SYNCED 60FPS STAGE + CARDS) -->
+    <section id="readSection" class="view-section active">
+      <div class="stage-shell">
+        <div id="mediaStage" class="media-stage">
+          <div id="stageSlideBadge" class="stage-top-badge">1 / 8 • Intro</div>
+
+          <!-- Strictly Hidden Outside Fullscreen -->
+          <div class="fs-floating-bar" aria-label="Fullscreen Controls">
+            <button id="fsBtnPrev" class="fs-btn" type="button" title="Previous Slide">⏮️</button>
+            <button id="fsBtnPlay" class="fs-btn" type="button">▶️ Play</button>
+            <button id="fsBtnNext" class="fs-btn" type="button" title="Next Slide">⏭️</button>
+            <button id="fsBtnExit" class="fs-btn exit" type="button">✕ Exit (Esc)</button>
+          </div>
+
+          <img id="stageImage" src="00_intro.jpg" alt="Beach Safety Slide" />
+
+          <div id="subtitleOverlay" class="subtitle-overlay">
+            <div id="subtitleBox" class="subtitle-box">Tap <strong>Play</strong> to listen with synced subtitles.</div>
+          </div>
+        </div>
+
+        <div class="player-dock">
+          <div class="timeline-row">
+            <input id="seekSlider" class="seek-slider" type="range" min="0" max="100" value="0" step="0.05" aria-label="Audio timeline" />
+            <span id="timeLabel" class="time-text">0:00 / 1:26</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="ctrl-group">
+              <button id="btnPrevSlide" class="btn-3d ghost" type="button" title="Previous Slide">⏮️</button>
+              <button id="btnPlayPause" class="btn-3d lifeguard" type="button">▶️ Play</button>
+              <button id="btnNextSlide" class="btn-3d ghost" type="button" title="Next Slide">⏭️</button>
+            </div>
+            <div class="ctrl-group">
+              <button id="btnSpeed" class="btn-3d ghost" type="button">1.0x</button>
+              <button id="btnToggleCC" class="btn-3d ocean" type="button">CC: ON</button>
+              <button id="btnFullscreen" class="btn-3d sun" type="button">⛶ Fullscreen</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="slidesStrip" class="slides-strip" aria-label="Beach safety chapters"></div>
+      </div>
+
+      <div class="vocab-hint-bar">
+        💡 Tap any <strong style="border-bottom:2px dashed #0891b2;">underlined vocabulary word</strong> in the subtitle or cards below for its Thai meaning &amp; pronunciation.
+      </div>
+
+      <div id="guideGrid" class="guide-grid"></div>
+
+      <div style="text-align:center;">
+        <button id="btnStartQuiz" class="btn-3d lifeguard" type="button" style="padding:14px 30px; font-size:1rem;">
+          Start Reading Quiz (10 pts) →
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: READING QUIZ (EX 1a + EX 2 = 10 PTS) -->
+    <section id="quizSection" class="view-section">
+      <div class="quiz-card">
+        <div class="quiz-topbar">
+          <div id="qCounter" class="q-counter">Question 1 / 5</div>
+          <div class="q-stats">
+            <span id="liveScorePill" class="stat-pill">Score: 0/10</span>
+            <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
+            <button id="btnRestartQuiz" class="btn-restart-pill" type="button">🔄 Restart</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div id="ex2ExampleNote" class="ex-note">
+          📌 <strong>Example (Ex. 2):</strong> <em>Sunscreen protects your skin from the hot sun.</em>
+        </div>
+
+        <div class="quiz-visual">
+          <img id="quizImage" src="00_intro.jpg" alt="Quiz Visual" />
+        </div>
+
+        <div style="text-align:center;">
+          <span id="quizQTag" class="quiz-q-tag">Exercise 1a</span>
+        </div>
+        <h2 id="quizQuestionText" class="quiz-question-text"></h2>
+
+        <div class="quiz-tools">
+          <button id="btnQuizHint" class="btn-3d sun" type="button">💡 Hint (-1 pt)</button>
+        </div>
+
+        <div id="hintBox" class="hint-box"></div>
+        <div id="choicesList" class="choices-list"></div>
+        <div id="quizFeedback" class="quiz-feedback"></div>
+
+        <button id="btnNextQuestion" class="btn-3d lifeguard" type="button" style="display:none; width:100%;">
+          Next Question →
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FULLSCREEN-SAFE VOCABULARY POPOVER -->
+  <div id="vocab-popover" role="dialog" aria-label="Vocabulary Meaning">
+    <div class="pop-head">
+      <div>
+        <div id="popWord" class="pop-word">word</div>
+        <span id="popPos" class="pop-pos">n.</span>
+      </div>
+      <button id="popClose" class="pop-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <div id="popThai" class="pop-thai">ความหมาย</div>
+    <div class="pop-actions">
+      <button id="popSpeak" class="btn-3d ocean" type="button" style="padding:6px 13px; font-size:0.82rem;">🔊 Listen</button>
+      <span style="font-size:0.74rem; color:#64748b;">Tap outside to close</span>
+    </div>
+  </div>
+
+  <!-- ENGLISH-ONLY LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+    <div class="modal-card">
+      <span class="modal-tag">M.1 • UNIT 10b READING</span>
+      <h2 id="loginHeading" class="modal-title">Student Check-In</h2>
+      <p class="modal-sub">Enter your details to start the Beach Safety Reading lesson and save your score.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="inputFullName">Full Name</label>
+          <input id="inputFullName" type="text" placeholder="e.g. Somchai Jaidee" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="inputRoom">Class / Room</label>
+          <input id="inputRoom" type="text" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="inputStudentId">Student ID (5 digits)</label>
+          <input id="inputStudentId" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div id="loginError" class="form-error"></div>
+        <button type="submit" class="btn-3d ocean" style="width:100%;">Start Lesson →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCORE MODAL -->
+  <div id="scoreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoreHeading">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag">QUIZ COMPLETED</span>
+      <h2 id="scoreHeading" class="modal-title">Stay Safe, Great Job! 🏖️</h2>
+
+      <div class="score-circle">
+        <div id="finalNetScore" class="big">0</div>
+        <div class="small">out of 10</div>
+      </div>
+
+      <div class="breakdown-box">
+        <div class="breakdown-row">
+          <span>Correct (<span id="resCorrectCount">0</span>/5 × 2 pts)</span>
+          <strong id="resRawPts">0</strong>
+        </div>
+        <div class="breakdown-row" style="color:#b45309;">
+          <span>Hint Penalty (<span id="resHintCount">0</span> × -1 pt)</span>
+          <strong id="resHintPts">-0</strong>
+        </div>
+        <div class="breakdown-row total">
+          <span>Final Score</span>
+          <span id="resFinalText">0 / 10</span>
+        </div>
+      </div>
+
+      <div id="saveStatus" class="save-status">⏳ Saving score to Google Sheets...</div>
+
+      <div class="modal-actions">
+        <button id="btnPlayAgain" class="btn-3d lifeguard" type="button" disabled>Play Again</button>
+        <button id="btnBackRead" class="btn-3d ocean" type="button">Watch Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. LESSON CONFIG, SLIDES, VOCABULARY & VALIDATED TIMESTAMPS
+       ===================================================================== */
+    const LESSON_NAME = 'ม.1 Unit 10 safety first Reading';
+    const STORAGE_KEY = 'kruyanisa_student_profile';
+    const AUDIO_FILE = 'safety_beach.mp3';
+    const POINTS_PER_ITEM = 2;
+    const LEAD_OFFSET = 0.04; // 40ms lead offset for zero-lag 60fps sync
+
+    const SLIDES = [
+      { id: 0, title: 'Intro', img: '00_intro.jpg', start: 0.031, text: "Summer is here at last. It's holiday time! There's nothing like a day at the beach with your family when the weather is warm and sunny. But beaches can also be dangerous places for children. Here are some useful tips for keeping you and your family safe at the beach this summer." },
+      { id: 1, title: 'Sunburn', img: 'sunburn.jpg', start: 23.553, text: 'It is red, hot and painful. Always put sunscreen on your skin to protect your skin from the hot sun!' },
+      { id: 2, title: 'Protect your eyes', img: 'protect_your_eyes.jpg', start: 33.758, text: 'Always wear sunglasses. They protect your eyes against damage that can be caused by UV rays.' },
+      { id: 3, title: 'Stay cool', img: 'stay_cool.jpg', start: 43.042, text: 'Drink plenty of water! Your body needs water to keep cool.' },
+      { id: 4, title: 'Protect your feet', img: 'protect_your_feet.jpg', start: 49.264, text: 'Always wear flip-flops or sandals on the beach! You can burn your feet in the hot sand or cut them on broken glass.' },
+      { id: 5, title: 'Snacking & swimming', img: 'snacking_and_swimming.jpg', start: 58.91, text: "Don't swim after eating. It is very dangerous to swim on a full stomach. You may get cramps." },
+      { id: 6, title: 'Wear a hat', img: 'wear_a_hat.jpg', start: 68.265, text: "Always wear a hat! It protects your head from the Sun. Don't go out in the Sun between 11 a.m. and 3 p.m. The Sun is at its hottest then." },
+      { id: 7, title: 'Beware of windsurfers', img: 'beware_of_windsurfers.jpg', start: 79.923, text: "Don't swim near windsurfers. There is always the danger of an accident." }
+    ];
+
+    /* Textbook Vocabulary (10b Safety First) */
+    const VOCAB_DICT = {
+      nothing_like: { word: "There's nothing like it.", pos: 'phr', thai: 'ไม่มีอะไรดีไปกว่านี้แล้ว' },
+      useful: { word: 'useful', pos: 'adj', thai: 'มีประโยชน์' },
+      tip: { word: 'tip', pos: 'n', thai: 'เคล็ดลับ / คำแนะนำ' },
+      sunburn: { word: 'sunburn', pos: 'n', thai: 'ผิวไหม้แดด' },
+      sunscreen: { word: 'sunscreen', pos: 'n', thai: 'ครีมกันแดด' },
+      protect: { word: 'protect', pos: 'v', thai: 'ปกป้อง / ป้องกัน' },
+      damage: { word: 'damage', pos: 'n', thai: 'ความเสียหาย / อันตราย' },
+      uv_rays: { word: 'UV rays', pos: 'n', thai: 'รังสียูวี (อัลตราไวโอเลต)' },
+      flip_flops: { word: 'flip-flops', pos: 'n', thai: 'รองเท้าแตะแบบคีบ' },
+      sand: { word: 'sand', pos: 'n', thai: 'ทราย' },
+      cut: { word: 'cut', pos: 'v', thai: 'บาด / ตัด' },
+      snacking: { word: 'snacking', pos: 'n', thai: 'การกินของว่าง' },
+      full_stomach: { word: 'swim on a full stomach', pos: 'phr', thai: 'ว่ายน้ำตอนท้องอิ่ม' },
+      windsurfer: { word: 'windsurfer', pos: 'n', thai: 'นักเล่นวินด์เซิร์ฟ' }
+    };
+
+    /* Exact Word-Level Timestamps from safety_beach.json (merged "wind surface." -> "windsurfers.") */
+    const SUBTITLE_SEGMENTS = [
+      { slide: 0, start: 0.031, end: 2.156, words: [{w:"How",s:0.031,e:0.292},{w:"to",s:0.372,e:0.492},{w:"stay",s:0.592,e:0.913},{w:"safe",s:1.033,e:1.354},{w:"at",s:1.595,e:1.675},{w:"the",s:1.735,e:1.835},{w:"beach!",s:1.855,e:2.156}] },
+      { slide: 0, start: 3.258, end: 5.023, words: [{w:"Summer",s:3.258,e:3.619},{w:"is",s:3.76,e:3.86},{w:"here",s:3.98,e:4.281},{w:"at",s:4.361,e:4.421},{w:"last.",s:4.561,e:5.023}] },
+      { slide: 0, start: 5.564, end: 6.446, words: [{w:"It's",s:5.564,e:5.704},{w:"holiday",s:5.744,e:6.145},{w:"time!",s:6.185,e:6.446}] },
+      { slide: 0, start: 7.304, end: 12.407, words: [{w:"There's",s:7.304,e:7.524,v:"nothing_like"},{w:"nothing",s:7.664,e:7.984,v:"nothing_like"},{w:"like",s:8.044,e:8.224,v:"nothing_like"},{w:"a",s:8.265,e:8.305},{w:"day",s:8.425,e:8.625},{w:"at",s:8.665,e:8.725},{w:"the",s:8.745,e:8.845},{w:"beach",s:8.905,e:9.185},{w:"with",s:9.245,e:9.365},{w:"your",s:9.405,e:9.545},{w:"family",s:9.665,e:10.085},{w:"when",s:10.546,e:10.666},{w:"the",s:10.686,e:10.766},{w:"weather",s:10.806,e:11.066},{w:"is",s:11.126,e:11.186},{w:"warm",s:11.286,e:11.666},{w:"and",s:11.846,e:11.966},{w:"sunny.",s:12.127,e:12.407}] },
+      { slide: 0, start: 13.327, end: 16.669, words: [{w:"But",s:13.327,e:13.507},{w:"beaches",s:13.747,e:14.148},{w:"can",s:14.228,e:14.388},{w:"also",s:14.488,e:14.768},{w:"be",s:14.828,e:14.948},{w:"dangerous",s:15.068,e:15.588},{w:"places",s:15.628,e:16.029},{w:"for",s:16.089,e:16.209},{w:"children.",s:16.269,e:16.669}] },
+      { slide: 0, start: 17.469, end: 22.592, words: [{w:"Here",s:17.469,e:17.69},{w:"are",s:17.77,e:17.87},{w:"some",s:17.91,e:18.07},{w:"useful",s:18.29,e:18.59,v:"useful"},{w:"tips",s:18.63,e:18.91,v:"tip"},{w:"for",s:19.13,e:19.23},{w:"keeping",s:19.27,e:19.571},{w:"you",s:19.631,e:19.871},{w:"and",s:20.091,e:20.211},{w:"your",s:20.251,e:20.431},{w:"family",s:20.511,e:20.891},{w:"safe",s:21.011,e:21.271},{w:"at",s:21.291,e:21.351},{w:"the",s:21.371,e:21.452},{w:"beach",s:21.492,e:21.752},{w:"this",s:22.052,e:22.232},{w:"summer.",s:22.312,e:22.592}] },
+
+      { slide: 1, start: 23.553, end: 24.133, words: [{w:"Sunburn.",s:23.553,e:24.133,v:"sunburn"}] },
+      { slide: 1, start: 24.973, end: 27.375, words: [{w:"It",s:24.973,e:25.053},{w:"is",s:25.133,e:25.194},{w:"red,",s:25.334,e:25.614},{w:"hot",s:25.994,e:26.274},{w:"and",s:26.614,e:26.774},{w:"painful.",s:26.894,e:27.375}] },
+      { slide: 1, start: 28.235, end: 32.878, words: [{w:"Always",s:28.235,e:28.595},{w:"put",s:28.675,e:28.855},{w:"sunscreen",s:28.935,e:29.536,v:"sunscreen"},{w:"on",s:29.676,e:29.756},{w:"your",s:29.796,e:29.996},{w:"skin",s:30.056,e:30.356},{w:"to",s:30.736,e:30.837},{w:"protect",s:30.877,e:31.237,v:"protect"},{w:"your",s:31.277,e:31.477},{w:"skin",s:31.577,e:31.877},{w:"from",s:31.977,e:32.097},{w:"the",s:32.137,e:32.237},{w:"hot",s:32.297,e:32.517},{w:"sun!",s:32.617,e:32.878}] },
+
+      { slide: 2, start: 33.758, end: 34.699, words: [{w:"Protect",s:33.758,e:34.138,v:"protect"},{w:"your",s:34.158,e:34.338},{w:"eyes.",s:34.558,e:34.699}] },
+      { slide: 2, start: 35.819, end: 37.32, words: [{w:"Always",s:35.819,e:36.159},{w:"wear",s:36.219,e:36.479},{w:"sunglasses.",s:36.599,e:37.32}] },
+      { slide: 2, start: 37.86, end: 42.001, words: [{w:"They",s:37.86,e:38.0},{w:"protect",s:38.06,e:38.44,v:"protect"},{w:"your",s:38.48,e:38.64},{w:"eyes",s:38.9,e:39.1},{w:"against",s:39.18,e:39.5},{w:"damage",s:39.62,e:40.061,v:"damage"},{w:"that",s:40.141,e:40.241},{w:"can",s:40.261,e:40.361},{w:"be",s:40.401,e:40.461},{w:"caused",s:40.501,e:40.841},{w:"by",s:40.901,e:41.061},{w:"UV",s:41.301,e:41.581,v:"uv_rays"},{w:"rays.",s:41.681,e:42.001,v:"uv_rays"}] },
+
+      { slide: 3, start: 43.042, end: 43.722, words: [{w:"Stay",s:43.042,e:43.322},{w:"cool.",s:43.402,e:43.722}] },
+      { slide: 3, start: 44.442, end: 45.823, words: [{w:"Drink",s:44.442,e:44.662},{w:"plenty",s:44.842,e:45.282},{w:"of",s:45.342,e:45.402},{w:"water!",s:45.482,e:45.823}] },
+      { slide: 3, start: 46.383, end: 48.423, words: [{w:"Your",s:46.383,e:46.543},{w:"body",s:46.583,e:46.843},{w:"needs",s:46.923,e:47.203},{w:"water",s:47.283,e:47.623},{w:"to",s:47.663,e:47.763},{w:"keep",s:47.803,e:48.023},{w:"cool.",s:48.103,e:48.423}] },
+
+      { slide: 4, start: 49.264, end: 50.184, words: [{w:"Protect",s:49.264,e:49.624,v:"protect"},{w:"your",s:49.664,e:49.844},{w:"feet.",s:49.904,e:50.184}] },
+      { slide: 4, start: 50.984, end: 53.445, words: [{w:"Always",s:50.984,e:51.264},{w:"wear",s:51.304,e:51.505},{w:"flip-flops",s:51.585,e:52.125,v:"flip_flops"},{w:"or",s:52.265,e:52.365},{w:"sandals",s:52.445,e:52.905},{w:"on",s:53.005,e:53.065},{w:"the",s:53.085,e:53.165},{w:"beach!",s:53.205,e:53.445}] },
+      { slide: 4, start: 54.145, end: 57.887, words: [{w:"You",s:54.145,e:54.245},{w:"can",s:54.266,e:54.406},{w:"burn",s:54.486,e:54.766},{w:"your",s:54.786,e:54.946},{w:"feet",s:54.986,e:55.226},{w:"in",s:55.266,e:55.326},{w:"the",s:55.366,e:55.446},{w:"hot",s:55.506,e:55.686},{w:"sand",s:55.766,e:56.146,v:"sand"},{w:"or",s:56.386,e:56.486},{w:"cut",s:56.566,e:56.766,v:"cut"},{w:"them",s:56.806,e:56.946},{w:"on",s:57.006,e:57.086},{w:"broken",s:57.147,e:57.487},{w:"glass.",s:57.527,e:57.887}] },
+
+      { slide: 5, start: 58.91, end: 60.292, words: [{w:"Snacking",s:58.91,e:59.411,v:"snacking"},{w:"and",s:59.631,e:59.772},{w:"swimming.",s:59.892,e:60.292}] },
+      { slide: 5, start: 60.993, end: 62.596, words: [{w:"Don't",s:60.993,e:61.254},{w:"swim",s:61.354,e:61.715},{w:"after",s:61.955,e:62.175},{w:"eating.",s:62.295,e:62.596}] },
+      { slide: 5, start: 62.997, end: 65.861, words: [{w:"It",s:62.997,e:63.057},{w:"is",s:63.137,e:63.197},{w:"very",s:63.377,e:63.698},{w:"dangerous",s:63.898,e:64.399},{w:"to",s:64.439,e:64.539},{w:"swim",s:64.579,e:64.839,v:"full_stomach"},{w:"on",s:64.96,e:65.02,v:"full_stomach"},{w:"a",s:65.06,e:65.08,v:"full_stomach"},{w:"full",s:65.16,e:65.44,v:"full_stomach"},{w:"stomach.",s:65.48,e:65.861,v:"full_stomach"}] },
+      { slide: 5, start: 66.182, end: 67.163, words: [{w:"You",s:66.182,e:66.302},{w:"may",s:66.342,e:66.502},{w:"get",s:66.542,e:66.702},{w:"cramps.",s:66.762,e:67.163}] },
+
+      { slide: 6, start: 68.265, end: 69.046, words: [{w:"Wear",s:68.265,e:68.565},{w:"a",s:68.665,e:68.705},{w:"hat.",s:68.786,e:69.046}] },
+      { slide: 6, start: 69.787, end: 70.809, words: [{w:"Always",s:69.787,e:70.188},{w:"wear",s:70.268,e:70.448},{w:"a",s:70.508,e:70.528},{w:"hat!",s:70.568,e:70.809}] },
+      { slide: 6, start: 71.249, end: 72.792, words: [{w:"It",s:71.249,e:71.31},{w:"protects",s:71.35,e:71.71,v:"protect"},{w:"your",s:71.75,e:71.91},{w:"head",s:71.951,e:72.151},{w:"from",s:72.211,e:72.351},{w:"the",s:72.391,e:72.471},{w:"Sun.",s:72.531,e:72.792}] },
+      { slide: 6, start: 73.653, end: 76.798, words: [{w:"Don't",s:73.653,e:73.854},{w:"go",s:73.894,e:74.014},{w:"out",s:74.094,e:74.214},{w:"in",s:74.254,e:74.314},{w:"the",s:74.354,e:74.414},{w:"Sun",s:74.475,e:74.715},{w:"between",s:74.775,e:75.075},{w:"11",s:75.216,e:75.436},{w:"a.m.",s:75.516,e:75.777},{w:"and",s:75.937,e:76.037},{w:"3",s:76.057,e:76.398},{w:"p.m.",s:76.438,e:76.798}] },
+      { slide: 6, start: 77.299, end: 79.062, words: [{w:"The",s:77.299,e:77.399},{w:"Sun",s:77.459,e:77.7},{w:"is",s:77.86,e:77.94},{w:"at",s:78.0,e:78.08},{w:"its",s:78.14,e:78.26},{w:"hottest",s:78.361,e:78.761},{w:"then.",s:78.841,e:79.062}] },
+
+      { slide: 7, start: 79.923, end: 81.245, words: [{w:"Beware",s:79.923,e:80.324},{w:"of",s:80.364,e:80.444},{w:"windsurfers.",s:80.524,e:81.245,v:"windsurfer"}] },
+      { slide: 7, start: 82.006, end: 83.609, words: [{w:"Don't",s:82.006,e:82.207},{w:"swim",s:82.307,e:82.647},{w:"near",s:82.727,e:82.888},{w:"windsurfers.",s:82.928,e:83.609,v:"windsurfer"}] },
+      { slide: 7, start: 84.049, end: 86.193, words: [{w:"There",s:84.049,e:84.19},{w:"is",s:84.23,e:84.31},{w:"always",s:84.47,e:84.771},{w:"the",s:84.811,e:84.891},{w:"danger",s:84.951,e:85.331},{w:"of",s:85.412,e:85.472},{w:"an",s:85.512,e:85.572},{w:"accident.",s:85.712,e:86.193}] }
+    ];
+
+    /* Quiz Data: Exercise 1a (1 item) + Exercise 2 (4 items) = 5 items x 2 pts = 10 pts */
+    const QUIZ_ITEMS = [
+      {
+        id: 'ex1a',
+        tag: 'Exercise 1a • Text Type',
+        showEx2Note: false,
+        img: '00_intro.jpg',
+        question: 'Look at the text. Where can you see texts like this?',
+        hint: 'บทความนี้เป็นคู่มือแนะนำความปลอดภัยแบบมีหัวข้อและภาพประกอบ ซึ่งมักพบได้บนเว็บไซต์ (online)',
+        options: [
+          { text: '🌐 Online (on a website)', correct: true },
+          { text: '✉️ In an email', correct: false }
+        ]
+      },
+      {
+        id: 'ex2_sunglasses',
+        tag: 'Exercise 2 • Sunglasses',
+        showEx2Note: true,
+        img: 'protect_your_eyes.jpg',
+        question: 'How can sunglasses help you stay safe at the beach?',
+        hint: 'ดูหัวข้อ "Protect your eyes" — แว่นกันแดดช่วยปกป้องดวงตาจากอันตรายของรังสียูวี (UV rays)',
+        options: [
+          { text: 'Sunglasses protect your eyes against damage from UV rays.', correct: true },
+          { text: 'Sunglasses protect your head from the hot Sun.', correct: false },
+          { text: 'Sunglasses keep your body cool on a hot day.', correct: false },
+          { text: 'Sunglasses stop you from getting cramps.', correct: false }
+        ]
+      },
+      {
+        id: 'ex2_water',
+        tag: 'Exercise 2 • Water',
+        showEx2Note: true,
+        img: 'stay_cool.jpg',
+        question: 'How can water help you stay safe at the beach?',
+        hint: 'ดูหัวข้อ "Stay cool" — ร่างกายต้องการน้ำเพื่อให้ความเย็น (keep cool)',
+        options: [
+          { text: 'Water helps your body to keep cool.', correct: true },
+          { text: 'Water protects your feet from broken glass.', correct: false },
+          { text: 'Water protects your eyes against UV rays.', correct: false },
+          { text: 'Water stops accidents near windsurfers.', correct: false }
+        ]
+      },
+      {
+        id: 'ex2_flipflops',
+        tag: 'Exercise 2 • Flip-flops',
+        showEx2Note: true,
+        img: 'protect_your_feet.jpg',
+        question: 'How can flip-flops help you stay safe at the beach?',
+        hint: 'ดูหัวข้อ "Protect your feet" — รองเท้าแตะช่วยป้องกันเท้าจากทรายร้อน (hot sand) และเศษแก้วแตก (broken glass)',
+        options: [
+          { text: 'Flip-flops protect your feet from hot sand and broken glass.', correct: true },
+          { text: 'Flip-flops protect your skin from painful sunburn.', correct: false },
+          { text: 'Flip-flops help you swim on a full stomach.', correct: false },
+          { text: 'Flip-flops protect your head between 11 a.m. and 3 p.m.', correct: false }
+        ]
+      },
+      {
+        id: 'ex2_hat',
+        tag: 'Exercise 2 • A Hat',
+        showEx2Note: true,
+        img: 'wear_a_hat.jpg',
+        question: 'How can a hat help you stay safe at the beach?',
+        hint: 'ดูหัวข้อ "Wear a hat" — หมวกช่วยปกป้องศีรษะของคุณจากแสงแดด (protects your head from the Sun)',
+        options: [
+          { text: 'A hat protects your head from the Sun.', correct: true },
+          { text: 'A hat protects your feet in the hot sand.', correct: false },
+          { text: 'A hat keeps your body cool when you swim.', correct: false },
+          { text: 'A hat protects your eyes against broken glass.', correct: false }
+        ]
+      }
+    ];
+
+    const MAX_SCORE = QUIZ_ITEMS.length * POINTS_PER_ITEM; // 10
+
+    /* =====================================================================
+       2. STATE & WEB AUDIO SFX
+       ===================================================================== */
+    let currentStudent = null;
+    let isSubmittingScore = false;
+
+    const audio = new Audio(AUDIO_FILE);
+    audio.preload = 'metadata';
+
+    let rafId = null;
+    let currentSlideIdx = 0;
+    let activeSegIdx = -1;
+    let activeWordIdx = -1;
+    let ccEnabled = true;
+    const speeds = [1.0, 0.85, 0.75];
+    let speedIdx = 0;
+    let activePopWord = '';
+
+    let quizIdx = 0;
+    let correctCount = 0;
+    let answeredCurrent = false;
+    let hintedItems = new Set();
+    let autoNextTimer = null;
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let sfxCtx = null;
+    function playTone(freq, dur, type = 'triangle', delay = 0, vol = 0.14) {
+      try {
+        if (!sfxCtx) sfxCtx = new AudioCtx();
+        if (sfxCtx.state === 'suspended') sfxCtx.resume();
+        const osc = sfxCtx.createOscillator();
+        const g = sfxCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, sfxCtx.currentTime + delay);
+        g.gain.setValueAtTime(vol, sfxCtx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + delay + dur);
+        osc.connect(g); g.connect(sfxCtx.destination);
+        osc.start(sfxCtx.currentTime + delay);
+        osc.stop(sfxCtx.currentTime + delay + dur);
+      } catch (_) {}
+    }
+    const playSfxCorrect = () => { playTone(523.25, 0.12, 'triangle', 0); playTone(659.25, 0.14, 'triangle', 0.09); playTone(783.99, 0.2, 'triangle', 0.18); };
+    const playSfxWrong = () => { playTone(260, 0.16, 'sawtooth', 0, 0.1); playTone(200, 0.24, 'sawtooth', 0.13, 0.1); };
+    const playSfxFanfare = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.2, 'triangle', i * 0.09));
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* =====================================================================
+       3. 60FPS ZERO-LAG SUBTITLE & SLIDE SYNC ENGINE
+       ===================================================================== */
+    const stageEl = document.getElementById('mediaStage');
+    const stageImg = document.getElementById('stageImage');
+    const stageBadge = document.getElementById('stageSlideBadge');
+    const subOverlay = document.getElementById('subtitleOverlay');
+    const subBox = document.getElementById('subtitleBox');
+    const seekSlider = document.getElementById('seekSlider');
+    const timeLabel = document.getElementById('timeLabel');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const fsBtnPlay = document.getElementById('fsBtnPlay');
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updatePlayButtons() {
+      const label = audio.paused ? '▶️ Play' : '⏸️ Pause';
+      btnPlayPause.textContent = label;
+      fsBtnPlay.textContent = label;
+    }
+
+    function setActiveSlide(idx) {
+      if (idx < 0 || idx >= SLIDES.length) return;
+      if (currentSlideIdx === idx && stageImg.dataset.loaded === String(idx)) return;
+      currentSlideIdx = idx;
+      const slide = SLIDES[idx];
+      stageImg.src = slide.img;
+      stageImg.alt = slide.title;
+      stageImg.dataset.loaded = String(idx);
+      stageBadge.textContent = `${idx + 1} / ${SLIDES.length} • ${slide.title}`;
+
+      document.querySelectorAll('.slide-chip').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.querySelectorAll('.tip-card').forEach((el, i) => el.classList.toggle('active-card', i === idx));
+    }
+
+    function renderSegmentHTML(seg) {
+      subBox.innerHTML = '';
+      let i = 0;
+      while (i < seg.words.length) {
+        const wd = seg.words[i];
+        if (wd.v) {
+          const vKey = wd.v;
+          const grp = document.createElement('span');
+          grp.className = 'vocab-group';
+          grp.dataset.vocab = vKey;
+          grp.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            openVocabPopover(vKey, ev);
+          });
+
+          while (i < seg.words.length && seg.words[i].v === vKey) {
+            const sp = document.createElement('span');
+            sp.className = 'sub-word';
+            sp.dataset.widx = String(i);
+            sp.textContent = seg.words[i].w;
+            grp.appendChild(sp);
+            if (i + 1 < seg.words.length && seg.words[i + 1].v === vKey) {
+              grp.appendChild(document.createTextNode(' '));
+            }
+            i++;
+          }
+          subBox.appendChild(grp);
+          if (i < seg.words.length) subBox.appendChild(document.createTextNode(' '));
+        } else {
+          const sp = document.createElement('span');
+          sp.className = 'sub-word';
+          sp.dataset.widx = String(i);
+          sp.textContent = wd.w;
+          subBox.appendChild(sp);
+          if (i < seg.words.length - 1) subBox.appendChild(document.createTextNode(' '));
+          i++;
+        }
+      }
+    }
+
+    function syncAtTime(rawTime) {
+      const t = rawTime + LEAD_OFFSET;
+
+      // Update timeline
+      if (audio.duration) {
+        seekSlider.value = (rawTime / audio.duration) * 100;
+        timeLabel.textContent = `${fmtTime(rawTime)} / ${fmtTime(audio.duration)}`;
+      }
+
+      // Scan backwards for active slide
+      let sIdx = 0;
+      for (let i = SLIDES.length - 1; i >= 0; i--) {
+        if (t >= SLIDES[i].start) { sIdx = i; break; }
+      }
+      setActiveSlide(sIdx);
+
+      // Scan backwards for latest segment whose start <= t
+      let segIdx = -1;
+      for (let i = SUBTITLE_SEGMENTS.length - 1; i >= 0; i--) {
+        if (t >= SUBTITLE_SEGMENTS[i].start) { segIdx = i; break; }
+      }
+
+      if (segIdx === -1) {
+        if (activeSegIdx !== -1) {
+          activeSegIdx = -1;
+          activeWordIdx = -1;
+          subBox.innerHTML = 'Tap <strong>Play</strong> to listen with synced subtitles.';
+        }
+        return;
+      }
+
+      const seg = SUBTITLE_SEGMENTS[segIdx];
+      if (segIdx !== activeSegIdx) {
+        activeSegIdx = segIdx;
+        activeWordIdx = -1;
+        renderSegmentHTML(seg);
+      }
+
+      // Scan backwards for latest active word inside segment
+      let wIdx = -1;
+      for (let j = seg.words.length - 1; j >= 0; j--) {
+        if (t >= seg.words[j].s) { wIdx = j; break; }
+      }
+
+      if (wIdx !== activeWordIdx) {
+        activeWordIdx = wIdx;
+        const wordEls = subBox.querySelectorAll('.sub-word');
+        wordEls.forEach((el) => {
+          const idx = Number(el.dataset.widx);
+          el.classList.toggle('active-word', idx === wIdx && t <= seg.end + 0.35);
+          el.classList.toggle('spoken-word', idx < wIdx);
+        });
+      }
+    }
+
+    function startSyncLoop() {
+      stopSyncLoop();
+      const tick = () => {
+        syncAtTime(audio.currentTime);
+        if (!audio.paused && !audio.ended) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function stopSyncLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      timeLabel.textContent = `0:00 / ${fmtTime(audio.duration)}`;
+    });
+    audio.addEventListener('play', () => { updatePlayButtons(); startSyncLoop(); });
+    audio.addEventListener('pause', () => { updatePlayButtons(); stopSyncLoop(); syncAtTime(audio.currentTime); });
+    audio.addEventListener('ended', () => { updatePlayButtons(); stopSyncLoop(); });
+
+    function togglePlay() {
+      closeVocabPopover();
+      if (audio.paused) {
+        audio.play().catch(() => {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Audio Not Found',
+            text: 'Please make sure "safety_beach.mp3" is in the same folder.',
+            confirmButtonColor: '#0891b2'
+          });
+        });
+      } else {
+        audio.pause();
+      }
+    }
+
+    function jumpToSlide(idx, autoPlay = true) {
+      closeVocabPopover();
+      const target = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      audio.currentTime = SLIDES[target].start;
+      syncAtTime(audio.currentTime);
+      if (autoPlay) audio.play().catch(() => {});
+    }
+
+    btnPlayPause.addEventListener('click', togglePlay);
+    fsBtnPlay.addEventListener('click', togglePlay);
+    document.getElementById('btnPrevSlide').addEventListener('click', () => jumpToSlide(currentSlideIdx - 1, !audio.paused));
+    document.getElementById('btnNextSlide').addEventListener('click', () => jumpToSlide(currentSlideIdx + 1, !audio.paused));
+    document.getElementById('fsBtnPrev').addEventListener('click', () => jumpToSlide(currentSlideIdx - 1, true));
+    document.getElementById('fsBtnNext').addEventListener('click', () => jumpToSlide(currentSlideIdx + 1, true));
+
+    seekSlider.addEventListener('input', () => {
+      if (!audio.duration) return;
+      audio.currentTime = (parseFloat(seekSlider.value) / 100) * audio.duration;
+      syncAtTime(audio.currentTime);
+    });
+
+    document.getElementById('btnSpeed').addEventListener('click', (e) => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      audio.playbackRate = speeds[speedIdx];
+      e.currentTarget.textContent = `${speeds[speedIdx].toFixed(2).replace(/0$/, '')}x`;
+    });
+
+    document.getElementById('btnToggleCC').addEventListener('click', (e) => {
+      ccEnabled = !ccEnabled;
+      subOverlay.classList.toggle('cc-hidden', !ccEnabled);
+      e.currentTarget.textContent = ccEnabled ? 'CC: ON' : 'CC: OFF';
+    });
+
+    /* =====================================================================
+       4. FULLSCREEN + CSS PSEUDO-FULLSCREEN FALLBACK & POPOVER FIX
+       ===================================================================== */
+    function isStageFullscreen() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement || stageEl.classList.contains('pseudo-fs'));
+    }
+
+    function enterFullscreen() {
+      if (stageEl.requestFullscreen) {
+        stageEl.requestFullscreen().catch(() => enablePseudoFS());
+      } else if (stageEl.webkitRequestFullscreen) {
+        try { stageEl.webkitRequestFullscreen(); } catch (_) { enablePseudoFS(); }
+      } else {
+        enablePseudoFS();
+      }
+    }
+
+    function enablePseudoFS() {
+      stageEl.classList.add('pseudo-fs');
+      document.body.classList.add('pseudo-fs-lock');
+    }
+
+    function exitFullscreen() {
+      closeVocabPopover();
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+      stageEl.classList.remove('pseudo-fs');
+      document.body.classList.remove('pseudo-fs-lock');
+    }
+
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (isStageFullscreen()) exitFullscreen();
+      else enterFullscreen();
+    });
+    document.getElementById('fsBtnExit').addEventListener('click', exitFullscreen);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && stageEl.classList.contains('pseudo-fs')) {
+        exitFullscreen();
+      }
+    });
+
+    // Fullscreen-Safe Vocabulary Popover
+    const popover = document.getElementById('vocab-popover');
+    function openVocabPopover(vKey, event) {
+      const entry = VOCAB_DICT[vKey];
+      if (!entry) return;
+
+      // Pause audio whenever student taps a vocabulary word
+      if (!audio.paused) audio.pause();
+
+      // Append popover inside active fullscreen element (or body) so it never hides behind fullscreen layer
+      const host = document.fullscreenElement || document.webkitFullscreenElement || document.body;
+      if (popover.parentElement !== host) host.appendChild(popover);
+
+      activePopWord = entry.word;
+      document.getElementById('popWord').textContent = entry.word;
+      document.getElementById('popPos').textContent = entry.pos;
+      document.getElementById('popThai').textContent = entry.thai;
+
+      popover.classList.add('open');
+
+      // Position with strict viewport boundary checks (above tapped word)
+      const pw = popover.offsetWidth || 270;
+      const ph = popover.offsetHeight || 130;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const pad = 12;
+
+      let left = event.clientX - pw / 2;
+      left = Math.max(pad, Math.min(vw - pw - pad, left));
+
+      let top = event.clientY - ph - 18;
+      if (top < pad) top = Math.min(vh - ph - pad, event.clientY + 20);
+
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+    }
+
+    function closeVocabPopover() {
+      popover.classList.remove('open');
+    }
+
+    document.getElementById('popClose').addEventListener('click', closeVocabPopover);
+    document.getElementById('popSpeak').addEventListener('click', () => {
+      if (activePopWord) speakWord(activePopWord);
+    });
+    document.addEventListener('click', (e) => {
+      if (popover.classList.contains('open') && !popover.contains(e.target) && !e.target.closest('.vocab-group') && !e.target.closest('.inline-vocab')) {
+        closeVocabPopover();
+      }
+    });
+
+    /* =====================================================================
+       5. RENDER CHAPTER CHIPS & REFERENCE CARDS
+       ===================================================================== */
+    function formatInlineVocab(text) {
+      const patterns = [
+        { rx: /\bThere's nothing like\b/gi, k: 'nothing_like' },
+        { rx: /\bswim on a full stomach\b/gi, k: 'full_stomach' },
+        { rx: /\bUV rays\b/gi, k: 'uv_rays' },
+        { rx: /\bflip-flops\b/gi, k: 'flip_flops' },
+        { rx: /\bwindsurfers?\b/gi, k: 'windsurfer' },
+        { rx: /\bsunscreen\b/gi, k: 'sunscreen' },
+        { rx: /\bsunburn\b/gi, k: 'sunburn' },
+        { rx: /\bsnacking\b/gi, k: 'snacking' },
+        { rx: /\bprotects?\b/gi, k: 'protect' },
+        { rx: /\bdamage\b/gi, k: 'damage' },
+        { rx: /\buseful\b/gi, k: 'useful' },
+        { rx: /\btips?\b/gi, k: 'tip' },
+        { rx: /\bsand\b/gi, k: 'sand' },
+        { rx: /\bcut\b/gi, k: 'cut' }
+      ];
+      let html = text;
+      patterns.forEach(({ rx, k }) => {
+        html = html.replace(rx, (m) => `<span class="inline-vocab" data-vocab="${k}">${m}</span>`);
+      });
+      return html;
+    }
+
+    function renderChaptersAndCards() {
+      const strip = document.getElementById('slidesStrip');
+      const grid = document.getElementById('guideGrid');
+      strip.innerHTML = '';
+      grid.innerHTML = '';
+
+      SLIDES.forEach((s, idx) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'slide-chip' + (idx === 0 ? ' active' : '');
+        chip.textContent = `${idx + 1}. ${s.title}`;
+        chip.addEventListener('click', () => jumpToSlide(idx, true));
+        strip.appendChild(chip);
+
+        const card = document.createElement('article');
+        card.className = 'tip-card' + (idx === 0 ? ' active-card' : '');
+        card.innerHTML = `
+          <div class="tip-card-head">
+            <h3 class="tip-card-title">${idx === 0 ? '☀️' : '⚠️'} ${s.title}</h3>
+            <button type="button" class="btn-jump">▶ Play Here</button>
+          </div>
+          <p class="tip-card-body">${formatInlineVocab(s.text)}</p>
+        `;
+        card.querySelector('.btn-jump').addEventListener('click', () => {
+          jumpToSlide(idx, true);
+          stageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        card.querySelectorAll('.inline-vocab').forEach((sp) => {
+          sp.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            openVocabPopover(sp.dataset.vocab, ev);
+          });
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       6. QUIZ MODE (EX 1a + EX 2 = 5 ITEMS x 2 PTS = 10 PTS)
+       ===================================================================== */
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateQuizStats() {
+      const raw = correctCount * POINTS_PER_ITEM;
+      const pen = hintedItems.size;
+      const net = Math.max(0, raw - pen);
+      document.getElementById('liveScorePill').textContent = `Score: ${net}/${MAX_SCORE}`;
+      document.getElementById('livePenaltyPill').textContent = `Hint: -${pen}`;
+    }
+
+    function startQuiz() {
+      clearTimeout(autoNextTimer);
+      quizIdx = 0;
+      correctCount = 0;
+      hintedItems = new Set();
+      document.getElementById('scoreModal').classList.remove('open');
+      updateQuizStats();
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      clearTimeout(autoNextTimer);
+      answeredCurrent = false;
+      const item = QUIZ_ITEMS[quizIdx];
+
+      document.getElementById('qCounter').textContent = `Question ${quizIdx + 1} / ${QUIZ_ITEMS.length}`;
+      document.getElementById('progressFill').style.width = `${(quizIdx / QUIZ_ITEMS.length) * 100}%`;
+      document.getElementById('ex2ExampleNote').classList.toggle('show', item.showEx2Note);
+      document.getElementById('quizImage').src = item.img;
+      document.getElementById('quizImage').alt = item.tag;
+      document.getElementById('quizQTag').textContent = item.tag;
+      document.getElementById('quizQuestionText').textContent = item.question;
+
+      const hintBox = document.getElementById('hintBox');
+      hintBox.classList.remove('show');
+      hintBox.textContent = '';
+      document.getElementById('btnQuizHint').disabled = false;
+
+      const fb = document.getElementById('quizFeedback');
+      fb.textContent = '';
+      fb.className = 'quiz-feedback';
+
+      const btnNext = document.getElementById('btnNextQuestion');
+      btnNext.style.display = 'none';
+      btnNext.textContent = quizIdx === QUIZ_ITEMS.length - 1 ? 'Finish & Submit Score 🏆' : 'Next Question →';
+
+      const list = document.getElementById('choicesList');
+      list.innerHTML = '';
+      const opts = item.options.length > 2 ? shuffle(item.options) : item.options;
+
+      opts.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.textContent = opt.text;
+        btn.dataset.correct = opt.correct ? '1' : '0';
+        btn.addEventListener('click', () => handleChoice(btn, opt.correct, item));
+        list.appendChild(btn);
+      });
+    }
+
+    function handleChoice(chosenBtn, isCorrect, item) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const allBtns = document.querySelectorAll('#choicesList .choice-btn');
+      allBtns.forEach((b) => (b.disabled = true));
+      document.getElementById('btnQuizHint').disabled = true;
+      document.getElementById('progressFill').style.width = `${((quizIdx + 1) / QUIZ_ITEMS.length) * 100}%`;
+
+      const fb = document.getElementById('quizFeedback');
+
+      if (isCorrect) {
+        correctCount++;
+        chosenBtn.classList.add('correct');
+        fb.textContent = '✅ Correct! (+2 pts)';
+        fb.className = 'quiz-feedback ok';
+        playSfxCorrect();
+        updateQuizStats();
+
+        autoNextTimer = setTimeout(goNextQuizStep, 900);
+      } else {
+        chosenBtn.classList.add('wrong');
+        allBtns.forEach((b) => { if (b.dataset.correct === '1') b.classList.add('correct'); });
+        const rightText = item.options.find((o) => o.correct).text;
+        fb.textContent = `❌ Correct answer: ${rightText}`;
+        fb.className = 'quiz-feedback err';
+        playSfxWrong();
+        updateQuizStats();
+        document.getElementById('btnNextQuestion').style.display = 'inline-flex';
+      }
+    }
+
+    function goNextQuizStep() {
+      if (quizIdx < QUIZ_ITEMS.length - 1) {
+        quizIdx++;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    document.getElementById('btnQuizHint').addEventListener('click', () => {
+      if (answeredCurrent) return;
+      const item = QUIZ_ITEMS[quizIdx];
+      if (!hintedItems.has(item.id)) {
+        hintedItems.add(item.id);
+        updateQuizStats();
+      }
+      const box = document.getElementById('hintBox');
+      box.innerHTML = `💡 <strong>Hint:</strong> ${item.hint}`;
+      box.classList.add('show');
+    });
+
+    document.getElementById('btnNextQuestion').addEventListener('click', goNextQuizStep);
+
+    document.getElementById('btnRestartQuiz').addEventListener('click', async () => {
+      if (isSubmittingScore) return;
+      if (quizIdx === 0 && !answeredCurrent && hintedItems.size === 0) { startQuiz(); return; }
+      const res = await Swal.fire({
+        title: 'Restart Quiz?',
+        text: 'Clear all progress and start again from Question 1?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#e11d48',
+        cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Restart',
+        cancelButtonText: 'Cancel'
+      });
+      if (res.isConfirmed) startQuiz();
+    });
+
+    /* =====================================================================
+       7. GOOGLE SHEETS SCORE SUBMISSION
+       ===================================================================== */
+    function resolveScriptEndpoint() {
+      try {
+        if (typeof QUIZ_CONFIG !== 'undefined' && QUIZ_CONFIG) {
+          return QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.GAS_URL || QUIZ_CONFIG.WEB_APP_URL || QUIZ_CONFIG.API_URL || QUIZ_CONFIG.url || '';
+        }
+      } catch (_) {}
+      try { if (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) return GOOGLE_SCRIPT_URL; } catch (_) {}
+      try { if (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) return SCRIPT_URL; } catch (_) {}
+      try { if (typeof WEB_APP_URL !== 'undefined' && WEB_APP_URL) return WEB_APP_URL; } catch (_) {}
+      try { if (typeof API_URL !== 'undefined' && API_URL) return API_URL; } catch (_) {}
+      return (
+        (window.QUIZ_CONFIG && (window.QUIZ_CONFIG.SCRIPT_URL || window.QUIZ_CONFIG.GAS_URL || window.QUIZ_CONFIG.WEB_APP_URL || window.QUIZ_CONFIG.API_URL || window.QUIZ_CONFIG.url)) ||
+        window.GOOGLE_SCRIPT_URL || window.SCRIPT_URL || window.WEB_APP_URL || window.API_URL || ''
+      );
+    }
+
+    async function finishQuiz() {
+      playSfxFanfare();
+      const rawPts = correctCount * POINTS_PER_ITEM;
+      const pen = hintedItems.size;
+      const netScore = Math.max(0, rawPts - pen);
+
+      document.getElementById('finalNetScore').textContent = netScore;
+      document.getElementById('resCorrectCount').textContent = correctCount;
+      document.getElementById('resRawPts').textContent = rawPts;
+      document.getElementById('resHintCount').textContent = pen;
+      document.getElementById('resHintPts').textContent = `-${pen}`;
+      document.getElementById('resFinalText').textContent = `${netScore} / ${MAX_SCORE}`;
+
+      const btnPlayAgain = document.getElementById('btnPlayAgain');
+      btnPlayAgain.disabled = true;
+
+      const saveStatus = document.getElementById('saveStatus');
+      saveStatus.className = 'save-status';
+      saveStatus.textContent = '⏳ Saving score to Google Sheets...';
+
+      document.getElementById('scoreModal').classList.add('open');
+      await submitScoreToSheets(netScore, MAX_SCORE);
+    }
+
+    async function submitScoreToSheets(score, maxScore) {
+      if (isSubmittingScore) return;
+      isSubmittingScore = true;
+
+      const btnPlayAgain = document.getElementById('btnPlayAgain');
+      const saveStatus = document.getElementById('saveStatus');
+
+      const payload = {
+        name: currentStudent ? currentStudent.name : 'Guest',
+        room: currentStudent ? currentStudent.room : '-',
+        studentId: currentStudent ? currentStudent.studentId : '00000',
+        lesson: LESSON_NAME,
+        score: score,
+        maxScore: maxScore
+      };
+
+      try {
+        if (typeof window.submitQuizScore === 'function') {
+          await window.submitQuizScore(payload);
+        } else {
+          const endpoint = resolveScriptEndpoint();
+          if (!endpoint) throw new Error('Endpoint not found in quiz-config.js');
+          await fetch(endpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        }
+        saveStatus.className = 'save-status success';
+        saveStatus.textContent = '✅ Score saved successfully!';
+      } catch (err) {
+        console.error(err);
+        saveStatus.className = 'save-status error';
+        saveStatus.textContent = '⚠️ Could not save score. Please check connection.';
+      } finally {
+        isSubmittingScore = false;
+        btnPlayAgain.disabled = false;
+      }
+    }
+
+    /* =====================================================================
+       8. TABS, ENGLISH-ONLY LOGIN & ACCOUNT SWITCHING
+       ===================================================================== */
+    const tabRead = document.getElementById('tabRead');
+    const tabQuiz = document.getElementById('tabQuiz');
+    const readSection = document.getElementById('readSection');
+    const quizSection = document.getElementById('quizSection');
+
+    function switchMode(mode) {
+      clearTimeout(autoNextTimer);
+      closeVocabPopover();
+      if (mode === 'read') {
+        tabRead.classList.add('active'); tabQuiz.classList.remove('active');
+        readSection.classList.add('active'); quizSection.classList.remove('active');
+      } else {
+        if (!audio.paused) audio.pause();
+        tabQuiz.classList.add('active'); tabRead.classList.remove('active');
+        quizSection.classList.add('active'); readSection.classList.remove('active');
+        startQuiz();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabRead.addEventListener('click', () => switchMode('read'));
+    tabQuiz.addEventListener('click', () => switchMode('quiz'));
+    document.getElementById('btnStartQuiz').addEventListener('click', () => switchMode('quiz'));
+    document.getElementById('btnPlayAgain').addEventListener('click', () => { document.getElementById('scoreModal').classList.remove('open'); switchMode('quiz'); });
+    document.getElementById('btnBackRead').addEventListener('click', () => { document.getElementById('scoreModal').classList.remove('open'); switchMode('read'); });
+
+    const loginModal = document.getElementById('loginModal');
+    const loginForm = document.getElementById('loginForm');
+    const inputFullName = document.getElementById('inputFullName');
+    const inputRoom = document.getElementById('inputRoom');
+    const inputStudentId = document.getElementById('inputStudentId');
+    const loginError = document.getElementById('loginError');
+    const profileBar = document.getElementById('profileBar');
+
+    function formatThaiRoom(raw) {
+      const val = raw.trim().replace(/\s+/g, '');
+      if (!val) return '';
+      if (/^ม\.\d+\/\d+$/.test(val)) return val;
+      if (/^ม\d+\/\d+$/.test(val)) return 'ม.' + val.slice(1);
+      if (/^\d+\/\d+$/.test(val)) return 'ม.' + val;
+      return val;
+    }
+
+    inputRoom.addEventListener('blur', () => {
+      if (inputRoom.value.trim()) inputRoom.value = formatThaiRoom(inputRoom.value);
+    });
+
+    function renderProfileBar() {
+      if (!currentStudent) { profileBar.classList.remove('visible'); return; }
+      document.getElementById('studentAvatar').textContent = currentStudent.name.charAt(0).toUpperCase();
+      document.getElementById('displayStudentName').textContent = currentStudent.name;
+      document.getElementById('displayStudentInfo').textContent = `${currentStudent.room} • ID: ${currentStudent.studentId}`;
+      profileBar.classList.add('visible');
+    }
+
+    function openLoginModal() {
+      loginError.textContent = '';
+      loginModal.classList.add('open');
+      setTimeout(() => inputFullName.focus(), 100);
+    }
+
+    function loadSavedStudent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.studentId) {
+          currentStudent = saved;
+          renderProfileBar();
+          return;
+        }
+      } catch (_) {}
+      openLoginModal();
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inputFullName.value.trim();
+      const room = formatThaiRoom(inputRoom.value);
+      const studentId = inputStudentId.value.trim();
+
+      if (!name) { loginError.textContent = 'Please enter your full name.'; inputFullName.focus(); return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room.'; inputRoom.focus(); return; }
+      if (!/^\d{5}$/.test(studentId)) { loginError.textContent = 'Please enter a valid 5-digit student ID.'; inputStudentId.focus(); return; }
+
+      inputRoom.value = room;
+      currentStudent = { name, room, studentId };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentStudent));
+      loginError.textContent = '';
+      loginModal.classList.remove('open');
+      renderProfileBar();
+    });
+
+    document.getElementById('btnSwitchAccount').addEventListener('click', async () => {
+      const result = await Swal.fire({
+        title: 'Switch Account?',
+        text: 'Sign out current student and open check-in for a new student?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#0891b2',
+        cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Switch',
+        cancelButtonText: 'Cancel'
+      });
+
+      if (result.isConfirmed) {
+        clearTimeout(autoNextTimer);
+        if (!audio.paused) audio.pause();
+        localStorage.removeItem(STORAGE_KEY);
+        currentStudent = null;
+        isSubmittingScore = false;
+        profileBar.classList.remove('visible');
+        document.getElementById('scoreModal').classList.remove('open');
+        inputFullName.value = '';
+        inputRoom.value = '';
+        inputStudentId.value = '';
+        openLoginModal();
+      }
+    });
+
+    renderChaptersAndCards();
+    setActiveSlide(0);
+    loadSavedStudent();
+  </script>
+</body>
+</html>
