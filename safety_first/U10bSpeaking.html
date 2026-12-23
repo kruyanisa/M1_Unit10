@@ -173,7 +173,7 @@
       margin-bottom: 14px;
     }
 
-    /* Hint Reveal Box */
+    /* Hint Reveal Box with Word-by-Word Highlight */
     .hint-box {
       display: none; text-align: center; background: #fffbeb;
       border: 2px dashed #fbbf24; border-radius: 16px;
@@ -183,14 +183,22 @@
     }
     .hint-box.show { display: block; }
     .hint-sentence {
-      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.2rem;
-      color: #92400e; font-weight: 600; margin-bottom: 4px;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.22rem;
+      color: #92400e; font-weight: 600; margin-bottom: 5px;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
+    }
+    .hint-word {
+      display: inline-block; padding: 2px 7px; border-radius: 8px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .hint-word.heard {
+      background: #dcfce7; color: #047857;
     }
     .hint-thai { font-size: 0.88rem; color: #78350f; margin-bottom: 9px; }
 
     /* Live Microphone Dock */
     .mic-dock {
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 11px;
       margin-bottom: 14px;
     }
     .mic-btn-wrap { position: relative; display: grid; place-items: center; }
@@ -244,6 +252,37 @@
       display: flex; align-items: center; justify-content: center; gap: 10px;
       flex-wrap: wrap; margin-bottom: 12px;
     }
+
+    /* Tap-to-Build Helper (Unlocks after 3 failed voice attempts) */
+    .builder-box {
+      display: none;
+      background: #f0f9ff; border: 2px solid #bae6fd; border-radius: 16px;
+      padding: 14px; margin-bottom: 12px; text-align: center;
+      animation: fadeIn 0.25s ease;
+    }
+    .builder-box.show { display: block; }
+    .builder-title {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.92rem;
+      color: #0369a1; margin-bottom: 10px; font-weight: 600;
+    }
+    .builder-slots {
+      min-height: 46px; background: #fff; border: 2px dashed #7dd3fc;
+      border-radius: 12px; padding: 8px; margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+    }
+    .builder-bank {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
+      margin-bottom: 10px;
+    }
+    .word-tile {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.94rem; font-weight: 600;
+      padding: 7px 13px; border-radius: 11px; border: 2px solid #cbd5e1;
+      background: #fff; color: var(--navy); cursor: pointer;
+      box-shadow: 0 3px 0 #cbd5e1; transition: transform 0.1s ease;
+    }
+    .word-tile:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+    .word-tile.used { opacity: 0.32; pointer-events: none; }
+    .word-tile.placed { background: #e0f2fe; border-color: #38bdf8; color: #0369a1; box-shadow: 0 3px 0 #7dd3fc; }
 
     .feedback-msg {
       min-height: 26px; text-align: center; font-weight: 600; font-size: 0.96rem;
@@ -374,7 +413,7 @@
         </button>
       </div>
 
-      <!-- Microphone Area (Voice Only) -->
+      <!-- Microphone Area -->
       <div class="mic-dock">
         <div id="micWrap" class="mic-btn-wrap">
           <span class="pulse-ring" aria-hidden="true"></span>
@@ -387,7 +426,7 @@
             </svg>
           </button>
         </div>
-        <div id="micStatus" class="mic-status">Tap the microphone and speak clearly</div>
+        <div id="micStatus" class="mic-status">Tap the microphone, speak freely, then wait or tap again</div>
         <div id="transcriptBox" class="transcript-box">Your spoken sentence will appear here...</div>
       </div>
 
@@ -395,6 +434,17 @@
       <div class="tools-row">
         <button id="btnHint" class="btn-3d sun" type="button">💡 Hint (-1 pt)</button>
         <button id="btnSkip" class="btn-3d ghost" type="button">Skip →</button>
+      </div>
+
+      <!-- Helper Mode: Unlocks after 3 failed voice attempts -->
+      <div id="builderBox" class="builder-box">
+        <div class="builder-title">🧩 Helper Mode Unlocked! Tap the words in order (or keep speaking):</div>
+        <div id="builderSlots" class="builder-slots"></div>
+        <div id="builderBank" class="builder-bank"></div>
+        <div style="display:flex; justify-content:center; gap:8px;">
+          <button id="btnBuilderClear" class="btn-3d ghost" type="button" style="padding:7px 14px; font-size:0.84rem;">Clear</button>
+          <button id="btnBuilderCheck" class="btn-3d teal" type="button" style="padding:7px 16px; font-size:0.84rem;">Check Order ✓</button>
+        </div>
       </div>
 
       <div id="feedbackMsg" class="feedback-msg"></div>
@@ -472,6 +522,7 @@
     const LESSON_NAME = 'ม.1 Unit 10 safety first speaking';
     const STORAGE_KEY = 'kruyanisa_student_profile';
     const POINTS_PER_ITEM = 2;
+    const SILENCE_MS = 2200; // Wait 2.2s after last word before stopping mic
 
     const SPEAKING_ITEMS = [
       {
@@ -479,48 +530,54 @@
         img: 'protect_your_eyes.jpg',
         mode: 'must',
         answer: 'You must wear sunglasses.',
+        tokens: ['You', 'must', 'wear', 'sunglasses.'],
         thai: 'คุณต้องสวมแว่นกันแดด',
-        matchGroups: [['wear', 'put on', 'use'], ['sunglass', 'glasses']]
+        matchGroups: [['wear', 'where', 'put on', 'use'], ['sunglass', 'glasses', 'glass']]
       },
       {
         id: 'sp_eating',
         img: 'snacking_and_swimming.jpg',
         mode: 'mustnt',
         answer: "You mustn't swim after eating.",
+        tokens: ['You', "mustn't", 'swim', 'after', 'eating.'],
         thai: 'คุณต้องไม่ว่ายน้ำหลังรับประทานอาหาร',
-        matchGroups: [['swim'], ['eat', 'snack', 'food', 'stomach', 'meal']]
+        matchGroups: [['swim', 'swing', 'seem'], ['eat', 'snack', 'food', 'stomach', 'meal', 'after']]
       },
       {
         id: 'sp_water',
         img: 'stay_cool.jpg',
         mode: 'must',
         answer: 'You must drink plenty of water.',
+        tokens: ['You', 'must', 'drink', 'plenty', 'of', 'water.'],
         thai: 'คุณต้องดื่มน้ำให้มากๆ',
-        matchGroups: [['drink'], ['water']]
+        matchGroups: [['drink', 'bring'], ['water', 'walter']]
       },
       {
         id: 'sp_flipflops',
         img: 'protect_your_feet.jpg',
         mode: 'must',
         answer: 'You must wear flip-flops.',
+        tokens: ['You', 'must', 'wear', 'flip-flops.'],
         thai: 'คุณต้องสวมรองเท้าแตะแบบคีบ',
-        matchGroups: [['wear', 'put on'], ['flip', 'flop', 'sandal']]
+        matchGroups: [['wear', 'where', 'put on'], ['flip', 'flop', 'sandal', 'slipper']]
       },
       {
         id: 'sp_hat',
         img: 'wear_a_hat.jpg',
         mode: 'must',
         answer: 'You must wear a hat.',
+        tokens: ['You', 'must', 'wear', 'a', 'hat.'],
         thai: 'คุณต้องสวมหมวก',
-        matchGroups: [['wear', 'put on'], ['hat', 'cap']]
+        matchGroups: [['wear', 'where', 'put on'], ['hat', 'head', 'cap', 'had']]
       },
       {
         id: 'sp_windsurfers',
         img: 'beware_of_windsurfers.jpg',
         mode: 'mustnt',
         answer: "You mustn't swim near windsurfers.",
+        tokens: ['You', "mustn't", 'swim', 'near', 'windsurfers.'],
         thai: 'คุณต้องไม่ว่ายน้ำใกล้นักเล่นวินด์เซิร์ฟ',
-        matchGroups: [['swim'], ['windsurf', 'wind surf', 'wind surface', 'surfer']]
+        matchGroups: [['swim', 'swing', 'near'], ['windsurf', 'wind surf', 'wind surface', 'surfer', 'surf', 'win']]
       }
     ];
 
@@ -535,12 +592,19 @@
     let currentIdx = 0;
     let passedCount = 0;
     let itemDone = false;
+    let failCount = 0;
     let hintedItems = new Set();
     let autoNextTimer = null;
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
     let isListening = false;
+    let finalTranscript = '';
+    let latestTranscript = '';
+    let silenceTimer = null;
+    let manualStop = false;
+
+    let builderSelected = [];
 
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let sfxCtx = null;
@@ -560,6 +624,7 @@
       } catch (_) {}
     }
     const playSfxStart = () => playTone(620, 0.08, 'sine', 0, 0.12);
+    const playSfxTap = () => playTone(520, 0.06, 'sine', 0, 0.09);
     const playSfxCorrect = () => { playTone(523.25, 0.12, 'triangle', 0); playTone(659.25, 0.14, 'triangle', 0.09); playTone(783.99, 0.22, 'triangle', 0.18); };
     const playSfxWrong = () => { playTone(260, 0.16, 'sawtooth', 0, 0.1); playTone(200, 0.22, 'sawtooth', 0.13, 0.1); };
     const playSfxFanfare = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.2, 'triangle', i * 0.09));
@@ -569,12 +634,21 @@
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-GB';
-      u.rate = 0.9;
+      u.rate = 0.88;
       window.speechSynthesis.speak(u);
     }
 
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     /* =====================================================================
-       3. SPOKEN ANSWER MATCHER
+       3. RELAXED SPOKEN MATCHER + LIVE WORD HIGHLIGHT
        ===================================================================== */
     function normalizeText(str) {
       return str
@@ -588,30 +662,40 @@
 
     function evaluateUtterance(rawText, item) {
       const text = normalizeText(rawText);
-      const hasMustnt = /\b(mustn't|mustnt|must not|musn't|musnt|masan|mussen)\b/.test(text);
+      const hasMustnt = /\b(mustn't|mustnt|must not|musn't|musnt|mustn|masan|mussen|must no|don't|do not)\b/.test(text);
       const hasMust = /\bmust\b/.test(text) && !hasMustnt;
 
       const modalOk = item.mode === 'must' ? hasMust : hasMustnt;
-      if (!modalOk) {
-        return {
-          ok: false,
-          reason: item.mode === 'must'
-            ? 'Remember to use "You must ..."'
-            : 'Remember to use "You mustn\'t ..." (or "must not")'
-        };
-      }
-
       const groupsOk = item.matchGroups.every((group) =>
         group.some((kw) => text.includes(kw))
       );
 
-      if (!groupsOk) {
+      if (modalOk && groupsOk) return { ok: true };
+
+      // Extra lenient fallback for "mustn't": if STT heard "must" + all action keywords on a mustn't card, guide clearly
+      if (!modalOk) {
         return {
           ok: false,
-          reason: 'Almost there! Say the full action shown in the picture (or tap Hint).'
+          reason: item.mode === 'must'
+            ? 'Say "You must ..." clearly.'
+            : 'Say "You must not ..." (or "mustn\'t") clearly.'
         };
       }
-      return { ok: true };
+      return {
+        ok: false,
+        reason: 'Almost there! Say the full sentence clearly (or tap Hint).'
+      };
+    }
+
+    function highlightHintWords(spokenRaw) {
+      const spoken = normalizeText(spokenRaw);
+      document.querySelectorAll('#hintSentence .hint-word').forEach((el) => {
+        const clean = normalizeText(el.textContent);
+        const matched =
+          (clean === "mustn't" && /\b(mustn't|mustnt|must not|musn't|mustn)\b/.test(spoken)) ||
+          (clean.length >= 2 && spoken.includes(clean.slice(0, Math.min(clean.length, 4))));
+        el.classList.toggle('heard', matched);
+      });
     }
 
     /* =====================================================================
@@ -623,6 +707,7 @@
     const transcriptBox = document.getElementById('transcriptBox');
     const feedbackMsg = document.getElementById('feedbackMsg');
     const btnNext = document.getElementById('btnNext');
+    const builderBox = document.getElementById('builderBox');
 
     function updateStatsUI() {
       const raw = passedCount * POINTS_PER_ITEM;
@@ -632,18 +717,26 @@
       document.getElementById('livePenaltyPill').textContent = `Hint: -${pen}`;
     }
 
-    function stopRecognition() {
-      if (recognition && isListening) {
-        try { recognition.abort(); } catch (_) {}
-      }
+    function clearSilenceTimer() {
+      if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
+    }
+
+    function stopRecognition(abortOnly = true) {
+      clearSilenceTimer();
       isListening = false;
       micWrap.classList.remove('listening');
       btnMic.classList.remove('listening');
+      if (recognition) {
+        try {
+          if (abortOnly) recognition.abort();
+          else recognition.stop();
+        } catch (_) {}
+      }
     }
 
     function startLesson() {
       clearTimeout(autoNextTimer);
-      stopRecognition();
+      stopRecognition(true);
       currentIdx = 0;
       passedCount = 0;
       hintedItems = new Set();
@@ -652,10 +745,68 @@
       renderCard();
     }
 
+    function renderHintTokens(item) {
+      const wrap = document.getElementById('hintSentence');
+      wrap.innerHTML = '';
+      item.tokens.forEach((tok) => {
+        const sp = document.createElement('span');
+        sp.className = 'hint-word';
+        sp.textContent = tok;
+        wrap.appendChild(sp);
+      });
+    }
+
+    function renderBuilder(item) {
+      builderSelected = [];
+      const slots = document.getElementById('builderSlots');
+      const bank = document.getElementById('builderBank');
+      slots.innerHTML = '';
+      bank.innerHTML = '';
+
+      const shuffled = shuffle(item.tokens.map((t, idx) => ({ t, idx })));
+      shuffled.forEach((obj) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'word-tile';
+        b.textContent = obj.t;
+        b.dataset.tid = String(obj.idx);
+        b.addEventListener('click', () => {
+          if (itemDone) return;
+          playSfxTap();
+          b.classList.add('used');
+          builderSelected.push({ t: obj.t, idx: obj.idx, srcBtn: b });
+          renderBuilderSlots();
+        });
+        bank.appendChild(b);
+      });
+    }
+
+    function renderBuilderSlots() {
+      const slots = document.getElementById('builderSlots');
+      slots.innerHTML = '';
+      builderSelected.forEach((entry, pos) => {
+        const p = document.createElement('button');
+        p.type = 'button';
+        p.className = 'word-tile placed';
+        p.textContent = entry.t;
+        p.addEventListener('click', () => {
+          if (itemDone) return;
+          playSfxTap();
+          entry.srcBtn.classList.remove('used');
+          builderSelected.splice(pos, 1);
+          renderBuilderSlots();
+        });
+        slots.appendChild(p);
+      });
+    }
+
     function renderCard() {
       clearTimeout(autoNextTimer);
-      stopRecognition();
+      stopRecognition(true);
       itemDone = false;
+      failCount = 0;
+      finalTranscript = '';
+      latestTranscript = '';
 
       const item = SPEAKING_ITEMS[currentIdx];
       document.getElementById('qCounter').textContent = `Card ${currentIdx + 1} / ${SPEAKING_ITEMS.length}`;
@@ -675,8 +826,11 @@
           : "Say what you <strong>mustn't</strong> do at the beach:";
 
       document.getElementById('hintBox').classList.remove('show');
-      document.getElementById('hintSentence').textContent = item.answer;
+      renderHintTokens(item);
       document.getElementById('hintThai').textContent = item.thai;
+
+      builderBox.classList.remove('show');
+      renderBuilder(item);
 
       btnMic.disabled = !SpeechRecognition;
       document.getElementById('btnHint').disabled = false;
@@ -684,8 +838,9 @@
 
       micStatus.className = 'mic-status';
       micStatus.textContent = SpeechRecognition
-        ? 'Tap the microphone and speak clearly'
-        : 'Speech recognition is not supported on this browser — please open in Chrome or Edge.';
+        ? 'Tap the microphone, speak freely, then wait or tap again'
+        : 'Speech recognition is not supported on this browser — use Helper Mode below.';
+      if (!SpeechRecognition) builderBox.classList.add('show');
 
       transcriptBox.className = 'transcript-box';
       transcriptBox.textContent = 'Your spoken sentence will appear here...';
@@ -699,33 +854,41 @@
         : 'Next Question →';
     }
 
-    function handleAttempt(rawText) {
+    function markCardPassed(spokenText) {
       if (itemDone) return;
+      itemDone = true;
+      stopRecognition(true);
+      passedCount++;
       const item = SPEAKING_ITEMS[currentIdx];
-      transcriptBox.textContent = `"${rawText}"`;
 
-      const result = evaluateUtterance(rawText, item);
-      if (result.ok) {
-        itemDone = true;
-        passedCount++;
-        btnMic.disabled = true;
-        document.getElementById('btnHint').disabled = true;
-        document.getElementById('btnSkip').disabled = true;
+      btnMic.disabled = true;
+      document.getElementById('btnHint').disabled = true;
+      document.getElementById('btnSkip').disabled = true;
+      builderBox.classList.remove('show');
 
-        transcriptBox.className = 'transcript-box ok';
-        feedbackMsg.className = 'feedback-msg ok';
-        feedbackMsg.textContent = `✅ Great! "${item.answer}" (+2 pts)`;
-        document.getElementById('progressFill').style.width = `${((currentIdx + 1) / SPEAKING_ITEMS.length) * 100}%`;
+      transcriptBox.className = 'transcript-box ok';
+      transcriptBox.textContent = `"${spokenText}"`;
+      feedbackMsg.className = 'feedback-msg ok';
+      feedbackMsg.textContent = `✅ Great! "${item.answer}" (+2 pts)`;
+      document.getElementById('progressFill').style.width = `${((currentIdx + 1) / SPEAKING_ITEMS.length) * 100}%`;
 
-        playSfxCorrect();
-        updateStatsUI();
+      playSfxCorrect();
+      updateStatsUI();
 
-        autoNextTimer = setTimeout(goNextCard, 1000);
-      } else {
-        transcriptBox.className = 'transcript-box err';
-        feedbackMsg.className = 'feedback-msg err';
-        feedbackMsg.textContent = `❌ ${result.reason}`;
-        playSfxWrong();
+      autoNextTimer = setTimeout(goNextCard, 1000);
+    }
+
+    function handleFailedAttempt(rawText, reason) {
+      failCount++;
+      transcriptBox.className = 'transcript-box err';
+      transcriptBox.textContent = rawText ? `"${rawText}"` : 'No speech detected. Please try again.';
+      feedbackMsg.className = 'feedback-msg err';
+      feedbackMsg.textContent = `❌ ${reason}`;
+      playSfxWrong();
+
+      if (failCount >= 3 && !builderBox.classList.contains('show')) {
+        builderBox.classList.add('show');
+        builderBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
 
@@ -738,19 +901,42 @@
       }
     }
 
-    // Microphone Interaction
+    // Continuous Microphone with 2.2s Silence Tolerance + Instant Pass
+    function finishMicSession() {
+      if (!isListening || itemDone) return;
+      manualStop = true;
+      stopRecognition(false);
+      micStatus.className = 'mic-status';
+      micStatus.textContent = 'Tap the microphone to try again';
+
+      const spoken = (latestTranscript || finalTranscript).trim();
+      if (!spoken) {
+        handleFailedAttempt('', 'Could not hear clearly. Tap the microphone and speak again.');
+        return;
+      }
+
+      const item = SPEAKING_ITEMS[currentIdx];
+      highlightHintWords(spoken);
+      const res = evaluateUtterance(spoken, item);
+      if (res.ok) markCardPassed(spoken);
+      else handleFailedAttempt(spoken, res.reason);
+    }
+
     btnMic.addEventListener('click', () => {
       if (itemDone || !SpeechRecognition) return;
       if (isListening) {
-        stopRecognition();
-        micStatus.className = 'mic-status';
-        micStatus.textContent = 'Tap the microphone and speak clearly';
+        finishMicSession();
         return;
       }
 
       window.speechSynthesis && window.speechSynthesis.cancel();
+      finalTranscript = '';
+      latestTranscript = '';
+      manualStop = false;
+
       recognition = new SpeechRecognition();
-      recognition.lang = 'en-US';
+      recognition.lang = 'en-GB';
+      recognition.continuous = true;
       recognition.interimResults = true;
       recognition.maxAlternatives = 3;
 
@@ -760,38 +946,47 @@
         micWrap.classList.add('listening');
         btnMic.classList.add('listening');
         micStatus.className = 'mic-status listening';
-        micStatus.textContent = '🔴 Listening... Speak now!';
+        micStatus.textContent = '🔴 Listening... Speak your full sentence (tap mic to stop)';
         transcriptBox.className = 'transcript-box';
         transcriptBox.textContent = 'Listening...';
       };
 
       recognition.onresult = (event) => {
+        if (itemDone) return;
         let interim = '';
-        let finalAlternatives = [];
-        for (let i = event.resultIndex; i < event.results.length; i++) {
+        let builtFinal = '';
+
+        for (let i = 0; i < event.results.length; i++) {
           const res = event.results[i];
-          if (res.isFinal) {
-            for (let a = 0; a < res.length; a++) {
-              finalAlternatives.push(res[a].transcript.trim());
-            }
-          } else {
-            interim += res[0].transcript;
+          if (res.isFinal) builtFinal += res[0].transcript + ' ';
+          else interim += res[0].transcript;
+        }
+
+        finalTranscript = builtFinal.trim();
+        latestTranscript = (finalTranscript + ' ' + interim).trim();
+
+        if (latestTranscript) {
+          transcriptBox.textContent = `"${latestTranscript}"`;
+          highlightHintWords(latestTranscript);
+
+          // Instant pass as soon as the spoken sentence matches!
+          const item = SPEAKING_ITEMS[currentIdx];
+          if (evaluateUtterance(latestTranscript, item).ok) {
+            markCardPassed(latestTranscript);
+            return;
           }
         }
-        if (interim) transcriptBox.textContent = `"${interim}..."`;
 
-        if (finalAlternatives.length) {
-          stopRecognition();
-          micStatus.className = 'mic-status';
-          micStatus.textContent = 'Tap the microphone to try again';
-          const item = SPEAKING_ITEMS[currentIdx];
-          const best = finalAlternatives.find((alt) => evaluateUtterance(alt, item).ok) || finalAlternatives[0];
-          handleAttempt(best);
-        }
+        // Reset 2.2-second silence timer every time a new word is heard
+        clearSilenceTimer();
+        silenceTimer = setTimeout(() => {
+          if (isListening && !itemDone) finishMicSession();
+        }, SILENCE_MS);
       };
 
       recognition.onerror = (event) => {
-        stopRecognition();
+        if (manualStop || itemDone) return;
+        stopRecognition(true);
         micStatus.className = 'mic-status';
         micStatus.textContent = event.error === 'not-allowed'
           ? 'Microphone permission blocked — please allow microphone access.'
@@ -799,17 +994,37 @@
       };
 
       recognition.onend = () => {
-        if (isListening) {
-          stopRecognition();
-          micStatus.className = 'mic-status';
-          micStatus.textContent = 'Tap the microphone and speak clearly';
+        if (isListening && !manualStop && !itemDone) {
+          finishMicSession();
         }
       };
 
       try {
         recognition.start();
       } catch (_) {
-        stopRecognition();
+        stopRecognition(true);
+      }
+    });
+
+    // Helper Mode (Word Builder) Controls
+    document.getElementById('btnBuilderClear').addEventListener('click', () => {
+      if (itemDone) return;
+      playSfxTap();
+      builderSelected.forEach((entry) => entry.srcBtn.classList.remove('used'));
+      builderSelected = [];
+      renderBuilderSlots();
+    });
+
+    document.getElementById('btnBuilderCheck').addEventListener('click', () => {
+      if (itemDone) return;
+      const item = SPEAKING_ITEMS[currentIdx];
+      const built = builderSelected.map((e) => e.t).join(' ');
+      if (built === item.answer) {
+        markCardPassed(built);
+      } else {
+        playSfxWrong();
+        feedbackMsg.className = 'feedback-msg err';
+        feedbackMsg.textContent = '❌ Check the word order and try again!';
       }
     });
 
@@ -825,19 +1040,20 @@
     });
 
     document.getElementById('btnHintListen').addEventListener('click', () => {
-      stopRecognition();
+      stopRecognition(true);
       speakModel(SPEAKING_ITEMS[currentIdx].answer);
     });
 
-    // Skip Card (0 pts, reveals answer & manual Next)
+    // Skip Card
     document.getElementById('btnSkip').addEventListener('click', () => {
       if (itemDone) return;
-      stopRecognition();
+      stopRecognition(true);
       itemDone = true;
       const item = SPEAKING_ITEMS[currentIdx];
       btnMic.disabled = true;
       document.getElementById('btnHint').disabled = true;
       document.getElementById('btnSkip').disabled = true;
+      builderBox.classList.remove('show');
 
       document.getElementById('progressFill').style.width = `${((currentIdx + 1) / SPEAKING_ITEMS.length) * 100}%`;
       transcriptBox.className = 'transcript-box err';
@@ -886,7 +1102,7 @@
     }
 
     async function finishSpeaking() {
-      stopRecognition();
+      stopRecognition(true);
       playSfxFanfare();
 
       const rawPts = passedCount * POINTS_PER_ITEM;
@@ -1036,7 +1252,7 @@
 
       if (result.isConfirmed) {
         clearTimeout(autoNextTimer);
-        stopRecognition();
+        stopRecognition(true);
         localStorage.removeItem(STORAGE_KEY);
         currentStudent = null;
         isSubmittingScore = false;
