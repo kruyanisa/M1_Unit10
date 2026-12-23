@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.1 Unit 10b: Safe Skiing – Put the Words in Order</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+  <style>
+    :root {
+      --alpine: #0f172a;
+      --glacier: #0284c7;
+      --glacier-dark: #0369a1;
+      --ice-bg: #eff8ff;
+      --ski-orange: #f97316;
+      --ski-orange-dark: #c2410c;
+      --wood: #92400e;
+      --wood-light: #d97706;
+      --mint: #10b981;
+      --mint-dark: #047857;
+      --red: #e11d48;
+      --red-dark: #be123c;
+      --sun: #f59e0b;
+      --sun-dark: #b45309;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #bae6fd;
+      --radius-lg: 24px;
+      --shadow-card: 0 14px 32px rgba(2, 132, 199, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      color: var(--ink);
+      background-color: var(--ice-bg);
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(56, 189, 248, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 90% 12%, rgba(249, 115, 22, 0.14) 0%, transparent 40%),
+        linear-gradient(180deg, #e0f2fe 0%, #f8fafc 55%, #eff6ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 52px;
+    }
+
+    /* Top Student Profile Bar */
+    .profile-bar {
+      position: sticky; top: 0; z-index: 60;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(2, 132, 199, 0.16);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .profile-bar.visible { display: flex; }
+
+    .student-badge { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .student-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--glacier), var(--ski-orange));
+      color: #fff; display: grid; place-items: center;
+      font-family: 'Fredoka', sans-serif; font-weight: 700; flex-shrink: 0;
+    }
+    .student-meta { font-size: 0.85rem; line-height: 1.25; overflow: hidden; }
+    .student-meta strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .student-meta span { color: var(--muted); font-size: 0.78rem; }
+
+    .btn-switch {
+      border: none; background: #ffedd5; color: var(--ski-orange-dark);
+      font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-switch:hover { background: #fed7aa; }
+
+    .app-wrap { max-width: 760px; margin: 0 auto; padding: 18px 14px 30px; }
+
+    /* Alpine Hero with Wooden Ski Sign */
+    .hero { text-align: center; margin-bottom: 18px; }
+    .unit-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, var(--ski-orange), #fb923c);
+      color: #fff; font-family: 'Fredoka', sans-serif; font-size: 0.82rem;
+      letter-spacing: 0.5px; padding: 6px 16px; border-radius: 999px;
+      box-shadow: 0 5px 14px rgba(249, 115, 22, 0.28); margin-bottom: 10px;
+    }
+
+    .ski-sign {
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(180deg, #b45309 0%, #92400e 100%);
+      color: #fef08a;
+      border: 3px solid #78350f;
+      border-radius: 18px;
+      padding: 10px 26px;
+      box-shadow: 0 7px 0 #78350f, 0 12px 24px rgba(15, 23, 42, 0.18);
+      margin-bottom: 10px;
+    }
+    .ski-sign::before {
+      content: "";
+      position: absolute; top: -6px; left: 10px; right: 10px; height: 10px;
+      background: #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 3px 6px rgba(2, 132, 199, 0.22);
+    }
+    .ski-sign h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.55rem, 4.8vw, 2.2rem);
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 0 rgba(15, 23, 42, 0.35);
+    }
+    .hero p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Main Card */
+    .game-card {
+      background: var(--card); border-radius: var(--radius-lg); padding: 20px 18px 22px;
+      box-shadow: var(--shadow-card); border: 2.5px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .q-counter {
+      font-family: 'Fredoka', sans-serif; font-size: 0.94rem;
+      color: var(--glacier-dark); background: #e0f2fe;
+      padding: 6px 14px; border-radius: 999px;
+    }
+    .stats-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .stat-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.83rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px; background: #dcfce7; color: var(--mint-dark);
+    }
+    .stat-pill.penalty { background: #fef3c7; color: var(--sun-dark); }
+    .btn-restart-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      background: #ffe4e6; border: 1.5px solid #fda4af; color: var(--red-dark);
+    }
+
+    .progress-track {
+      width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px;
+      overflow: hidden; margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--glacier), var(--ski-orange));
+      transition: width 0.35s ease;
+    }
+
+    /* Prompt Banner */
+    .prompt-row {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-bottom: 14px; text-align: center;
+    }
+    .prompt-icon {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: #e0f2fe; border: 2px solid #7dd3fc;
+      display: grid; place-items: center; font-size: 1.4rem; flex-shrink: 0;
+    }
+    .prompt-title {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: clamp(1.05rem, 3.2vw, 1.28rem); color: var(--alpine);
+    }
+
+    /* Answer Slots Tray */
+    .slots-tray {
+      min-height: 76px;
+      background: #f0f9ff;
+      border: 2.5px dashed #38bdf8;
+      border-radius: 18px;
+      padding: 14px 12px;
+      margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .slots-tray.ok { background: #ecfdf5; border-style: solid; border-color: var(--mint); }
+    .slots-tray.err { background: #fff1f2; border-style: solid; border-color: var(--red); }
+
+    .slot-placeholder {
+      color: #64748b; font-size: 0.92rem; font-style: italic;
+    }
+
+    /* Word Bank */
+    .word-bank {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 10px; margin-bottom: 16px; min-height: 54px;
+    }
+
+    .word-tile {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: clamp(1rem, 3.2vw, 1.12rem);
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--alpine);
+      cursor: pointer;
+      box-shadow: 0 5px 0 #cbd5e1;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+    .word-tile:hover:not(:disabled) { border-color: var(--glacier); background: #f0f9ff; }
+    .word-tile:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #cbd5e1; }
+    .word-tile.used { opacity: 0.28; pointer-events: none; transform: scale(0.95); }
+
+    .word-tile.placed {
+      background: linear-gradient(180deg, #0284c7, #0369a1);
+      border-color: #075985;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #075985;
+    }
+    .word-tile.placed:hover:not(:disabled) { background: #0369a1; border-color: #0c4a6e; }
+    .word-tile:disabled { cursor: default; }
+
+    /* Hint Box */
+    .hint-box {
+      display: none; text-align: center; background: #fffbeb;
+      border: 2px dashed #fbbf24; border-radius: 14px;
+      padding: 10px 14px; margin-bottom: 14px;
+      color: #92400e; font-size: 0.92rem; line-height: 1.45;
+      animation: fadeIn 0.2s ease;
+    }
+    .hint-box.show { display: block; }
+
+    /* Controls */
+    .actions-row {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+
+    .feedback-msg {
+      min-height: 28px; text-align: center; font-weight: 600; font-size: 0.98rem;
+      margin-bottom: 12px; line-height: 1.45;
+    }
+    .feedback-msg.ok { color: var(--mint-dark); }
+    .feedback-msg.err { color: var(--red-dark); }
+
+    /* 3D Buttons */
+    .btn-3d {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-weight: 600; font-size: 0.92rem;
+      padding: 10px 18px; border-radius: 13px; border: none; cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+    }
+    .btn-3d.glacier { background: var(--glacier); color: #fff; box-shadow: 0 4px 0 var(--glacier-dark); }
+    .btn-3d.glacier:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--glacier-dark); }
+    .btn-3d.orange { background: var(--ski-orange); color: #fff; box-shadow: 0 4px 0 var(--ski-orange-dark); }
+    .btn-3d.orange:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--ski-orange-dark); }
+    .btn-3d.sun { background: var(--sun); color: #451a03; box-shadow: 0 4px 0 var(--sun-dark); }
+    .btn-3d.sun:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--sun-dark); }
+    .btn-3d.ghost { background: #f1f5f9; color: var(--ink); box-shadow: 0 4px 0 #cbd5e1; }
+    .btn-3d.ghost:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .btn-3d:disabled { background: #cbd5e1 !important; color: #64748b !important; box-shadow: 0 3px 0 #94a3b8 !important; cursor: not-allowed; opacity: 0.82; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 120; background: rgba(15, 23, 42, 0.66);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .modal-card {
+      width: 100%; max-width: 430px; background: #fff; border-radius: 22px;
+      padding: 26px 22px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.3);
+      border: 2px solid #bae6fd;
+    }
+    .modal-tag { display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.78rem; background: #e0f2fe; color: var(--glacier-dark); padding: 5px 12px; border-radius: 999px; margin-bottom: 8px; }
+    .modal-title { font-family: 'Fredoka', sans-serif; font-size: 1.6rem; color: var(--ink); margin-bottom: 6px; }
+    .modal-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input {
+      width: 100%; padding: 11px 14px; border-radius: 13px; border: 2px solid #cbd5e1;
+      font-family: 'Prompt', sans-serif; font-size: 0.95rem; outline: none;
+    }
+    .form-group input:focus { border-color: var(--glacier); box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.16); }
+    .form-error { color: var(--red-dark); font-size: 0.84rem; font-weight: 500; min-height: 20px; margin-bottom: 10px; }
+
+    .score-circle {
+      width: 116px; height: 116px; margin: 8px auto 16px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--glacier), var(--ski-orange)); color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28);
+    }
+    .score-circle .big { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; line-height: 1; }
+    .score-circle .small { font-size: 0.82rem; opacity: 0.94; }
+
+    .breakdown-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem; }
+    .breakdown-row { display: flex; justify-content: space-between; padding: 4px 0; }
+    .breakdown-row.total { border-top: 1.5px dashed #cbd5e1; margin-top: 6px; padding-top: 8px; font-weight: 700; color: var(--glacier-dark); font-size: 1rem; }
+
+    .save-status { text-align: center; font-size: 0.86rem; font-weight: 600; padding: 9px; border-radius: 11px; margin-bottom: 16px; background: #fef3c7; color: #92400e; }
+    .save-status.success { background: #dcfce7; color: #166534; }
+    .save-status.error { background: #fee2e2; color: #991b1b; }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions .btn-3d { flex: 1; }
+  </style>
+</head>
+<body>
+  <!-- Top Student Profile Bar -->
+  <header id="profileBar" class="profile-bar">
+    <div class="student-badge">
+      <div id="studentAvatar" class="student-avatar">S</div>
+      <div class="student-meta">
+        <strong id="displayStudentName">Student Name</strong>
+        <span id="displayStudentInfo">Room • ID</span>
+      </div>
+    </div>
+    <button id="btnSwitchAccount" class="btn-switch" type="button">Switch Account</button>
+  </header>
+
+  <main class="app-wrap">
+    <section class="hero">
+      <div class="unit-pill">⛷️ M.1 UNIT 10b • SAFETY FIRST (EX. 5)</div><br />
+      <div class="ski-sign">
+        <h1>Safe Skiing</h1>
+      </div>
+      <p>Put the words in the correct order to make <strong>5 ski safety rules</strong> (10 pts).</p>
+    </section>
+
+    <section class="game-card">
+      <div class="topbar">
+        <div id="qCounter" class="q-counter">Rule 1 / 5</div>
+        <div class="stats-group">
+          <span id="liveScorePill" class="stat-pill">Score: 0/10</span>
+          <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
+          <button id="btnRestart" class="btn-restart-pill" type="button">🔄 Restart</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="prompt-row">
+        <div id="promptIcon" class="prompt-icon">🧥</div>
+        <h2 class="prompt-title">Tap the words in the correct order:</h2>
+      </div>
+
+      <!-- Answer Slots -->
+      <div id="slotsTray" class="slots-tray" aria-label="Your sentence">
+        <span class="slot-placeholder">Tap words below to build the rule...</span>
+      </div>
+
+      <!-- Word Bank -->
+      <div id="wordBank" class="word-bank" aria-label="Word choices"></div>
+
+      <!-- Hint Box -->
+      <div id="hintBox" class="hint-box"></div>
+
+      <!-- Action Buttons -->
+      <div class="actions-row">
+        <button id="btnClear" class="btn-3d ghost" type="button">Clear</button>
+        <button id="btnHint" class="btn-3d sun" type="button">💡 Hint (-1 pt)</button>
+        <button id="btnCheck" class="btn-3d glacier" type="button" disabled>Check Answer ✓</button>
+      </div>
+
+      <div id="feedbackMsg" class="feedback-msg"></div>
+
+      <button id="btnNext" class="btn-3d orange" type="button" style="display:none; width:100%;">
+        Next Question →
+      </button>
+    </section>
+  </main>
+
+  <!-- ENGLISH-ONLY LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+    <div class="modal-card">
+      <span class="modal-tag">M.1 • UNIT 10b SAFE SKIING</span>
+      <h2 id="loginHeading" class="modal-title">Student Check-In</h2>
+      <p class="modal-sub">Enter your details to start the Safe Skiing word-order activity and save your score.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="inputFullName">Full Name</label>
+          <input id="inputFullName" type="text" placeholder="e.g. Somchai Jaidee" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="inputRoom">Class / Room</label>
+          <input id="inputRoom" type="text" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="inputStudentId">Student ID (5 digits)</label>
+          <input id="inputStudentId" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div id="loginError" class="form-error"></div>
+        <button type="submit" class="btn-3d glacier" style="width:100%;">Start Lesson →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCORE MODAL -->
+  <div id="scoreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoreHeading">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag">EXERCISE COMPLETED</span>
+      <h2 id="scoreHeading" class="modal-title">Safe Skier! ⛷️</h2>
+
+      <div class="score-circle">
+        <div id="finalNetScore" class="big">0</div>
+        <div class="small">out of 10</div>
+      </div>
+
+      <div class="breakdown-box">
+        <div class="breakdown-row">
+          <span>Correct (<span id="resCorrectCount">0</span>/5 × 2 pts)</span>
+          <strong id="resRawPts">0</strong>
+        </div>
+        <div class="breakdown-row" style="color:#b45309;">
+          <span>Hint Penalty (<span id="resHintCount">0</span> × -1 pt)</span>
+          <strong id="resHintPts">-0</strong>
+        </div>
+        <div class="breakdown-row total">
+          <span>Final Score</span>
+          <span id="resFinalText">0 / 10</span>
+        </div>
+      </div>
+
+      <div id="saveStatus" class="save-status">⏳ Saving score to Google Sheets...</div>
+
+      <div class="modal-actions">
+        <button id="btnPlayAgain" class="btn-3d orange" type="button" disabled>Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. LESSON DATA (EX. 5 SAFE SKIING: 5 ITEMS x 2 PTS = 10 PTS)
+       ===================================================================== */
+    const LESSON_NAME = 'ม.1 Unit 10 safety first put the words';
+    const STORAGE_KEY = 'kruyanisa_student_profile';
+    const POINTS_PER_ITEM = 2;
+
+    const SKI_ITEMS = [
+      {
+        id: 'ski_1',
+        icon: '🧥',
+        given: ['wear', 'clothes', 'warm'],
+        answer: ['wear', 'warm', 'clothes'],
+        display: 'Wear warm clothes.',
+        hint: 'สวมเสื้อผ้าที่อบอุ่น — ขึ้นต้นด้วยกริยา "Wear ..."'
+      },
+      {
+        id: 'ski_2',
+        icon: '⛷️',
+        given: ['partner', 'a', 'always', 'with', 'ski'],
+        answer: ['always', 'ski', 'with', 'a', 'partner'],
+        display: 'Always ski with a partner.',
+        hint: 'เล่นสกีกับคู่หูเสมอ — ขึ้นต้นด้วย "Always ski ..."'
+      },
+      {
+        id: 'ski_3',
+        icon: '🪨',
+        given: ['be', 'of', 'careful', 'rocks'],
+        answer: ['be', 'careful', 'of', 'rocks'],
+        display: 'Be careful of rocks.',
+        hint: 'ระวังก้อนหิน — ขึ้นต้นด้วย "Be careful ..."'
+      },
+      {
+        id: 'ski_4',
+        icon: '😮‍💨',
+        given: ['tired', 'when', 'you', 'stop', 'feel'],
+        answer: ['stop', 'when', 'you', 'feel', 'tired'],
+        display: 'Stop when you feel tired.',
+        hint: 'หยุดพักเมื่อคุณรู้สึกเหนื่อย — ขึ้นต้นด้วยกริยา "Stop ..."'
+      },
+      {
+        id: 'ski_5',
+        icon: '🏔️',
+        given: ['hillsides', 'steep', "don't", 'ski down'],
+        answer: ["don't", 'ski down', 'steep', 'hillsides'],
+        display: "Don't ski down steep hillsides.",
+        hint: 'อย่าเล่นสกีลงเนินเขาที่ลาดชัน — ขึ้นต้นด้วย "Don\'t ski down ..."'
+      }
+    ];
+
+    const MAX_SCORE = SKI_ITEMS.length * POINTS_PER_ITEM; // 10
+
+    /* =====================================================================
+       2. STATE, SFX & SPEECH
+       ===================================================================== */
+    let currentStudent = null;
+    let isSubmittingScore = false;
+
+    let currentIdx = 0;
+    let correctCount = 0;
+    let answeredCurrent = false;
+    let placedTokens = [];
+    let hintedItems = new Set();
+    let autoNextTimer = null;
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let sfxCtx = null;
+    function playTone(freq, dur, type = 'triangle', delay = 0, vol = 0.14) {
+      try {
+        if (!sfxCtx) sfxCtx = new AudioCtx();
+        if (sfxCtx.state === 'suspended') sfxCtx.resume();
+        const osc = sfxCtx.createOscillator();
+        const g = sfxCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, sfxCtx.currentTime + delay);
+        g.gain.setValueAtTime(vol, sfxCtx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + delay + dur);
+        osc.connect(g); g.connect(sfxCtx.destination);
+        osc.start(sfxCtx.currentTime + delay);
+        osc.stop(sfxCtx.currentTime + delay + dur);
+      } catch (_) {}
+    }
+    const playSfxTap = () => playTone(560, 0.06, 'sine', 0, 0.09);
+    const playSfxCorrect = () => { playTone(523.25, 0.12, 'triangle', 0); playTone(659.25, 0.14, 'triangle', 0.09); playTone(783.99, 0.22, 'triangle', 0.18); };
+    const playSfxWrong = () => { playTone(260, 0.16, 'sawtooth', 0, 0.1); playTone(200, 0.22, 'sawtooth', 0.13, 0.1); };
+    const playSfxFanfare = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.2, 'triangle', i * 0.09));
+
+    function speakSentence(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* =====================================================================
+       3. GAME ENGINE
+       ===================================================================== */
+    const slotsTray = document.getElementById('slotsTray');
+    const wordBank = document.getElementById('wordBank');
+    const hintBox = document.getElementById('hintBox');
+    const feedbackMsg = document.getElementById('feedbackMsg');
+    const btnCheck = document.getElementById('btnCheck');
+    const btnClear = document.getElementById('btnClear');
+    const btnHint = document.getElementById('btnHint');
+    const btnNext = document.getElementById('btnNext');
+
+    function updateStatsUI() {
+      const raw = correctCount * POINTS_PER_ITEM;
+      const pen = hintedItems.size;
+      const net = Math.max(0, raw - pen);
+      document.getElementById('liveScorePill').textContent = `Score: ${net}/${MAX_SCORE}`;
+      document.getElementById('livePenaltyPill').textContent = `Hint: -${pen}`;
+    }
+
+    function startGame() {
+      clearTimeout(autoNextTimer);
+      currentIdx = 0;
+      correctCount = 0;
+      hintedItems = new Set();
+      document.getElementById('scoreModal').classList.remove('open');
+      updateStatsUI();
+      renderItem();
+    }
+
+    function renderSlots() {
+      slotsTray.innerHTML = '';
+      if (placedTokens.length === 0) {
+        slotsTray.innerHTML = '<span class="slot-placeholder">Tap words below to build the rule...</span>';
+      } else {
+        placedTokens.forEach((entry, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'word-tile placed';
+          b.textContent = idx === 0
+            ? entry.word.charAt(0).toUpperCase() + entry.word.slice(1)
+            : entry.word;
+          b.disabled = answeredCurrent;
+          b.addEventListener('click', () => {
+            if (answeredCurrent) return;
+            playSfxTap();
+            entry.srcBtn.classList.remove('used');
+            placedTokens.splice(idx, 1);
+            renderSlots();
+          });
+          slotsTray.appendChild(b);
+        });
+      }
+      const item = SKI_ITEMS[currentIdx];
+      btnCheck.disabled = answeredCurrent || placedTokens.length !== item.answer.length;
+    }
+
+    function renderItem() {
+      clearTimeout(autoNextTimer);
+      answeredCurrent = false;
+      placedTokens = [];
+
+      const item = SKI_ITEMS[currentIdx];
+      document.getElementById('qCounter').textContent = `Rule ${currentIdx + 1} / ${SKI_ITEMS.length}`;
+      document.getElementById('progressFill').style.width = `${(currentIdx / SKI_ITEMS.length) * 100}%`;
+      document.getElementById('promptIcon').textContent = item.icon;
+
+      slotsTray.className = 'slots-tray';
+      hintBox.classList.remove('show');
+      hintBox.textContent = '';
+
+      feedbackMsg.className = 'feedback-msg';
+      feedbackMsg.textContent = '';
+
+      btnClear.disabled = false;
+      btnHint.disabled = false;
+      btnNext.style.display = 'none';
+      btnNext.textContent = currentIdx === SKI_ITEMS.length - 1
+        ? 'Finish & Submit Score 🏆'
+        : 'Next Question →';
+
+      wordBank.innerHTML = '';
+      item.given.forEach((word) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'word-tile';
+        btn.textContent = word;
+        btn.addEventListener('click', () => {
+          if (answeredCurrent) return;
+          playSfxTap();
+          btn.classList.add('used');
+          placedTokens.push({ word, srcBtn: btn });
+          renderSlots();
+        });
+        wordBank.appendChild(btn);
+      });
+
+      renderSlots();
+    }
+
+    btnClear.addEventListener('click', () => {
+      if (answeredCurrent || placedTokens.length === 0) return;
+      playSfxTap();
+      placedTokens.forEach((entry) => entry.srcBtn.classList.remove('used'));
+      placedTokens = [];
+      renderSlots();
+    });
+
+    btnHint.addEventListener('click', () => {
+      if (answeredCurrent) return;
+      const item = SKI_ITEMS[currentIdx];
+      if (!hintedItems.has(item.id)) {
+        hintedItems.add(item.id);
+        updateStatsUI();
+      }
+      hintBox.innerHTML = `💡 <strong>Hint:</strong> ${item.hint}`;
+      hintBox.classList.add('show');
+    });
+
+    btnCheck.addEventListener('click', () => {
+      if (answeredCurrent) return;
+      const item = SKI_ITEMS[currentIdx];
+      if (placedTokens.length !== item.answer.length) return;
+
+      answeredCurrent = true;
+      btnCheck.disabled = true;
+      btnClear.disabled = true;
+      btnHint.disabled = true;
+      document.querySelectorAll('#wordBank .word-tile, #slotsTray .word-tile').forEach((b) => (b.disabled = true));
+      document.getElementById('progressFill').style.width = `${((currentIdx + 1) / SKI_ITEMS.length) * 100}%`;
+
+      const isCorrect = placedTokens.every((e, i) => e.word === item.answer[i]);
+
+      if (isCorrect) {
+        correctCount++;
+        slotsTray.classList.add('ok');
+        feedbackMsg.className = 'feedback-msg ok';
+        feedbackMsg.textContent = `✅ Correct! "${item.display}" (+2 pts)`;
+        playSfxCorrect();
+        speakSentence(item.display);
+        updateStatsUI();
+
+        autoNextTimer = setTimeout(goNextItem, 950);
+      } else {
+        slotsTray.classList.add('err');
+        feedbackMsg.className = 'feedback-msg err';
+        feedbackMsg.textContent = `❌ Correct order: "${item.display}"`;
+        playSfxWrong();
+        speakSentence(item.display);
+        updateStatsUI();
+        btnNext.style.display = 'inline-flex';
+      }
+    });
+
+    function goNextItem() {
+      if (currentIdx < SKI_ITEMS.length - 1) {
+        currentIdx++;
+        renderItem();
+      } else {
+        finishGame();
+      }
+    }
+
+    btnNext.addEventListener('click', goNextItem);
+
+    document.getElementById('btnRestart').addEventListener('click', async () => {
+      if (isSubmittingScore) return;
+      if (currentIdx === 0 && !answeredCurrent && placedTokens.length === 0 && hintedItems.size === 0) {
+        startGame();
+        return;
+      }
+      const res = await Swal.fire({
+        title: 'Restart Exercise?',
+        text: 'Clear your progress and start again from Rule 1?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#f97316',
+        cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Restart',
+        cancelButtonText: 'Cancel'
+      });
+      if (res.isConfirmed) startGame();
+    });
+
+    /* =====================================================================
+       4. GOOGLE SHEETS SCORE SUBMISSION
+       ===================================================================== */
+    function resolveScriptEndpoint() {
+      try {
+        if (typeof QUIZ_CONFIG !== 'undefined' && QUIZ_CONFIG) {
+          return QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.GAS_URL || QUIZ_CONFIG.WEB_APP_URL || QUIZ_CONFIG.API_URL || QUIZ_CONFIG.url || '';
+        }
+      } catch (_) {}
+      try { if (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) return GOOGLE_SCRIPT_URL; } catch (_) {}
+      try { if (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) return SCRIPT_URL; } catch (_) {}
+      try { if (typeof WEB_APP_URL !== 'undefined' && WEB_APP_URL) return WEB_APP_URL; } catch (_) {}
+      try { if (typeof API_URL !== 'undefined' && API_URL) return API_URL; } catch (_) {}
+      return (
+        (window.QUIZ_CONFIG && (window.QUIZ_CONFIG.SCRIPT_URL || window.QUIZ_CONFIG.GAS_URL || window.QUIZ_CONFIG.WEB_APP_URL || window.QUIZ_CONFIG.API_URL || window.QUIZ_CONFIG.url)) ||
+        window.GOOGLE_SCRIPT_URL || window.SCRIPT_URL || window.WEB_APP_URL || window.API_URL || ''
+      );
+    }
+
+    async function finishGame() {
+      playSfxFanfare();
+
+      const rawPts = correctCount * POINTS_PER_ITEM;
+      const pen = hintedItems.size;
+      const netScore = Math.max(0, rawPts - pen);
+
+      document.getElementById('finalNetScore').textContent = netScore;
+      document.getElementById('resCorrectCount').textContent = correctCount;
+      document.getElementById('resRawPts').textContent = rawPts;
+      document.getElementById('resHintCount').textContent = pen;
+      document.getElementById('resHintPts').textContent = `-${pen}`;
+      document.getElementById('resFinalText').textContent = `${netScore} / ${MAX_SCORE}`;
+
+      const btnPlayAgain = document.getElementById('btnPlayAgain');
+      btnPlayAgain.disabled = true;
+
+      const saveStatus = document.getElementById('saveStatus');
+      saveStatus.className = 'save-status';
+      saveStatus.textContent = '⏳ Saving score to Google Sheets...';
+
+      document.getElementById('scoreModal').classList.add('open');
+      await submitScoreToSheets(netScore, MAX_SCORE);
+    }
+
+    async function submitScoreToSheets(score, maxScore) {
+      if (isSubmittingScore) return;
+      isSubmittingScore = true;
+
+      const btnPlayAgain = document.getElementById('btnPlayAgain');
+      const saveStatus = document.getElementById('saveStatus');
+
+      const payload = {
+        name: currentStudent ? currentStudent.name : 'Guest',
+        room: currentStudent ? currentStudent.room : '-',
+        studentId: currentStudent ? currentStudent.studentId : '00000',
+        lesson: LESSON_NAME,
+        score: score,
+        maxScore: maxScore
+      };
+
+      try {
+        if (typeof window.submitQuizScore === 'function') {
+          await window.submitQuizScore(payload);
+        } else {
+          const endpoint = resolveScriptEndpoint();
+          if (!endpoint) throw new Error('Endpoint not found in quiz-config.js');
+          await fetch(endpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        }
+        saveStatus.className = 'save-status success';
+        saveStatus.textContent = '✅ Score saved successfully!';
+      } catch (err) {
+        console.error(err);
+        saveStatus.className = 'save-status error';
+        saveStatus.textContent = '⚠️ Could not save score. Please check connection.';
+      } finally {
+        isSubmittingScore = false;
+        btnPlayAgain.disabled = false;
+      }
+    }
+
+    document.getElementById('btnPlayAgain').addEventListener('click', startGame);
+
+    /* =====================================================================
+       5. ENGLISH-ONLY LOGIN & ACCOUNT SWITCHING
+       ===================================================================== */
+    const loginModal = document.getElementById('loginModal');
+    const loginForm = document.getElementById('loginForm');
+    const inputFullName = document.getElementById('inputFullName');
+    const inputRoom = document.getElementById('inputRoom');
+    const inputStudentId = document.getElementById('inputStudentId');
+    const loginError = document.getElementById('loginError');
+    const profileBar = document.getElementById('profileBar');
+
+    function formatThaiRoom(raw) {
+      const val = raw.trim().replace(/\s+/g, '');
+      if (!val) return '';
+      if (/^ม\.\d+\/\d+$/.test(val)) return val;
+      if (/^ม\d+\/\d+$/.test(val)) return 'ม.' + val.slice(1);
+      if (/^\d+\/\d+$/.test(val)) return 'ม.' + val;
+      return val;
+    }
+
+    inputRoom.addEventListener('blur', () => {
+      if (inputRoom.value.trim()) inputRoom.value = formatThaiRoom(inputRoom.value);
+    });
+
+    function renderProfileBar() {
+      if (!currentStudent) { profileBar.classList.remove('visible'); return; }
+      document.getElementById('studentAvatar').textContent = currentStudent.name.charAt(0).toUpperCase();
+      document.getElementById('displayStudentName').textContent = currentStudent.name;
+      document.getElementById('displayStudentInfo').textContent = `${currentStudent.room} • ID: ${currentStudent.studentId}`;
+      profileBar.classList.add('visible');
+    }
+
+    function openLoginModal() {
+      loginError.textContent = '';
+      loginModal.classList.add('open');
+      setTimeout(() => inputFullName.focus(), 100);
+    }
+
+    function loadSavedStudent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.studentId) {
+          currentStudent = saved;
+          renderProfileBar();
+          return;
+        }
+      } catch (_) {}
+      openLoginModal();
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inputFullName.value.trim();
+      const room = formatThaiRoom(inputRoom.value);
+      const studentId = inputStudentId.value.trim();
+
+      if (!name) { loginError.textContent = 'Please enter your full name.'; inputFullName.focus(); return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room.'; inputRoom.focus(); return; }
+      if (!/^\d{5}$/.test(studentId)) { loginError.textContent = 'Please enter a valid 5-digit student ID.'; inputStudentId.focus(); return; }
+
+      inputRoom.value = room;
+      currentStudent = { name, room, studentId };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentStudent));
+      loginError.textContent = '';
+      loginModal.classList.remove('open');
+      renderProfileBar();
+    });
+
+    document.getElementById('btnSwitchAccount').addEventListener('click', async () => {
+      const result = await Swal.fire({
+        title: 'Switch Account?',
+        text: 'Sign out current student and open check-in for a new student?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#0284c7',
+        cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Switch',
+        cancelButtonText: 'Cancel'
+      });
+
+      if (result.isConfirmed) {
+        clearTimeout(autoNextTimer);
+        localStorage.removeItem(STORAGE_KEY);
+        currentStudent = null;
+        isSubmittingScore = false;
+        profileBar.classList.remove('visible');
+        inputFullName.value = '';
+        inputRoom.value = '';
+        inputStudentId.value = '';
+        startGame();
+        openLoginModal();
+      }
+    });
+
+    startGame();
+    loadSavedStudent();
+  </script>
+</body>
+</html>
