@@ -28,7 +28,7 @@
       --ink: #1e293b;
       --muted: #475569;
 
-      /* Highlighter pen colors (matching textbook Learning to learn box) */
+      /* Highlighter pen colors */
       --pen-c: #16a34a;
       --pen-c-dark: #15803d;
       --pen-c-bg: #bbf7d0;
@@ -116,9 +116,7 @@
       box-shadow: 0 4px 12px rgba(154, 52, 18, 0.05);
     }
     .guide-item { display: inline-flex; align-items: center; gap: 6px; }
-    .dot-swatch {
-      width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0;
-    }
+    .dot-swatch { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
     .dot-swatch.c { background: var(--pen-c); }
     .dot-swatch.e { background: var(--pen-e); }
     .guide-item strong.c { color: var(--pen-c-dark); }
@@ -134,14 +132,7 @@
       box-shadow: 0 8px 20px rgba(154, 52, 18, 0.07);
       display: flex; flex-direction: column; gap: 10px;
     }
-    .toolbar-top {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; flex-wrap: wrap;
-    }
-    .pen-group {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      width: 100%;
-    }
+    .pen-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
     .pen-btn {
       display: flex; align-items: center; justify-content: center; gap: 8px;
       min-height: 44px; padding: 9px 12px; border-radius: 13px;
@@ -177,10 +168,7 @@
     .stat-pill.score { background: #dcfce7; color: var(--pen-c-text); }
     .stat-pill.penalty { background: var(--gold-soft); color: var(--gold-dark); }
 
-    .progress-track {
-      width: 100%; height: 8px; background: #e2e8f0;
-      border-radius: 999px; overflow: hidden;
-    }
+    .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .progress-fill {
       height: 100%; width: 0%;
       background: linear-gradient(90deg, var(--pen-c), var(--pen-e), var(--gold));
@@ -205,8 +193,7 @@
     .feedback-bar {
       min-height: 28px; display: flex; align-items: center; justify-content: center;
       text-align: center; font-size: 0.88rem; font-weight: 600;
-      border-radius: 10px; padding: 4px 10px;
-      transition: all 0.2s ease;
+      border-radius: 10px; padding: 4px 10px; transition: all 0.2s ease;
     }
     .feedback-bar.ok-c { background: #dcfce7; color: var(--pen-c-text); }
     .feedback-bar.ok-e { background: #dbeafe; color: var(--pen-e-text); }
@@ -217,12 +204,11 @@
       display: none;
       background: #fffbeb; border: 1.5px dashed var(--gold-dark);
       border-radius: 12px; padding: 8px 12px;
-      font-size: 0.85rem; color: #92400e; line-height: 1.45;
-      text-align: center;
+      font-size: 0.85rem; color: #92400e; line-height: 1.45; text-align: center;
     }
     .hint-box.show { display: block; animation: fadeIn 0.2s ease; }
 
-    /* Signature Airmail Letter Paper (clean — no distracting vocab underlines) */
+    /* Signature Airmail Letter Paper */
     .letter-paper {
       position: relative;
       background-color: var(--paper);
@@ -246,7 +232,7 @@
     .letter-paper.mode-c { border-color: #86efac; }
     .letter-paper.mode-e { border-color: #93c5fd; }
 
-    /* Attached Madrid Photo (1:1 Palacio Real, Polaroid taped style) */
+    /* Attached Madrid Photo (1:1 Palacio Real) */
     .attached-photo {
       float: right;
       width: 188px;
@@ -273,9 +259,7 @@
       background: #f1f5f9; border-radius: 6px; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
     }
-    .photo-frame img {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .photo-fallback {
       width: 100%; height: 100%; display: none;
       flex-direction: column; align-items: center; justify-content: center;
@@ -306,62 +290,56 @@
       border-radius: 4px;
     }
     .letter-para:last-child { margin-bottom: 0; }
-    .letter-signoff {
-      margin-top: 10px; font-weight: 600; color: var(--terra-dark);
-    }
+    .letter-signoff { margin-top: 10px; font-weight: 600; color: var(--terra-dark); }
 
-    /* Clean Interactive Words */
-    .lw {
+    /* Natural Phrase Chunks (single-tap selection, uniform hover for zero spoilers) */
+    .chunk {
       display: inline;
-      padding: 2px 2px;
-      border-radius: 5px;
+      padding: 2px 3px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background-color 0.12s ease, color 0.12s ease;
       user-select: none;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
-    .letter-paper.mode-c .lw:hover:not(.hl-c) { background: rgba(22, 163, 74, 0.12); }
-    .letter-paper.mode-e .lw:hover:not(.hl-e) { background: rgba(37, 99, 235, 0.12); }
+    .letter-paper.mode-c .chunk:hover:not(.hl-c) { background: rgba(22, 163, 74, 0.13); }
+    .letter-paper.mode-e .chunk:hover:not(.hl-e) { background: rgba(37, 99, 235, 0.13); }
 
-    .lw.hl-c {
+    .chunk.hl-c {
       background: var(--pen-c-bg);
       color: var(--pen-c-text);
       font-weight: 700;
       border-bottom: 2.5px solid var(--pen-c);
     }
-    .lw.hl-e {
+    .chunk.hl-e {
       background: var(--pen-e-bg);
       color: var(--pen-e-text);
       font-weight: 600;
       border-bottom: 2.5px solid var(--pen-e);
     }
-    /* Word that belongs to BOTH Everyday sentence + Contraction ("that's") */
-    .lw.hl-c.hl-e {
+    /* Chunk belonging to BOTH a contraction & everyday sentence ("that's all from me") */
+    .chunk.hl-c.hl-e {
       background: var(--pen-e-bg);
       color: var(--pen-c-text);
       font-weight: 700;
-      box-shadow: inset 0 0 0 2px var(--pen-c);
+      border-top: 2px solid var(--pen-c);
       border-bottom: 2.5px solid var(--pen-e);
     }
-    .lw.shake {
-      background: #fecaca !important;
-      color: #991b1b !important;
-      animation: popShake 0.3s ease;
-    }
-    .lw.just-found { animation: popIn 0.28s ease; }
+    .chunk.wrong-flash { animation: wrongPulse 0.42s ease; }
+    .chunk.just-found { animation: foundPulse 0.32s ease; }
 
-    @keyframes popShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-2px); }
-      75% { transform: translateX(2px); }
+    @keyframes wrongPulse {
+      0%, 100% { background-color: transparent; color: inherit; }
+      30%, 65% { background-color: #fecaca; color: #991b1b; }
     }
-    @keyframes popIn {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-      100% { transform: scale(1); }
+    @keyframes foundPulse {
+      0% { filter: brightness(1.08); }
+      100% { filter: brightness(1); }
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Clean Found Checklist below the letter */
+    /* Found Checklist (2 Clean Columns) */
     .checklist-card {
       background: #ffffff;
       border: 2px solid #fed7aa;
@@ -369,9 +347,7 @@
       padding: 16px;
       box-shadow: 0 8px 20px rgba(154, 52, 18, 0.06);
     }
-    .checklist-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
-    }
+    .checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 620px) { .checklist-grid { grid-template-columns: 1fr; } }
 
     .check-col h3 {
@@ -387,15 +363,10 @@
       border: 1.5px dashed #cbd5e1;
       border-radius: 11px; padding: 8px 11px;
       background: #f8fafc; font-size: 0.87rem; color: #94a3b8;
-      min-height: 40px;
-      transition: all 0.2s ease;
+      min-height: 40px; transition: all 0.2s ease;
     }
-    .slot-item.found-c {
-      border-style: solid; border-color: #86efac; background: #f0fdf4; color: var(--pen-c-text);
-    }
-    .slot-item.found-e {
-      border-style: solid; border-color: #93c5fd; background: #eff6ff; color: var(--pen-e-text);
-    }
+    .slot-item.found-c { border-style: solid; border-color: #86efac; background: #f0fdf4; color: var(--pen-c-text); }
+    .slot-item.found-e { border-style: solid; border-color: #93c5fd; background: #eff6ff; color: var(--pen-e-text); }
     .slot-main { min-width: 0; }
     .slot-en { font-weight: 700; display: block; line-height: 1.3; }
     .slot-note { font-size: 0.76rem; color: var(--muted); display: block; line-height: 1.3; margin-top: 1px; }
@@ -470,7 +441,7 @@
     <section class="hero">
       <div class="unit-pill">🔍 M.1 UNIT 10c • SEE YOU! (FINDING)</div>
       <h1>Find <span>Informal Language</span></h1>
-      <p>Pick a highlighter pen and tap <strong>4 contractions</strong> and <strong>4 everyday phrases</strong> right on Mary's letter!</p>
+      <p>Pick a highlighter pen and tap the matching phrases on Mary's letter to find <strong>4 contractions</strong> and <strong>4 everyday phrases</strong>!</p>
     </section>
 
     <!-- Compact Learning-to-Learn Guide -->
@@ -507,7 +478,7 @@
         <div id="progressFill" class="progress-fill"></div>
       </div>
 
-      <div id="feedbackBar" class="feedback-bar">Tap any word on the letter using the selected highlighter pen.</div>
+      <div id="feedbackBar" class="feedback-bar">Tap any phrase on the letter using the selected highlighter pen.</div>
       <div id="hintBox" class="hint-box"></div>
     </section>
 
@@ -529,7 +500,7 @@
       <div class="letter-signoff">Love,<br />Mary.</div>
     </article>
 
-    <!-- Found Items Checklist (2 Clean Columns) -->
+    <!-- Found Items Checklist -->
     <section class="checklist-card" aria-label="Found informal language list">
       <div class="checklist-grid">
         <div class="check-col c">
@@ -604,24 +575,24 @@
 
   <script>
     /* =====================================================================
-       1. CONFIG, 8 TARGETS (4 CONTRACTIONS + 4 EVERYDAY) & CLEAN LETTER DATA
+       1. CONFIG, 8 TARGETS & NATURAL 3-4 WORD CHUNKED LETTER DATA
        ===================================================================== */
     const LESSON_NAME = 'ม.1 Unit 10 See you Finding';
     const STORAGE_KEY = 'kruyanisa_student_profile';
     const POINTS_PER_ITEM = 2;
 
     const TARGETS = {
-      // 4 Contractions (Green)
-      c1: { id: 'c1', type: 'c', p: 1, label: "we're", note: 'we are (ย่อหน้า 2 • we\'re going to do)', hint: 'ย่อหน้า 2 ประโยคแรก — คำย่อของ "we are" (ใช้คู่กับ going to do)' },
-      c2: { id: 'c2', type: 'c', p: 1, label: "We're", note: 'We are (ย่อหน้า 2 • We\'re going to visit)', hint: 'ย่อหน้า 2 ประโยคที่ 2 — คำย่อของ "We are" (หน้าคำว่า going to visit)' },
-      c3: { id: 'c3', type: 'c', p: 1, label: "I'm", note: 'I am (ย่อหน้า 2 • I\'m going to try)', hint: 'ย่อหน้า 2 หลังคำว่า "As for me," — คำย่อของ "I am"' },
-      c4: { id: 'c4', type: 'c', p: 2, label: "that's", note: 'that is (ย่อหน้า 3 • that\'s all from me)', hint: 'ย่อหน้า 3 ประโยคแรก — คำย่อของ "that is"' },
+      // 4 Contraction phrases (Green — one tap highlights full phrase)
+      c1: { id: 'c1', type: 'c', p: 1, label: "we're going to do", note: "we're = we are (ย่อหน้า 2)", hint: 'ย่อหน้า 2 ประโยคแรก — มีคำย่อของ "we are" นำหน้า going to do' },
+      c2: { id: 'c2', type: 'c', p: 1, label: "We're going to", note: "We're = We are (ย่อหน้า 2)", hint: 'ย่อหน้า 2 ประโยคที่ 2 — คำย่อของ "We are" หน้าคำว่า visit' },
+      c3: { id: 'c3', type: 'c', p: 1, label: "I'm going to", note: "I'm = I am (ย่อหน้า 2)", hint: 'ย่อหน้า 2 หลังคำว่า "As for me," — คำย่อของ "I am"' },
+      c4: { id: 'c4', type: 'c', p: 2, label: "that's all from me", note: "that's = that is (ย่อหน้า 3)", hint: 'ย่อหน้า 3 ประโยคแรก — มีคำย่อของ "that is"' },
 
-      // 4 Everyday Language expressions (Blue — mirrors textbook's 4 everyday items)
-      e1: { id: 'e1', type: 'e', p: 0, label: 'Hello! How are things with you?', note: 'คำทักทายถามไถ่แบบเป็นกันเอง', hint: 'ย่อหน้า 1 — ประโยคทักทายและถามสารทุกข์สุกดิบตอนต้นจดหมาย' },
-      e2: { id: 'e2', type: 'e', p: 0, label: 'This city is amazing and there is so much to see and do.', note: 'สำนวนชมและบอกเล่าความตื่นเต้นแบบภาษาพูด', hint: 'ย่อหน้า 1 ประโยคสุดท้าย — บอกว่าเมืองนี้สุดยอดและมีอะไรให้ทำเยอะมาก' },
-      e3: { id: 'e3', type: 'e', p: 2, label: "Anyway, that's all from me for now.", note: 'สำนวนปิดเรื่องเล่าแบบสบายๆ (เหมือน Well, that\'s all my news.)', hint: 'ย่อหน้า 3 ประโยคแรก — สำนวนบอกว่า "เอาเป็นว่าเรื่องที่เล่ามีเท่านี้ก่อนนะ"' },
-      e4: { id: 'e4', type: 'e', p: 2, label: 'See you in two weeks.', note: 'คำลาแบบเป็นกันเองกับเพื่อน', hint: 'ย่อหน้า 3 ประโยคสุดท้าย — คำกล่าวลาว่าจะเจอกันในอีกสองสัปดาห์' }
+      // 4 Everyday Language sentences (Blue — tapping any chunk selects whole sentence)
+      e1: { id: 'e1', type: 'e', p: 0, label: 'Hello! How are things with you?', note: 'คำทักทายถามไถ่แบบเป็นกันเอง', hint: 'ย่อหน้า 1 — ประโยคทักทายตอนต้นจดหมาย' },
+      e2: { id: 'e2', type: 'e', p: 0, label: 'This city is amazing and there is so much to see and do.', note: 'สำนวนชมเมืองแบบภาษาพูด', hint: 'ย่อหน้า 1 ประโยคสุดท้าย — บอกว่าเมืองนี้สุดยอดและมีอะไรให้ทำเยอะมาก' },
+      e3: { id: 'e3', type: 'e', p: 2, label: "Anyway, that's all from me for now.", note: 'สำนวนปิดเรื่องเล่าแบบสบายๆ', hint: 'ย่อหน้า 3 ประโยคแรก — บอกว่า "เอาเป็นว่าเรื่องที่เล่ามีเท่านี้ก่อนนะ"' },
+      e4: { id: 'e4', type: 'e', p: 2, label: 'See you in two weeks.', note: 'คำลาแบบเป็นกันเองกับเพื่อน', hint: 'ย่อหน้า 3 ประโยคสุดท้าย — บอกลาว่าจะเจอกันในอีกสองสัปดาห์' }
     };
 
     const C_IDS = ['c1', 'c2', 'c3', 'c4'];
@@ -629,28 +600,52 @@
     const ALL_IDS = [...C_IDS, ...E_IDS];
     const MAX_SCORE = ALL_IDS.length * POINTS_PER_ITEM; // 16
 
-    // Exact text of Mary's letter from our Reading lesson
+    // Grouped into ~3-4 word chunks (with realistic distractors) so chunk length gives zero spoilers
     const PARAGRAPHS = [
       // Paragraph 0
       [
-        { t: 'Hello!', e: 'e1' }, { t: 'How', e: 'e1' }, { t: 'are', e: 'e1' }, { t: 'things', e: 'e1' }, { t: 'with', e: 'e1' }, { t: 'you?', e: 'e1' },
-        { t: 'We' }, { t: 'just' }, { t: 'got' }, { t: 'to' }, { t: 'Madrid' }, { t: 'and' }, { t: 'we' }, { t: 'are' }, { t: 'so' }, { t: 'excited' }, { t: 'to' }, { t: 'be' }, { t: 'here.' },
-        { t: 'This', e: 'e2' }, { t: 'city', e: 'e2' }, { t: 'is', e: 'e2' }, { t: 'amazing', e: 'e2' }, { t: 'and', e: 'e2' }, { t: 'there', e: 'e2' }, { t: 'is', e: 'e2' }, { t: 'so', e: 'e2' }, { t: 'much', e: 'e2' }, { t: 'to', e: 'e2' }, { t: 'see', e: 'e2' }, { t: 'and', e: 'e2' }, { t: 'do.', e: 'e2' }
+        { t: 'Hello! How are things', e: 'e1' },
+        { t: 'with you?', e: 'e1' },
+        { t: 'We just got to Madrid' },
+        { t: 'and we are so excited', missC: '"we are" is the full form (no apostrophe).' },
+        { t: 'to be here.' },
+        { t: 'This city is amazing', e: 'e2' },
+        { t: 'and there is so much', e: 'e2' },
+        { t: 'to see and do.', e: 'e2' }
       ],
       // Paragraph 1
       [
-        { t: 'To' }, { t: 'start' }, { t: 'with,' }, { t: "we're", c: 'c1' }, { t: 'going' }, { t: 'to' }, { t: 'do' }, { t: 'lots' }, { t: 'of' }, { t: 'sightseeing.' },
-        { t: "We're", c: 'c2' }, { t: 'going' }, { t: 'to' }, { t: 'visit' }, { t: 'the' }, { t: 'Palacio' }, { t: 'Real,' }, { t: 'the' }, { t: 'Opera' }, { t: 'House,' }, { t: 'the' }, { t: 'Plaza' }, { t: 'de' }, { t: 'España' }, { t: 'and' }, { t: 'the' }, { t: 'Botanic' }, { t: 'Gardens.' },
-        { t: 'Dad' }, { t: 'is' }, { t: 'also' }, { t: 'going' }, { t: 'to' }, { t: 'take' }, { t: 'us' }, { t: 'to' }, { t: 'the' }, { t: 'Prado' }, { t: 'Museum.' },
-        { t: 'Mum' }, { t: 'is' }, { t: 'really' }, { t: 'excited' }, { t: 'to' }, { t: 'go' }, { t: 'shopping' }, { t: 'because' }, { t: 'there' }, { t: 'are' }, { t: 'wonderful' }, { t: 'shops' }, { t: 'everywhere.' },
-        { t: 'As' }, { t: 'for' }, { t: 'me,' }, { t: "I'm", c: 'c3' }, { t: 'going' }, { t: 'to' }, { t: 'try' }, { t: 'as' }, { t: 'many' }, { t: 'local' }, { t: 'dishes' }, { t: 'as' }, { t: 'possible.' },
-        { t: 'Spanish' }, { t: 'food' }, { t: 'tastes' }, { t: 'so' }, { t: 'good.' },
-        { t: 'I' }, { t: 'just' }, { t: 'hope' }, { t: 'my' }, { t: 'clothes' }, { t: 'still' }, { t: 'fit' }, { t: 'when' }, { t: 'we' }, { t: 'get' }, { t: 'home.' }
+        { t: 'To start with,' },
+        { t: "we're going to do", c: 'c1' },
+        { t: 'lots of sightseeing.' },
+        { t: "We're going to", c: 'c2' },
+        { t: 'visit the Palacio Real,' },
+        { t: 'the Opera House,' },
+        { t: 'the Plaza de España' },
+        { t: 'and the Botanic Gardens.' },
+        { t: 'Dad is also', missC: '"Dad is" is the full form — look for a contraction.' },
+        { t: 'going to take us' },
+        { t: 'to the Prado Museum.' },
+        { t: 'Mum is really excited', missC: '"Mum is" is the full form (no apostrophe).' },
+        { t: 'to go shopping' },
+        { t: 'because there are' },
+        { t: 'wonderful shops everywhere.' },
+        { t: 'As for me,' },
+        { t: "I'm going to", c: 'c3' },
+        { t: 'try as many' },
+        { t: 'local dishes as possible.' },
+        { t: 'Spanish food' },
+        { t: 'tastes so good.' },
+        { t: 'I just hope' },
+        { t: 'my clothes still fit' },
+        { t: 'when we get home.' }
       ],
       // Paragraph 2
       [
-        { t: 'Anyway,', e: 'e3' }, { t: "that's", c: 'c4', e: 'e3' }, { t: 'all', e: 'e3' }, { t: 'from', e: 'e3' }, { t: 'me', e: 'e3' }, { t: 'for', e: 'e3' }, { t: 'now.', e: 'e3' },
-        { t: 'See', e: 'e4' }, { t: 'you', e: 'e4' }, { t: 'in', e: 'e4' }, { t: 'two', e: 'e4' }, { t: 'weeks.', e: 'e4' }
+        { t: 'Anyway,', e: 'e3' },
+        { t: "that's all from me", c: 'c4', e: 'e3' },
+        { t: 'for now.', e: 'e3' },
+        { t: 'See you in two weeks.', e: 'e4' }
       ]
     ];
 
@@ -700,14 +695,14 @@
        ===================================================================== */
     let currentStudent = null;
     let isSubmittingScore = false;
-    let activePen = 'c'; // 'c' = Contractions, 'e' = Everyday Language
+    let activePen = 'c';
     let foundIds = new Set();
     let hintedIds = new Set();
     let activeHintTargetId = null;
     let finished = false;
     let finishTimer = null;
 
-    const wordEls = []; // { el, tok }
+    const chunkEls = [];
     const paraEls = [];
 
     const letterPaper = document.getElementById('letterPaper');
@@ -762,11 +757,9 @@
 
           const main = document.createElement('div');
           main.className = 'slot-main';
-          if (isFound) {
-            main.innerHTML = `<span class="slot-en">✅ ${item.label}</span><span class="slot-note">${item.note}</span>`;
-          } else {
-            main.innerHTML = `<span class="slot-en">${i + 1}. ________________</span>`;
-          }
+          main.innerHTML = isFound
+            ? `<span class="slot-en">✅ ${item.label}</span><span class="slot-note">${item.note}</span>`
+            : `<span class="slot-en">${i + 1}. ________________</span>`;
           li.appendChild(main);
 
           if (isFound) {
@@ -788,74 +781,74 @@
     function highlightTarget(targetId) {
       const kind = TARGETS[targetId].type;
       const cls = kind === 'c' ? 'hl-c' : 'hl-e';
-      wordEls.forEach(({ el, tok }) => {
-        if ((kind === 'c' && tok.c === targetId) || (kind === 'e' && tok.e === targetId)) {
+      chunkEls.forEach(({ el, chunk }) => {
+        if ((kind === 'c' && chunk.c === targetId) || (kind === 'e' && chunk.e === targetId)) {
           el.classList.add(cls, 'just-found');
-          setTimeout(() => el.classList.remove('just-found'), 320);
+          setTimeout(() => el.classList.remove('just-found'), 340);
         }
       });
     }
 
-    function handleWordTap(el, tok) {
+    function flashWrong(el) {
+      playWrong();
+      el.classList.remove('wrong-flash');
+      void el.offsetWidth;
+      el.classList.add('wrong-flash');
+      setTimeout(() => el.classList.remove('wrong-flash'), 440);
+    }
+
+    function handleChunkTap(el, chunk) {
       if (finished) return;
 
       if (activePen === 'c') {
-        if (tok.c) {
-          if (foundIds.has(tok.c)) {
-            setFeedback(`Already found "${TARGETS[tok.c].label}"! Look for another contraction.`, 'nudge');
+        if (chunk.c) {
+          if (foundIds.has(chunk.c)) {
+            setFeedback(`Already found "${TARGETS[chunk.c].label}"! Look for another contraction.`, 'nudge');
             playNudge();
             return;
           }
-          foundIds.add(tok.c);
-          highlightTarget(tok.c);
-          if (activeHintTargetId === tok.c) {
+          foundIds.add(chunk.c);
+          highlightTarget(chunk.c);
+          if (activeHintTargetId === chunk.c) {
             activeHintTargetId = null;
             hintBox.classList.remove('show');
             clearParaHintGlow();
           }
           playFound();
-          setFeedback(`✅ Contraction found: "${TARGETS[tok.c].label}" (+2 pts)`, 'ok-c');
+          setFeedback(`✅ Contraction found: "${TARGETS[chunk.c].label}" (+2 pts)`, 'ok-c');
           afterFoundCheck('c');
-        } else if (tok.e && !foundIds.has(tok.e)) {
+        } else if (chunk.e && !foundIds.has(chunk.e)) {
           playNudge();
           setFeedback('That looks like everyday language! Switch to the 🔵 Blue pen.', 'nudge');
         } else {
           flashWrong(el);
-          setFeedback("Not a contraction — look for short forms with an apostrophe (').", 'miss');
+          setFeedback(chunk.missC || "Not a contraction — look for short forms with an apostrophe (').", 'miss');
         }
       } else {
-        if (tok.e) {
-          if (foundIds.has(tok.e)) {
+        if (chunk.e) {
+          if (foundIds.has(chunk.e)) {
             setFeedback('Already found that everyday phrase! Keep scanning the letter.', 'nudge');
             playNudge();
             return;
           }
-          foundIds.add(tok.e);
-          highlightTarget(tok.e);
-          if (activeHintTargetId === tok.e) {
+          foundIds.add(chunk.e);
+          highlightTarget(chunk.e);
+          if (activeHintTargetId === chunk.e) {
             activeHintTargetId = null;
             hintBox.classList.remove('show');
             clearParaHintGlow();
           }
           playFound();
-          setFeedback(`✅ Everyday language found! (+2 pts)`, 'ok-e');
+          setFeedback('✅ Everyday language found! (+2 pts)', 'ok-e');
           afterFoundCheck('e');
-        } else if (tok.c && !foundIds.has(tok.c)) {
+        } else if (chunk.c && !foundIds.has(chunk.c)) {
           playNudge();
-          setFeedback("That's a contraction! Switch to the 🟢 Green pen.", 'nudge');
+          setFeedback("That's a contraction phrase! Switch to the 🟢 Green pen.", 'nudge');
         } else {
           flashWrong(el);
-          setFeedback('Not an everyday chat expression — try greetings, exclamations, or sign-off lines.', 'miss');
+          setFeedback('Not an everyday chat expression — try greetings, exclamations, or closing lines.', 'miss');
         }
       }
-    }
-
-    function flashWrong(el) {
-      playWrong();
-      el.classList.remove('shake');
-      void el.offsetWidth;
-      el.classList.add('shake');
-      setTimeout(() => el.classList.remove('shake'), 360);
     }
 
     function afterFoundCheck(lastKind) {
@@ -870,7 +863,6 @@
         return;
       }
 
-      // Smart auto-switch when one category is completely found
       const cDone = C_IDS.every((id) => foundIds.has(id));
       const eDone = E_IDS.every((id) => foundIds.has(id));
       if (lastKind === 'c' && cDone && !eDone) {
@@ -889,20 +881,20 @@
     function renderLetter() {
       const host = document.getElementById('letterHost');
       host.innerHTML = '';
-      wordEls.length = 0;
+      chunkEls.length = 0;
       paraEls.length = 0;
 
-      PARAGRAPHS.forEach((tokens) => {
+      PARAGRAPHS.forEach((chunks) => {
         const p = document.createElement('div');
         p.className = 'letter-para';
-        tokens.forEach((tok, idx) => {
+        chunks.forEach((chunk, idx) => {
           const sp = document.createElement('span');
-          sp.className = 'lw';
-          sp.textContent = tok.t;
-          sp.addEventListener('click', () => handleWordTap(sp, tok));
+          sp.className = 'chunk';
+          sp.textContent = chunk.t;
+          sp.addEventListener('click', () => handleChunkTap(sp, chunk));
           p.appendChild(sp);
-          if (idx < tokens.length - 1) p.appendChild(document.createTextNode(' '));
-          wordEls.push({ el: sp, tok });
+          if (idx < chunks.length - 1) p.appendChild(document.createTextNode(' '));
+          chunkEls.push({ el: sp, chunk });
         });
         host.appendChild(p);
         paraEls.push(p);
@@ -923,10 +915,9 @@
       setPen('c');
       updateStatsUI();
       renderChecklist();
-      setFeedback('Tap any word on the letter using the selected highlighter pen.');
+      setFeedback('Tap any phrase on the letter using the selected highlighter pen.');
     }
 
-    /* Hint Button: deducts -1 pt per unique target item; guides to unfound item in active pen */
     document.getElementById('btnHint').addEventListener('click', () => {
       if (finished) return;
       let pool = activePen === 'c' ? C_IDS : E_IDS;
@@ -960,12 +951,9 @@
       const r = await Swal.fire({
         title: 'Restart Activity?',
         text: 'Clear all highlighted answers and start again?',
-        icon: 'question',
-        showCancelButton: true,
-        confirmButtonColor: '#dc2626',
-        cancelButtonColor: '#94a3b8',
-        confirmButtonText: 'Yes, Restart',
-        cancelButtonText: 'Cancel'
+        icon: 'question', showCancelButton: true,
+        confirmButtonColor: '#dc2626', cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Restart', cancelButtonText: 'Cancel'
       });
       if (r.isConfirmed) resetGame();
     });
