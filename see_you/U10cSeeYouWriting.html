@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.1 Unit 10c: See you! – Writing (Paris Letter)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+  <style>
+    :root {
+      --terra: #c2410c;
+      --terra-dark: #9a3412;
+      --crimson: #dc2626;
+      --crimson-dark: #991b1b;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --royal: #1d4ed8;
+      --royal-deep: #1e3a8a;
+      --rose: #be185d;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-bg: #dcfce7;
+      --paper: #fffdf5;
+      --paper-line: rgba(59, 130, 246, 0.14);
+      --ink: #1e293b;
+      --muted: #475569;
+      --border: #e7d8c3;
+      --shadow-card: 0 14px 32px rgba(154, 52, 18, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      color: var(--ink);
+      background-color: #fff7ed;
+      background-image:
+        radial-gradient(circle at 8% 8%, rgba(245, 158, 11, 0.17) 0%, transparent 40%),
+        radial-gradient(circle at 92% 10%, rgba(29, 78, 216, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 96%, rgba(190, 24, 93, 0.09) 0%, transparent 45%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 56px;
+    }
+
+    /* Sticky Student Profile Bar */
+    .profile-bar {
+      position: sticky; top: 0; z-index: 60;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 253, 245, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(194, 65, 12, 0.18);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .profile-bar.visible { display: flex; }
+    .student-badge { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .student-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--terra), var(--gold));
+      color: #fff; display: grid; place-items: center;
+      font-family: 'Fredoka', sans-serif; font-weight: 700; flex-shrink: 0;
+    }
+    .student-meta { font-size: 0.85rem; line-height: 1.25; overflow: hidden; }
+    .student-meta strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .student-meta span { color: var(--muted); font-size: 0.78rem; }
+    .btn-switch {
+      border: none; background: #fee2e2; color: var(--crimson-dark);
+      font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+
+    .app-wrap { max-width: 840px; margin: 0 auto; padding: 18px 14px 32px; }
+
+    /* Hero */
+    .hero { text-align: center; margin-bottom: 14px; }
+    .unit-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--royal-deep); color: #fef08a;
+      font-family: 'Fredoka', sans-serif; font-size: 0.78rem;
+      letter-spacing: 0.5px; padding: 5px 15px; border-radius: 999px;
+      border: 2px solid var(--gold); margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.6rem, 4.8vw, 2.25rem);
+      color: var(--terra-dark); line-height: 1.15; margin-bottom: 4px;
+    }
+    .hero h1 span { color: var(--royal); }
+    .hero p { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+
+    /* Clean Audio Bar */
+    .audio-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 58%, #9a3412 100%);
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.2);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .audio-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .audio-title {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.95rem; color: #fef08a;
+    }
+    .audio-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .audio-btn {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 7px 13px; border-radius: 10px; border: none; cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .audio-btn.play { background: var(--gold); color: #451a03; box-shadow: 0 3px 0 var(--gold-dark); }
+    .audio-btn.play:active { transform: translateY(2px); }
+    .audio-btn.sub { background: rgba(255, 255, 255, 0.18); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+    .audio-btn.sub:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .seek-row { display: flex; align-items: center; gap: 10px; }
+    .time-lbl { font-family: 'Fredoka', sans-serif; font-size: 0.8rem; color: #fef3c7; min-width: 38px; text-align: center; }
+    .seek-slider { flex: 1; accent-color: #fde047; height: 7px; cursor: pointer; }
+
+    /* Status & Word Bank Card */
+    .toolbar-card {
+      background: #ffffff;
+      border: 2px solid #fed7aa;
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(154, 52, 18, 0.07);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .status-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .pill-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stat-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px;
+      background: #eff6ff; color: var(--royal-deep);
+    }
+    .stat-pill.score { background: var(--green-bg); color: #14532d; }
+    .stat-pill.penalty { background: var(--gold-soft); color: var(--gold-dark); }
+
+    .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--royal), var(--terra), var(--gold));
+      transition: width 0.28s ease;
+    }
+
+    /* Word Bank */
+    .bank-label {
+      font-family: 'Fredoka', sans-serif; font-size: 0.82rem;
+      color: var(--muted); text-align: center;
+    }
+    .word-bank {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      padding: 4px 2px;
+    }
+    .word-chip {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      font-size: 0.96rem; font-weight: 600;
+      padding: 8px 16px; border-radius: 999px;
+      border: 2px solid #93c5fd;
+      background: #eff6ff; color: var(--royal-deep);
+      box-shadow: 0 4px 0 #93c5fd;
+      cursor: pointer; user-select: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.14s ease, opacity 0.18s ease;
+    }
+    .word-chip:hover:not(:disabled) { background: #dbeafe; border-color: var(--royal); }
+    .word-chip:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #93c5fd; }
+    .word-chip.selected {
+      background: var(--royal); border-color: var(--royal-deep); color: #ffffff;
+      box-shadow: 0 4px 0 var(--royal-deep), 0 0 0 4px rgba(29, 78, 216, 0.2);
+      transform: translateY(-2px);
+    }
+    .word-chip.used {
+      background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8;
+      box-shadow: none; text-decoration: line-through;
+      opacity: 0.55; cursor: default;
+    }
+
+    .feedback-bar {
+      min-height: 28px; display: flex; align-items: center; justify-content: center;
+      text-align: center; font-size: 0.87rem; font-weight: 600;
+      border-radius: 10px; padding: 5px 10px;
+      background: #f8fafc; color: var(--muted);
+    }
+    .feedback-bar.ok { background: var(--green-bg); color: #14532d; }
+    .feedback-bar.warn { background: var(--gold-soft); color: #92400e; }
+    .feedback-bar.active { background: #dbeafe; color: var(--royal-deep); }
+
+    .hint-box {
+      display: none;
+      background: #fffbeb; border: 1.5px dashed var(--gold-dark);
+      border-radius: 12px; padding: 9px 12px;
+      font-size: 0.86rem; color: #92400e; line-height: 1.48; text-align: center;
+    }
+    .hint-box.show { display: block; animation: fadeIn 0.2s ease; }
+
+    /* 3D Buttons */
+    .btn-3d {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-weight: 600; font-size: 0.84rem;
+      padding: 8px 13px; border-radius: 11px; border: none; cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn-3d.lg { font-size: 0.96rem; padding: 12px 22px; border-radius: 14px; }
+    .btn-3d:hover:not(:disabled) { filter: brightness(1.03); }
+    .btn-3d.gold { background: var(--gold); color: #451a03; box-shadow: 0 4px 0 var(--gold-dark); }
+    .btn-3d.gold:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--gold-dark); }
+    .btn-3d.terra { background: var(--terra); color: #fff; box-shadow: 0 4px 0 var(--terra-dark); }
+    .btn-3d.terra:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--terra-dark); }
+    .btn-3d.royal { background: var(--royal); color: #fff; box-shadow: 0 4px 0 var(--royal-deep); }
+    .btn-3d.royal:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--royal-deep); }
+    .btn-3d.crimson { background: var(--crimson); color: #fff; box-shadow: 0 4px 0 var(--crimson-dark); }
+    .btn-3d.crimson:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--crimson-dark); }
+    .btn-3d.muted { background: #e2e8f0; color: #334155; box-shadow: 0 4px 0 #cbd5e1; }
+    .btn-3d.muted:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .btn-3d.ghost { background: #f8fafc; color: var(--ink); box-shadow: 0 3px 0 #cbd5e1; }
+    .btn-3d.ghost.on { background: var(--gold-soft); color: #92400e; box-shadow: 0 3px 0 var(--gold); }
+    .btn-3d.ghost-red { background: #fee2e2; color: var(--crimson-dark); box-shadow: 0 3px 0 #fca5a5; }
+    .btn-3d:disabled { background: #cbd5e1 !important; color: #64748b !important; box-shadow: 0 3px 0 #94a3b8 !important; cursor: not-allowed; }
+
+    /* Signature Airmail Letter Paper */
+    .letter-paper {
+      position: relative;
+      background-color: var(--paper);
+      background-image:
+        repeating-linear-gradient(135deg, #dc2626 0 12px, #ffffff 12px 20px, #1d4ed8 20px 32px, #ffffff 32px 40px),
+        repeating-linear-gradient(0deg, transparent, transparent 41px, var(--paper-line) 41px, var(--paper-line) 42px);
+      background-size: 100% 8px, 100% 42px;
+      background-position: top left, 0 30px;
+      background-repeat: no-repeat, repeat;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 26px 26px;
+      box-shadow: var(--shadow-card);
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      font-size: 1.12rem;
+      line-height: 2.625rem;
+      color: var(--ink);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    /* Paris Eiffel Tower SVG Stamp */
+    .paris-stamp {
+      float: right;
+      width: 112px;
+      margin: 0 0 12px 16px;
+      background: #ffffff;
+      border: 3px dashed #fda4af;
+      border-radius: 10px;
+      padding: 6px;
+      transform: rotate(2.8deg);
+      box-shadow: 0 8px 18px rgba(154, 52, 18, 0.14);
+      text-align: center;
+      user-select: none;
+    }
+    .paris-stamp svg { width: 100%; height: auto; display: block; border-radius: 6px; }
+    .stamp-lbl {
+      font-family: 'Fredoka', sans-serif; font-size: 0.72rem;
+      letter-spacing: 0.8px; color: var(--terra-dark);
+      margin-top: 4px; line-height: 1.1;
+    }
+
+    .letter-salutation {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--royal-deep);
+      margin-bottom: 4px;
+    }
+    .letter-para { margin-bottom: 10px; }
+    .letter-signoff {
+      margin-top: 8px; font-weight: 600; color: var(--terra-dark); line-height: 1.7;
+    }
+
+    /* Interactive Inline Blank Buttons */
+    .blank-wrap {
+      display: inline-flex; align-items: center; gap: 4px;
+      vertical-align: middle; margin: 0 2px; line-height: 1.2;
+    }
+    .blank-slot {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-width: 96px; min-height: 34px;
+      padding: 3px 12px;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      font-size: 1rem; font-weight: 600;
+      border-radius: 10px;
+      border: 2px dashed #94a3b8;
+      background: #ffffff; color: #94a3b8;
+      cursor: pointer; vertical-align: middle;
+      transition: all 0.14s ease;
+    }
+    .blank-slot:hover:not(:disabled) { border-color: var(--royal); background: #eff6ff; }
+    .blank-slot .b-num {
+      font-family: 'Fredoka', sans-serif; font-size: 0.72rem; font-weight: 700;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #e2e8f0; color: var(--muted);
+      display: inline-grid; place-items: center; flex-shrink: 0;
+    }
+    .blank-slot.targeted {
+      border-style: solid; border-color: var(--royal);
+      background: #dbeafe; color: var(--royal-deep);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.22);
+    }
+    .blank-slot.targeted .b-num { background: var(--royal); color: #fff; }
+    .blank-slot.filled {
+      border-style: solid; border-color: #60a5fa;
+      background: #eff6ff; color: var(--royal-deep);
+    }
+    .blank-slot.filled .b-num { background: #bfdbfe; color: var(--royal-deep); }
+    .blank-slot.is-hinted {
+      border-style: solid; border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
+    }
+    .blank-slot.is-empty {
+      border-style: dashed; border-color: var(--gold-dark);
+      background: #fffbeb; color: #92400e;
+    }
+    .blank-slot.is-correct {
+      border-style: solid; border-color: var(--green);
+      background: var(--green-bg); color: #14532d; cursor: default;
+    }
+    .blank-slot.is-correct .b-num { background: var(--green); color: #fff; }
+    .blank-slot.is-wrong {
+      border-style: solid; border-color: var(--crimson);
+      background: #fee2e2; color: #991b1b; text-decoration: line-through; cursor: default;
+    }
+    .blank-slot.is-wrong .b-num { background: var(--crimson); color: #fff; text-decoration: none; }
+
+    .ans-badge {
+      display: inline-block; font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem; font-weight: 700;
+      color: #14532d; background: var(--green-bg);
+      border: 1.5px solid var(--green);
+      padding: 2px 8px; border-radius: 8px;
+    }
+
+    .submit-bar {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+
+    /* Clean Collapsible Plain-Text Dialogue / Letter Script (Default CLOSED) */
+    .script-card {
+      background: #ffffff;
+      border: 2px solid #fed7aa;
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 20px rgba(154, 52, 18, 0.06);
+      margin-bottom: 16px;
+    }
+    .script-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .script-head h2 { font-family: 'Fredoka', sans-serif; font-size: 1.06rem; color: var(--terra-dark); }
+    .script-body { display: none; margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed #e7d8c3; }
+    .script-body.open { display: block; animation: fadeIn 0.2s ease; }
+    .script-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .speaker-lbl {
+      font-family: 'Fredoka', sans-serif; font-size: 0.85rem;
+      color: var(--royal-deep); font-weight: 700;
+    }
+    .plain-script {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      font-size: 1rem; line-height: 1.78; color: var(--ink);
+    }
+    .plain-script p { margin-bottom: 10px; }
+    .plain-script p:last-child { margin-bottom: 0; }
+    .plain-th {
+      display: none; font-size: 0.88rem; line-height: 1.62; color: var(--muted);
+      margin-top: 10px; padding: 10px 12px;
+      background: #fffbeb; border-left: 3px solid var(--gold); border-radius: 8px;
+    }
+    .plain-script.show-th .plain-th { display: block; }
+
+    /* Post-Check Corrections Summary */
+    .review-card {
+      display: none;
+      background: #ffffff;
+      border: 2px solid #fed7aa;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(154, 52, 18, 0.06);
+      margin-bottom: 16px;
+    }
+    .review-card.show { display: block; animation: fadeIn 0.22s ease; }
+    .review-card h2 { font-family: 'Fredoka', sans-serif; font-size: 1.06rem; color: var(--terra-dark); margin-bottom: 10px; }
+    .review-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 720px) { .review-list { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .review-list { grid-template-columns: 1fr; } }
+    .rev-item {
+      border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 8px 10px;
+      background: #f8fafc; font-size: 0.84rem; line-height: 1.4;
+    }
+    .rev-item.ok { border-color: #86efac; background: #f0fdf4; }
+    .rev-item.bad { border-color: #fca5a5; background: #fef2f2; }
+    .rev-top { font-weight: 700; margin-bottom: 2px; }
+    .rev-note { color: var(--muted); font-size: 0.78rem; }
+
+    /* Unified Airmail Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.16s ease; }
+    .modal-backdrop.top-layer { z-index: 11000; }
+
+    .modal-card, .dialog-card {
+      position: relative; width: 100%; max-width: 420px;
+      background: var(--paper); border-radius: 24px;
+      padding: 32px 24px 24px; border: 2px solid #fed7aa;
+      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.34);
+      overflow: hidden;
+      animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-card::before, .dialog-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px;
+      background: repeating-linear-gradient(
+        135deg, #dc2626 0 12px, #ffffff 12px 20px, #1d4ed8 20px 32px, #ffffff 32px 40px
+      );
+    }
+
+    .dialog-card { max-width: 396px; text-align: center; padding: 34px 24px 24px; }
+    .dialog-card.v-warn { border-color: #fcd34d; }
+    .dialog-card.v-danger { border-color: #fca5a5; }
+    .dialog-card.v-confirm { border-color: #93c5fd; }
+    .dlg-icon-wrap { width: 66px; height: 66px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; }
+    .v-warn .dlg-icon-wrap { background: linear-gradient(145deg, #fef3c7, #fde68a); box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.14); }
+    .v-danger .dlg-icon-wrap { background: linear-gradient(145deg, #fee2e2, #fecaca); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.12); }
+    .v-confirm .dlg-icon-wrap { background: linear-gradient(145deg, #dbeafe, #bfdbfe); box-shadow: 0 0 0 8px rgba(29, 78, 216, 0.12); }
+    .dlg-tag {
+      display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.72rem;
+      letter-spacing: 0.6px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; font-weight: 600;
+    }
+    .v-warn .dlg-tag { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .v-danger .dlg-tag { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .v-confirm .dlg-tag { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+    .dlg-title { font-family: 'Fredoka', sans-serif; font-size: 1.55rem; margin-bottom: 10px; }
+    .v-warn .dlg-title { color: #78350f; }
+    .v-danger .dlg-title { color: #991b1b; }
+    .v-confirm .dlg-title { color: var(--royal-deep); }
+    .dlg-callout { border-radius: 14px; padding: 12px 14px; margin-bottom: 20px; line-height: 1.48; border-left: 4px solid; }
+    .v-warn .dlg-callout { background: #fffbeb; border-color: var(--gold); color: #78350f; }
+    .v-danger .dlg-callout { background: #fef2f2; border-color: var(--crimson); color: #7f1d1d; }
+    .v-confirm .dlg-callout { background: #eff6ff; border-color: var(--royal); color: #1e3a8a; }
+    .dlg-main-msg { font-weight: 700; font-size: 0.96rem; margin-bottom: 2px; }
+    .dlg-sub-msg { font-size: 0.84rem; opacity: 0.9; }
+    .dlg-actions, .modal-actions { display: flex; gap: 10px; }
+    .dlg-actions .btn-3d, .modal-actions .btn-3d { flex: 1; }
+
+    .modal-tag { display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.76rem; background: #ffedd5; color: var(--terra-dark); padding: 5px 12px; border-radius: 999px; margin-bottom: 8px; }
+    .modal-title { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; color: var(--ink); margin-bottom: 6px; }
+    .modal-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input {
+      width: 100%; padding: 11px 14px; border-radius: 13px; border: 2px solid #cbd5e1;
+      background: #fff; font-family: 'Prompt', sans-serif; font-size: 1rem; outline: none;
+    }
+    .form-group input:focus { border-color: var(--terra); box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.14); }
+    .form-error { color: var(--crimson-dark); font-size: 0.84rem; font-weight: 500; min-height: 20px; margin-bottom: 10px; }
+
+    .score-circle {
+      width: 116px; height: 116px; margin: 8px auto 16px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--royal), var(--terra)); color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.28);
+    }
+    .score-circle .big { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; line-height: 1; }
+    .score-circle .small { font-size: 0.82rem; opacity: 0.94; }
+
+    .breakdown-box { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem; }
+    .breakdown-row { display: flex; justify-content: space-between; padding: 4px 0; }
+    .breakdown-row.total { border-top: 1.5px dashed #cbd5e1; margin-top: 6px; padding-top: 8px; font-weight: 700; color: var(--terra-dark); font-size: 1rem; }
+
+    .save-status { text-align: center; font-size: 0.86rem; font-weight: 600; padding: 9px; border-radius: 11px; margin-bottom: 14px; background: var(--gold-soft); color: #92400e; }
+    .save-status.success { background: var(--green-bg); color: #166534; }
+    .save-status.error { background: #fee2e2; color: #991b1b; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 560px) {
+      .letter-paper { padding: 26px 16px 22px; font-size: 1.03rem; line-height: 2.5rem; }
+      .paris-stamp { width: 88px; margin: 0 0 8px 10px; }
+      .word-chip { font-size: 0.9rem; padding: 7px 13px; }
+      .blank-slot { min-width: 82px; font-size: 0.94rem; padding: 3px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Student Profile Bar -->
+  <header id="profileBar" class="profile-bar">
+    <div class="student-badge">
+      <div id="studentAvatar" class="student-avatar">S</div>
+      <div class="student-meta">
+        <strong id="displayStudentName">Student Name</strong>
+        <span id="displayStudentInfo">Room • ID</span>
+      </div>
+    </div>
+    <button id="btnSwitchAccount" class="btn-switch" type="button">Switch Account</button>
+  </header>
+
+  <main class="app-wrap">
+    <section class="hero">
+      <div class="unit-pill">🗼 M.1 UNIT 10c • SEE YOU! (WRITING)</div>
+      <h1>A Letter from <span>Paris</span></h1>
+      <p>Listen to Stella's letter and tap the <strong>9 words</strong> from the word bank to complete every blank!</p>
+    </section>
+
+    <audio id="lessonAudio" preload="metadata" src="paris.mp3"></audio>
+
+    <!-- Clean Audio Player (No Subtitles) -->
+    <section class="audio-card" aria-label="Paris letter audio player">
+      <div class="audio-top">
+        <div class="audio-title">🎧 Listen: Stella's Letter from Paris</div>
+        <div class="audio-btns">
+          <button id="btnPlayPause" class="audio-btn play" type="button">▶️ Play</button>
+          <button id="btnRewind" class="audio-btn sub" type="button">↺ 5s</button>
+          <button id="btnSpeed" class="audio-btn sub" type="button">1.0x</button>
+        </div>
+      </div>
+      <div class="seek-row">
+        <span id="curTime" class="time-lbl">0:00</span>
+        <input id="seekSlider" class="seek-slider" type="range" min="0" max="45" step="0.1" value="0" aria-label="Seek audio" />
+        <span id="durTime" class="time-lbl">0:00</span>
+      </div>
+    </section>
+
+    <!-- Status & Tap-to-Fill Word Bank -->
+    <section class="toolbar-card" aria-label="Word bank and controls">
+      <div class="status-row">
+        <div class="pill-group">
+          <span id="filledPill" class="stat-pill">Filled: 0 / 9</span>
+          <span id="liveScorePill" class="stat-pill score">Score: — / 18</span>
+          <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
+        </div>
+        <div class="pill-group">
+          <button id="btnHint" class="btn-3d gold" type="button">💡 Hint (-1 pt)</button>
+          <button id="btnReset" class="btn-3d ghost-red" type="button">🔄 Reset</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="bank-label">Tap a word below, then tap a blank on the letter (tap a filled blank to remove it)</div>
+      <div id="wordBank" class="word-bank" role="group" aria-label="Word bank"></div>
+
+      <div id="feedbackBar" class="feedback-bar">Listen to the audio and fill all 9 blanks, then click Check Answers.</div>
+      <div id="hintBox" class="hint-box"></div>
+    </section>
+
+    <!-- Airmail Letter Paper (Paris) -->
+    <article class="letter-paper" aria-label="Stella's letter from Paris">
+      <div class="paris-stamp" aria-hidden="true">
+        <svg viewBox="0 0 100 84" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="parisSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#60a5fa" />
+              <stop offset="65%" stop-color="#fed7aa" />
+              <stop offset="100%" stop-color="#fde68a" />
+            </linearGradient>
+          </defs>
+          <rect width="100" height="84" fill="url(#parisSky)" />
+          <circle cx="76" cy="22" r="10" fill="#fffbeb" opacity="0.9" />
+          <!-- Eiffel Tower silhouette -->
+          <path d="M50,10 L52,10 L54,32 L58,52 L68,74 L58,74 L55,64 Q50,56 45,64 L42,74 L32,74 L42,52 L46,32 Z" fill="#1e3a8a" />
+          <rect x="43" y="34" width="14" height="3.5" rx="1" fill="#c2410c" />
+          <rect x="39" y="51" width="22" height="4" rx="1" fill="#c2410c" />
+          <rect x="0" y="74" width="100" height="10" fill="#15803d" />
+        </svg>
+        <div class="stamp-lbl">PARIS 🇫🇷</div>
+      </div>
+
+      <div class="letter-salutation">Dear Sue,</div>
+      <div id="letterHost"></div>
+      <div class="letter-signoff">Love,<br />Stella</div>
+    </article>
+
+    <!-- Primary Submit Action -->
+    <div class="submit-bar">
+      <button id="btnCheck" class="btn-3d lg royal" type="button">✅ Check Answers (18 pts)</button>
+      <button id="btnPlayAgainMain" class="btn-3d lg gold" type="button" style="display:none;">🔄 Play Again</button>
+    </div>
+
+    <!-- Corrections Review Card (Shown after checking) -->
+    <section id="reviewCard" class="review-card" aria-label="Answers review">
+      <h2>📝 Answers Summary</h2>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
+    <!-- Clean Collapsible Letter Script (Default CLOSED) -->
+    <section class="script-card" aria-label="Letter transcript">
+      <div class="script-head">
+        <h2>📜 Letter Script</h2>
+        <button id="btnToggleScript" class="btn-3d ghost" type="button" aria-expanded="false">👁️ Show Script</button>
+      </div>
+
+      <div id="scriptBody" class="script-body">
+        <div class="script-toolbar">
+          <span class="speaker-lbl">Stella (Paris Letter)</span>
+          <button id="btnToggleTh" class="btn-3d ghost" type="button" style="padding:5px 11px; font-size:0.78rem;">Show Thai</button>
+        </div>
+
+        <div id="plainScript" class="plain-script">
+          <p>Dear Sue,</p>
+          <p>Hello! How are things with you? We arrived in Paris last night and we're really tired.</p>
+          <p>First of all, we're going to get some rest, and then visit the Eiffel Tower. Next, we are going to enjoy a boat ride on the Seine. My mum is going to shop at Lafayette's. She really can't wait! My dad is also going to take us to EuroDisney. As for me, I'm going to take lots of photos.</p>
+          <p>Anyway, that's all from me for now. See you in a few weeks!</p>
+          <p>Love,<br />Stella</p>
+
+          <div class="plain-th">
+            <strong>คำแปลจดหมาย:</strong> ถึง ซู — สวัสดี เป็นยังไงบ้าง? พวกเรามาถึงกรุงปารีสเมื่อคืนนี้และเหนื่อยกันมากเลย อย่างแรกเลยพวกเราจะพักผ่อนกันก่อน แล้วค่อยไปชมหอไอเฟล จากนั้นพวกเราจะไปล่องเรือชมแม่น้ำแซน คุณแม่จะไปช็อปปิ้งที่ห้างลาฟาแยตต์ แม่ตื่นเต้นแทบรอไม่ไหวเลย! คุณพ่อก็จะพาพวกเราไปยูโรดิสนีย์ด้วย ส่วนฉันก็จะถ่ายรูปเยอะๆ เอาเป็นว่าเรื่องที่เล่ามีเท่านี้ก่อนนะ เจอกันในอีกไม่กี่สัปดาห์! ด้วยรัก, สเตลลา
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CUSTOM THEMED DIALOG -->
+  <div id="appDialog" class="modal-backdrop top-layer" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div id="dlgCard" class="dialog-card v-confirm">
+      <div id="dlgIconWrap" class="dlg-icon-wrap" aria-hidden="true"></div>
+      <span id="dlgTag" class="dlg-tag"></span>
+      <h2 id="dlgTitle" class="dlg-title"></h2>
+      <div class="dlg-callout">
+        <div id="dlgMainMsg" class="dlg-main-msg"></div>
+        <div id="dlgSubMsg" class="dlg-sub-msg"></div>
+      </div>
+      <div class="dlg-actions">
+        <button id="dlgCancel" class="btn-3d lg muted" type="button">Cancel</button>
+        <button id="dlgConfirm" class="btn-3d lg royal" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENGLISH-ONLY LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+    <div class="modal-card">
+      <span class="modal-tag">M.1 • UNIT 10c WRITING</span>
+      <h2 id="loginHeading" class="modal-title">Student Check-In</h2>
+      <p class="modal-sub">Enter your details to listen to Stella's letter, fill in the blanks, and save your score.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="inputFullName">Full Name</label>
+          <input id="inputFullName" type="text" placeholder="e.g. Somchai Jaidee" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="inputRoom">Class / Room</label>
+          <input id="inputRoom" type="text" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="inputStudentId">Student ID (5 digits)</label>
+          <input id="inputStudentId" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div id="loginError" class="form-error"></div>
+        <button type="submit" class="btn-3d lg terra" style="width:100%;">Start Lesson →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCORE MODAL -->
+  <div id="scoreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoreHeading">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag">WRITING COMPLETED</span>
+      <h2 id="scoreHeading" class="modal-title">Magnifique! 🗼</h2>
+
+      <div class="score-circle">
+        <div id="finalNetScore" class="big">0</div>
+        <div class="small">out of 18</div>
+      </div>
+
+      <div class="breakdown-box">
+        <div class="breakdown-row">
+          <span>Correct (<span id="resCorrectCount">0</span>/9 × 2 pts)</span>
+          <strong id="resRawPts">0</strong>
+        </div>
+        <div class="breakdown-row" style="color:#b45309;">
+          <span>Hint Penalty (<span id="resHintCount">0</span> × -1 pt)</span>
+          <strong id="resHintPts">-0</strong>
+        </div>
+        <div class="breakdown-row total">
+          <span>Final Score</span>
+          <span id="resFinalText">0 / 18</span>
+        </div>
+      </div>
+
+      <div id="saveStatus" class="save-status">⏳ Saving score to Google Sheets...</div>
+
+      <div class="modal-actions">
+        <button id="btnReview" class="btn-3d lg royal" type="button">Review Letter</button>
+        <button id="btnPlayAgain" class="btn-3d lg gold" type="button" disabled>Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CONFIG, 9 WORD-BANK BLANKS (18 PTS) & LETTER STRUCTURE
+       ===================================================================== */
+    const LESSON_NAME = 'ม.1 Unit 10 See you Writing';
+    const STORAGE_KEY = 'kruyanisa_student_profile';
+    const POINTS_PER_ITEM = 2;
+
+    const BLANKS = [
+      { id: 'b1', num: 1, answer: 'arrived', hint: 'กริยาช่อง 2 แปลว่า "มาถึง" (We ___ in Paris last night)', note: 'arrived in = มาถึง (อดีต: last night)' },
+      { id: 'b2', num: 2, answer: 'tired', hint: 'คำคุณศัพท์แปลว่า "เหนื่อย" หลังเดินทางมาถึงเมื่อคืน', note: "really tired = เหนื่อยมาก" },
+      { id: 'b3', num: 3, answer: 'to get', hint: 'ตามหลัง "we\'re going ___ some rest" (ไปพักผ่อน)', note: 'going to get some rest = จะไปพักผ่อน' },
+      { id: 'b4', num: 4, answer: 'going', hint: 'โครงสร้างบอกแผนอนาคต "we are ___ to enjoy"', note: 'be going to + V.1 = จะทำ...' },
+      { id: 'b5', num: 5, answer: 'shop', hint: 'กริยาช่อง 1 แปลว่า "ซื้อของ / ช็อปปิ้ง" ที่ห้าง Lafayette\'s', note: "going to shop = จะไปช็อปปิ้ง" },
+      { id: 'b6', num: 6, answer: 'wait', hint: 'สำนวน "can\'t ___!" แปลว่า ตื่นเต้นจนแทบรอไม่ไหว', note: "can't wait = รอไม่ไหวแล้ว" },
+      { id: 'b7', num: 7, answer: 'take', hint: 'กริยาแปลว่า "พาไป" (going to ___ us to EuroDisney)', note: 'take us to... = พาพวกเราไป...' },
+      { id: 'b8', num: 8, answer: 'photos', hint: 'คำนามพหูพจน์ ใช้คู่กับ "take lots of ___" (ถ่ายรูป)', note: 'take lots of photos = ถ่ายรูปเยอะๆ' },
+      { id: 'b9', num: 9, answer: 'weeks', hint: 'คำนามบอกระยะเวลา "See you in a few ___!"', note: 'in a few weeks = ในอีกไม่กี่สัปดาห์' }
+    ];
+    const MAX_SCORE = BLANKS.length * POINTS_PER_ITEM; // 18
+
+    const LETTER_PARAGRAPHS = [
+      [
+        'Hello! How are things with you? We ',
+        { id: 'b1' },
+        " in Paris last night and we're really ",
+        { id: 'b2' },
+        '.'
+      ],
+      [
+        "First of all, we're going ",
+        { id: 'b3' },
+        ' some rest, and then visit the Eiffel Tower. Next, we are ',
+        { id: 'b4' },
+        " to enjoy a boat ride on the Seine. My mum is going to ",
+        { id: 'b5' },
+        " at Lafayette's. She really can't ",
+        { id: 'b6' },
+        '! My dad is also going to ',
+        { id: 'b7' },
+        " us to EuroDisney. As for me, I'm going to take lots of ",
+        { id: 'b8' },
+        '.'
+      ],
+      [
+        "Anyway, that's all from me for now. See you in a few ",
+        { id: 'b9' },
+        '!'
+      ]
+    ];
+
+    /* Custom Dialog SVG Icons */
+    const DIALOG_ICONS = {
+      warn: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      danger: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
+      confirm: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>`
+    };
+
+    function showAppDialog({ variant = 'confirm', tag = '', title = '', mainMsg = '', subMsg = '', confirmText = 'OK', cancelText = '' }) {
+      return new Promise((resolve) => {
+        const dlg = document.getElementById('appDialog');
+        document.getElementById('dlgCard').className = `dialog-card v-${variant}`;
+        document.getElementById('dlgIconWrap').innerHTML = DIALOG_ICONS[variant] || DIALOG_ICONS.confirm;
+        document.getElementById('dlgTag').textContent = tag;
+        document.getElementById('dlgTitle').textContent = title;
+        document.getElementById('dlgMainMsg').textContent = mainMsg;
+        const subEl = document.getElementById('dlgSubMsg');
+        subEl.textContent = subMsg; subEl.style.display = subMsg ? 'block' : 'none';
+        const btnOk = document.getElementById('dlgConfirm');
+        const btnCancel = document.getElementById('dlgCancel');
+        btnOk.textContent = confirmText;
+        btnOk.className = `btn-3d lg ${variant === 'danger' ? 'crimson' : variant === 'warn' ? 'gold' : 'royal'}`;
+        btnCancel.style.display = cancelText ? 'inline-flex' : 'none';
+        if (cancelText) btnCancel.textContent = cancelText;
+        const close = (val) => {
+          dlg.classList.remove('open');
+          btnOk.onclick = null; btnCancel.onclick = null;
+          resolve(val);
+        };
+        btnOk.onclick = () => close(true);
+        btnCancel.onclick = () => close(false);
+        dlg.classList.add('open');
+        setTimeout(() => btnOk.focus(), 40);
+      });
+    }
+
+    /* =====================================================================
+       2. AUDIO PLAYER (paris.mp3 — CLEAN, NO SUBTITLES) & SFX
+       ===================================================================== */
+    const audioEl = document.getElementById('lessonAudio');
+    const seekSlider = document.getElementById('seekSlider');
+    const speeds = [0.75, 0.9, 1.0, 1.25];
+    let speedIdx = 2;
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+    }
+
+    function updatePlayBtn() {
+      const playing = !audioEl.paused && !audioEl.ended;
+      document.getElementById('btnPlayPause').textContent = playing ? '⏸ Pause' : '▶️ Play';
+    }
+
+    audioEl.addEventListener('loadedmetadata', () => {
+      seekSlider.max = String(audioEl.duration || 45);
+      document.getElementById('durTime').textContent = fmtTime(audioEl.duration || 0);
+    });
+    audioEl.addEventListener('timeupdate', () => {
+      seekSlider.value = String(audioEl.currentTime);
+      document.getElementById('curTime').textContent = fmtTime(audioEl.currentTime);
+    });
+    audioEl.addEventListener('play', updatePlayBtn);
+    audioEl.addEventListener('pause', updatePlayBtn);
+    audioEl.addEventListener('ended', updatePlayBtn);
+
+    seekSlider.addEventListener('input', () => {
+      audioEl.currentTime = parseFloat(seekSlider.value);
+      document.getElementById('curTime').textContent = fmtTime(audioEl.currentTime);
+    });
+
+    document.getElementById('btnPlayPause').addEventListener('click', () => {
+      if (audioEl.paused || audioEl.ended) {
+        audioEl.play().catch(() => {
+          showAppDialog({
+            variant: 'warn', tag: 'AUDIO FILE', title: 'paris.mp3 Not Found',
+            mainMsg: 'Place paris.mp3 in the same folder as this HTML file.',
+            confirmText: 'OK'
+          });
+        });
+      } else {
+        audioEl.pause();
+      }
+    });
+
+    document.getElementById('btnRewind').addEventListener('click', () => {
+      audioEl.currentTime = Math.max(0, audioEl.currentTime - 5);
+      document.getElementById('curTime').textContent = fmtTime(audioEl.currentTime);
+    });
+
+    document.getElementById('btnSpeed').addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      audioEl.playbackRate = speeds[speedIdx];
+      document.getElementById('btnSpeed').textContent = `${speeds[speedIdx]}x`;
+    });
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let sfxCtx = null;
+    function playTone(freq, dur, type = 'triangle', delay = 0, vol = 0.13) {
+      try {
+        if (!sfxCtx) sfxCtx = new AudioCtx();
+        if (sfxCtx.state === 'suspended') sfxCtx.resume();
+        const osc = sfxCtx.createOscillator();
+        const g = sfxCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, sfxCtx.currentTime + delay);
+        g.gain.setValueAtTime(vol, sfxCtx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + delay + dur);
+        osc.connect(g); g.connect(sfxCtx.destination);
+        osc.start(sfxCtx.currentTime + delay);
+        osc.stop(sfxCtx.currentTime + delay + dur);
+      } catch (_) {}
+    }
+    const playPlace = () => { playTone(520, 0.07, 'triangle', 0); playTone(680, 0.09, 'triangle', 0.05); };
+    const playPick = () => playTone(440, 0.06, 'sine', 0, 0.09);
+    const playRemove = () => playTone(320, 0.08, 'sine', 0, 0.09);
+    const playWarn = () => playTone(250, 0.15, 'sawtooth', 0, 0.08);
+    const playFanfare = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.2, 'triangle', i * 0.09));
+
+    function shuffle(arr) {
+      const c = [...arr];
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    /* =====================================================================
+       3. TAP-TO-FILL ENGINE & GRADING
+       ===================================================================== */
+    let currentStudent = null;
+    let isSubmittingScore = false;
+    let isAlertOpen = false;
+    let isChecked = false;
+    let lastCorrectCount = 0;
+
+    let bankOrder = [];
+    let placements = {}; // { b1: 'arrived', ... }
+    let selectedWord = null;
+    let selectedBlankId = null;
+    let hintedIds = new Set(); // Retained across Reset
+
+    const blankBtnMap = {};
+    const blankWrapMap = {};
+    const feedbackBar = document.getElementById('feedbackBar');
+    const hintBox = document.getElementById('hintBox');
+
+    function setFeedback(text, kind = '') {
+      feedbackBar.className = 'feedback-bar' + (kind ? ` ${kind}` : '');
+      feedbackBar.textContent = text;
+    }
+
+    function getUsedWords() {
+      return new Set(Object.values(placements).filter(Boolean));
+    }
+
+    function updateStatusUI() {
+      const filled = BLANKS.filter((b) => placements[b.id]).length;
+      const pen = hintedIds.size;
+      document.getElementById('filledPill').textContent = `Filled: ${filled} / ${BLANKS.length}`;
+      document.getElementById('livePenaltyPill').textContent = `Hint: -${pen}`;
+      document.getElementById('progressFill').style.width = `${(filled / BLANKS.length) * 100}%`;
+      if (isChecked) {
+        const net = Math.max(0, lastCorrectCount * POINTS_PER_ITEM - pen);
+        document.getElementById('liveScorePill').textContent = `Score: ${net} / ${MAX_SCORE}`;
+      } else {
+        document.getElementById('liveScorePill').textContent = `Score: — / ${MAX_SCORE}`;
+      }
+    }
+
+    function renderWordBank() {
+      const host = document.getElementById('wordBank');
+      host.innerHTML = '';
+      const used = getUsedWords();
+
+      bankOrder.forEach((word) => {
+        const isUsed = used.has(word);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'word-chip' + (isUsed ? ' used' : '') + (selectedWord === word ? ' selected' : '');
+        btn.textContent = word;
+        btn.disabled = isUsed || isChecked;
+
+        btn.addEventListener('click', () => {
+          if (isChecked || isUsed) return;
+          if (selectedBlankId) {
+            placeWordInBlank(word, selectedBlankId);
+            return;
+          }
+          if (selectedWord === word) {
+            selectedWord = null;
+            setFeedback('Tap a word, then tap a blank on the letter.');
+          } else {
+            selectedWord = word;
+            playPick();
+            setFeedback(`Selected "${word}" — now tap a blank on the letter.`, 'active');
+          }
+          renderWordBank();
+          refreshBlankStates();
+        });
+        host.appendChild(btn);
+      });
+    }
+
+    function placeWordInBlank(word, blankId) {
+      placements[blankId] = word;
+      selectedWord = null;
+      selectedBlankId = null;
+      playPlace();
+      renderWordBank();
+      refreshBlankStates();
+      updateStatusUI();
+
+      const filled = BLANKS.filter((b) => placements[b.id]).length;
+      if (filled === BLANKS.length) {
+        setFeedback('All 9 blanks filled! Click "Check Answers" when you are ready.', 'ok');
+      } else {
+        setFeedback('Nice! Keep listening and fill the remaining blanks.');
+      }
+    }
+
+    function refreshBlankStates() {
+      BLANKS.forEach((b) => {
+        const btn = blankBtnMap[b.id];
+        if (!btn) return;
+        const val = placements[b.id];
+        btn.classList.remove('targeted', 'filled', 'is-empty');
+        if (val) {
+          btn.classList.add('filled');
+          btn.innerHTML = `<span class="b-num">${b.num}</span><span>${val}</span>`;
+        } else {
+          btn.innerHTML = `<span class="b-num">${b.num}</span><span>______</span>`;
+        }
+        if (selectedBlankId === b.id && !isChecked) btn.classList.add('targeted');
+      });
+    }
+
+    function renderLetter() {
+      const host = document.getElementById('letterHost');
+      host.innerHTML = '';
+
+      LETTER_PARAGRAPHS.forEach((parts) => {
+        const p = document.createElement('div');
+        p.className = 'letter-para';
+
+        parts.forEach((part) => {
+          if (typeof part === 'string') {
+            p.appendChild(document.createTextNode(part));
+            return;
+          }
+          const b = BLANKS.find((x) => x.id === part.id);
+          const wrap = document.createElement('span');
+          wrap.className = 'blank-wrap';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'blank-slot';
+          btn.setAttribute('aria-label', `Blank ${b.num}`);
+          btn.addEventListener('click', () => handleBlankTap(b.id));
+
+          wrap.appendChild(btn);
+          p.appendChild(wrap);
+          blankBtnMap[b.id] = btn;
+          blankWrapMap[b.id] = wrap;
+        });
+
+        host.appendChild(p);
+      });
+      refreshBlankStates();
+    }
+
+    function handleBlankTap(blankId) {
+      if (isChecked || isAlertOpen) return;
+      blankBtnMap[blankId].classList.remove('is-hinted', 'is-empty');
+
+      // Case 1: A word is already selected -> drop it into this blank
+      if (selectedWord) {
+        placeWordInBlank(selectedWord, blankId);
+        return;
+      }
+
+      // Case 2: Blank already has a word -> remove it back to bank
+      if (placements[blankId]) {
+        const removed = placements[blankId];
+        delete placements[blankId];
+        selectedBlankId = null;
+        playRemove();
+        renderWordBank();
+        refreshBlankStates();
+        updateStatusUI();
+        setFeedback(`Returned "${removed}" to the word bank.`);
+        return;
+      }
+
+      // Case 3: Toggle targeting this empty blank
+      if (selectedBlankId === blankId) {
+        selectedBlankId = null;
+        setFeedback('Tap a word, then tap a blank on the letter.');
+      } else {
+        selectedBlankId = blankId;
+        playPick();
+        const b = BLANKS.find((x) => x.id === blankId);
+        setFeedback(`Blank #${b.num} selected — now tap a word from the word bank.`, 'active');
+      }
+      refreshBlankStates();
+    }
+
+    function resetActivity(keepPenalty = false) {
+      isChecked = false;
+      lastCorrectCount = 0;
+      placements = {};
+      selectedWord = null;
+      selectedBlankId = null;
+      if (!keepPenalty) {
+        hintedIds = new Set();
+        bankOrder = shuffle(BLANKS.map((b) => b.answer));
+      }
+
+      document.getElementById('scoreModal').classList.remove('open');
+      document.getElementById('reviewCard').classList.remove('show');
+      document.getElementById('btnCheck').style.display = 'inline-flex';
+      document.getElementById('btnPlayAgainMain').style.display = 'none';
+      document.getElementById('btnHint').disabled = false;
+      document.getElementById('btnReset').disabled = false;
+      hintBox.classList.remove('show');
+      hintBox.innerHTML = '';
+
+      renderLetter();
+      renderWordBank();
+      updateStatusUI();
+      setFeedback('Listen to the audio and fill all 9 blanks, then click Check Answers.');
+    }
+
+    /* Hint Button (-1 pt unique per blank) */
+    document.getElementById('btnHint').addEventListener('click', () => {
+      if (isChecked || isAlertOpen) return;
+      let target = BLANKS.find((b) => b.id === selectedBlankId && !placements[b.id]);
+      if (!target) target = BLANKS.find((b) => !placements[b.id]);
+      if (!target) target = BLANKS[0];
+
+      if (!hintedIds.has(target.id)) {
+        hintedIds.add(target.id);
+        updateStatusUI();
+      }
+      BLANKS.forEach((b) => blankBtnMap[b.id].classList.remove('is-hinted'));
+      blankBtnMap[target.id].classList.add('is-hinted');
+      selectedBlankId = target.id;
+      selectedWord = null;
+      renderWordBank();
+      refreshBlankStates();
+      playPick();
+      hintBox.innerHTML = `💡 <strong>Hint #${target.num}:</strong> ${target.hint}`;
+      hintBox.classList.add('show');
+    });
+
+    /* Reset Button (keeps hint penalty) */
+    document.getElementById('btnReset').addEventListener('click', async () => {
+      if (isChecked || isSubmittingScore || isAlertOpen) return;
+      if (Object.keys(placements).length === 0) { resetActivity(true); return; }
+      isAlertOpen = true;
+      const ok = await showAppDialog({
+        variant: 'danger', tag: 'RESET BLANKS', title: 'Reset Answers?',
+        mainMsg: 'Return all words to the word bank?',
+        subMsg: 'Your hint penalty will remain active.',
+        confirmText: 'Yes, Reset', cancelText: 'Cancel'
+      });
+      isAlertOpen = false;
+      if (ok) resetActivity(true);
+    });
+
+    /* Check Answers */
+    document.getElementById('btnCheck').addEventListener('click', async () => {
+      if (isChecked || isAlertOpen) return;
+      const missing = BLANKS.filter((b) => !placements[b.id]);
+      if (missing.length > 0) {
+        playWarn();
+        missing.forEach((b) => blankBtnMap[b.id].classList.add('is-empty'));
+        setFeedback(`Please fill all ${BLANKS.length} blanks first (${missing.length} left).`, 'warn');
+        blankBtnMap[missing[0].id].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      isChecked = true;
+      selectedWord = null;
+      selectedBlankId = null;
+      let correctCount = 0;
+      const revHost = document.getElementById('reviewList');
+      revHost.innerHTML = '';
+
+      BLANKS.forEach((b) => {
+        const chosen = placements[b.id];
+        const ok = chosen === b.answer;
+        const btn = blankBtnMap[b.id];
+        btn.disabled = true;
+        btn.classList.remove('targeted', 'filled', 'is-hinted', 'is-empty');
+
+        if (ok) {
+          correctCount++;
+          btn.classList.add('is-correct');
+        } else {
+          btn.classList.add('is-wrong');
+          const badge = document.createElement('span');
+          badge.className = 'ans-badge';
+          badge.textContent = `✓ ${b.answer}`;
+          blankWrapMap[b.id].appendChild(badge);
+        }
+
+        const item = document.createElement('div');
+        item.className = `rev-item ${ok ? 'ok' : 'bad'}`;
+        item.innerHTML = `
+          <div class="rev-top">${ok ? '✅' : '❌'} #${b.num}: <span style="color:#15803d;">${b.answer}</span> ${ok ? '' : `<span style="color:#991b1b; font-weight:500;">(you: ${chosen})</span>`}</div>
+          <div class="rev-note">${b.note}</div>
+        `;
+        revHost.appendChild(item);
+      });
+
+      lastCorrectCount = correctCount;
+      renderWordBank();
+      document.getElementById('btnCheck').style.display = 'none';
+      document.getElementById('btnPlayAgainMain').style.display = 'inline-flex';
+      document.getElementById('btnHint').disabled = true;
+      document.getElementById('btnReset').disabled = true;
+      document.getElementById('reviewCard').classList.add('show');
+      hintBox.classList.remove('show');
+
+      const pen = hintedIds.size;
+      const rawPts = correctCount * POINTS_PER_ITEM;
+      const netScore = Math.max(0, rawPts - pen);
+      updateStatusUI();
+      setFeedback(`Checked! ${correctCount}/9 correct • Final Score: ${netScore}/${MAX_SCORE}`, correctCount === BLANKS.length ? 'ok' : 'warn');
+
+      playFanfare();
+      await submitAndShowScore(correctCount, rawPts, pen, netScore);
+    });
+
+    /* Collapsible Script Toggle (Default CLOSED) */
+    document.getElementById('btnToggleScript').addEventListener('click', (e) => {
+      const body = document.getElementById('scriptBody');
+      const open = body.classList.toggle('open');
+      e.currentTarget.textContent = open ? '🙈 Hide Script' : '👁️ Show Script';
+      e.currentTarget.classList.toggle('on', open);
+      e.currentTarget.setAttribute('aria-expanded', String(open));
+    });
+
+    document.getElementById('btnToggleTh').addEventListener('click', (e) => {
+      const ps = document.getElementById('plainScript');
+      const showing = ps.classList.toggle('show-th');
+      e.currentTarget.textContent = showing ? 'Hide Thai' : 'Show Thai';
+      e.currentTarget.classList.toggle('on', showing);
+    });
+
+    document.getElementById('btnReview').addEventListener('click', () => {
+      document.getElementById('scoreModal').classList.remove('open');
+    });
+    document.getElementById('btnPlayAgain').addEventListener('click', () => resetActivity(false));
+    document.getElementById('btnPlayAgainMain').addEventListener('click', () => resetActivity(false));
+
+    /* =====================================================================
+       4. GOOGLE SHEETS SCORE SUBMISSION
+       ===================================================================== */
+    function resolveScriptEndpoint() {
+      try { if (typeof QUIZ_CONFIG !== 'undefined' && QUIZ_CONFIG) return QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.GAS_URL || QUIZ_CONFIG.WEB_APP_URL || QUIZ_CONFIG.API_URL || QUIZ_CONFIG.url || ''; } catch (_) {}
+      try { if (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) return GOOGLE_SCRIPT_URL; } catch (_) {}
+      try { if (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) return SCRIPT_URL; } catch (_) {}
+      try { if (typeof WEB_APP_URL !== 'undefined' && WEB_APP_URL) return WEB_APP_URL; } catch (_) {}
+      try { if (typeof API_URL !== 'undefined' && API_URL) return API_URL; } catch (_) {}
+      return (window.QUIZ_CONFIG && (window.QUIZ_CONFIG.SCRIPT_URL || window.QUIZ_CONFIG.GAS_URL || window.QUIZ_CONFIG.WEB_APP_URL || window.QUIZ_CONFIG.API_URL || window.QUIZ_CONFIG.url)) ||
+        window.GOOGLE_SCRIPT_URL || window.SCRIPT_URL || window.WEB_APP_URL || window.API_URL || '';
+    }
+
+    async function submitAndShowScore(correctCount, rawPts, pen, netScore) {
+      audioEl.pause();
+      document.getElementById('finalNetScore').textContent = netScore;
+      document.getElementById('resCorrectCount').textContent = correctCount;
+      document.getElementById('resRawPts').textContent = rawPts;
+      document.getElementById('resHintCount').textContent = pen;
+      document.getElementById('resHintPts').textContent = `-${pen}`;
+      document.getElementById('resFinalText').textContent = `${netScore} / ${MAX_SCORE}`;
+
+      const btnAgain = document.getElementById('btnPlayAgain');
+      btnAgain.disabled = true;
+
+      const status = document.getElementById('saveStatus');
+      status.className = 'save-status';
+      status.textContent = '⏳ Saving score to Google Sheets...';
+      document.getElementById('scoreModal').classList.add('open');
+
+      if (isSubmittingScore) return;
+      isSubmittingScore = true;
+
+      const payload = {
+        name: currentStudent ? currentStudent.name : 'Guest',
+        room: currentStudent ? currentStudent.room : '-',
+        studentId: currentStudent ? currentStudent.studentId : '00000',
+        lesson: LESSON_NAME,
+        score: netScore,
+        maxScore: MAX_SCORE
+      };
+
+      try {
+        if (typeof window.submitQuizScore === 'function') {
+          await window.submitQuizScore(payload);
+        } else {
+          const endpoint = resolveScriptEndpoint();
+          if (!endpoint) throw new Error('Endpoint not found in quiz-config.js');
+          await fetch(endpoint, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        }
+        status.className = 'save-status success';
+        status.textContent = '✅ Score saved successfully!';
+      } catch (err) {
+        console.error(err);
+        status.className = 'save-status error';
+        status.textContent = '⚠️ Could not save score. Please check connection.';
+      } finally {
+        isSubmittingScore = false;
+        btnAgain.disabled = false;
+      }
+    }
+
+    /* =====================================================================
+       5. ENGLISH-ONLY LOGIN & ACCOUNT SWITCHING
+       ===================================================================== */
+    const loginModal = document.getElementById('loginModal');
+    const loginForm = document.getElementById('loginForm');
+    const inputFullName = document.getElementById('inputFullName');
+    const inputRoom = document.getElementById('inputRoom');
+    const inputStudentId = document.getElementById('inputStudentId');
+    const loginError = document.getElementById('loginError');
+    const profileBar = document.getElementById('profileBar');
+
+    function formatThaiRoom(raw) {
+      const val = raw.trim().replace(/\s+/g, '');
+      if (!val) return '';
+      if (/^ม\.\d+\/\d+$/.test(val)) return val;
+      if (/^ม\d+\/\d+$/.test(val)) return 'ม.' + val.slice(1);
+      if (/^\d+\/\d+$/.test(val)) return 'ม.' + val;
+      return val;
+    }
+    inputRoom.addEventListener('blur', () => { if (inputRoom.value.trim()) inputRoom.value = formatThaiRoom(inputRoom.value); });
+
+    function renderProfileBar() {
+      if (!currentStudent) { profileBar.classList.remove('visible'); return; }
+      document.getElementById('studentAvatar').textContent = currentStudent.name.charAt(0).toUpperCase();
+      document.getElementById('displayStudentName').textContent = currentStudent.name;
+      document.getElementById('displayStudentInfo').textContent = `${currentStudent.room} • ID: ${currentStudent.studentId}`;
+      profileBar.classList.add('visible');
+    }
+
+    function openLoginModal() {
+      loginError.textContent = '';
+      loginModal.classList.add('open');
+      setTimeout(() => inputFullName.focus(), 100);
+    }
+
+    function loadSavedStudent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.studentId) {
+          currentStudent = saved; renderProfileBar(); return;
+        }
+      } catch (_) {}
+      openLoginModal();
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inputFullName.value.trim();
+      const room = formatThaiRoom(inputRoom.value);
+      const studentId = inputStudentId.value.trim();
+
+      if (!name) { loginError.textContent = 'Please enter your full name.'; inputFullName.focus(); return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room.'; inputRoom.focus(); return; }
+      if (!/^\d{5}$/.test(studentId)) { loginError.textContent = 'Please enter a valid 5-digit student ID.'; inputStudentId.focus(); return; }
+
+      inputRoom.value = room;
+      currentStudent = { name, room, studentId };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentStudent));
+      loginError.textContent = '';
+      loginModal.classList.remove('open');
+      renderProfileBar();
+    });
+
+    document.getElementById('btnSwitchAccount').addEventListener('click', async () => {
+      if (isAlertOpen) return;
+      isAlertOpen = true;
+      const ok = await showAppDialog({
+        variant: 'confirm', tag: 'ACCOUNT', title: 'Switch Account?',
+        mainMsg: 'Sign out current student?',
+        subMsg: 'Open Student Check-In for a new student.',
+        confirmText: 'Yes, Switch', cancelText: 'Cancel'
+      });
+      isAlertOpen = false;
+      if (ok) {
+        audioEl.pause();
+        localStorage.removeItem(STORAGE_KEY);
+        currentStudent = null;
+        isSubmittingScore = false;
+        profileBar.classList.remove('visible');
+        inputFullName.value = ''; inputRoom.value = ''; inputStudentId.value = '';
+        resetActivity(false);
+        openLoginModal();
+      }
+    });
+
+    /* Init */
+    resetActivity(false);
+    loadSavedStudent();
+  </script>
+</body>
+</html>
