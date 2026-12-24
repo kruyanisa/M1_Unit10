@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.1 Unit 10c: See you! – Reading</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+  <style>
+    :root {
+      --terra: #c2410c;
+      --terra-dark: #9a3412;
+      --crimson: #dc2626;
+      --crimson-dark: #991b1b;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --royal: #1d4ed8;
+      --royal-deep: #1e3a8a;
+      --paper: #fffdf5;
+      --paper-line: rgba(59, 130, 246, 0.14);
+      --ink: #1e293b;
+      --muted: #475569;
+      --border: #e2d9c8;
+      --green: #059669;
+      --green-dark: #047857;
+      --radius-lg: 22px;
+      --shadow-card: 0 14px 32px rgba(154, 52, 18, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      color: var(--ink);
+      background-color: #fff7ed;
+      background-image:
+        radial-gradient(circle at 8% 8%, rgba(245, 158, 11, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 92% 10%, rgba(194, 65, 12, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 96%, rgba(29, 78, 216, 0.1) 0%, transparent 45%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 56px;
+    }
+
+    /* Sticky Student Profile Bar */
+    .profile-bar {
+      position: sticky; top: 0; z-index: 60;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 253, 245, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(194, 65, 12, 0.18);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .profile-bar.visible { display: flex; }
+    .student-badge { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .student-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--terra), var(--gold));
+      color: #fff; display: grid; place-items: center;
+      font-family: 'Fredoka', sans-serif; font-weight: 700; flex-shrink: 0;
+    }
+    .student-meta { font-size: 0.85rem; line-height: 1.25; overflow: hidden; }
+    .student-meta strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .student-meta span { color: var(--muted); font-size: 0.78rem; }
+    .btn-switch {
+      border: none; background: #fee2e2; color: var(--crimson-dark);
+      font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+
+    .app-wrap { max-width: 860px; margin: 0 auto; padding: 18px 14px 32px; }
+
+    /* Hero */
+    .hero { text-align: center; margin-bottom: 16px; }
+    .unit-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--royal-deep); color: #fef08a;
+      font-family: 'Fredoka', sans-serif; font-size: 0.8rem;
+      letter-spacing: 0.5px; padding: 6px 16px; border-radius: 999px;
+      border: 2px solid var(--gold); margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      color: var(--terra-dark); line-height: 1.15; margin-bottom: 4px;
+    }
+    .hero h1 span { color: var(--royal); }
+    .hero p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Navigation Tabs */
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.9rem; font-weight: 600;
+      padding: 11px 10px; border-radius: 14px; border: 2px solid #fed7aa;
+      background: #fff; color: var(--terra-dark); cursor: pointer;
+      box-shadow: 0 4px 0 #fed7aa; transition: all 0.14s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--terra), var(--terra-dark));
+      border-color: #7c2d12; color: #fff;
+      box-shadow: 0 4px 0 #7c2d12;
+    }
+    .tab-btn:active { transform: translateY(2px); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards with Airmail Accent */
+    .card {
+      background: #fff; border-radius: var(--radius-lg); padding: 16px;
+      border: 2px solid #fed7aa; box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    /* Postcard Stage + Overlay Subtitles */
+    .stage-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 240px;
+      background: linear-gradient(155deg, #1e3a8a 0%, #7c2d12 100%);
+      border-radius: 18px; overflow: hidden; border: 3px solid var(--gold);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px 16px; margin-bottom: 12px;
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.35);
+    }
+    .stage-wrap.is-fullscreen {
+      position: fixed !important; inset: 0 !important; z-index: 9000 !important;
+      width: 100vw !important; height: 100vh !important; aspect-ratio: auto !important;
+      border-radius: 0 !important; border: none !important; margin: 0 !important;
+      padding: 20px 20px 28px !important;
+    }
+    .stage-wrap:fullscreen {
+      width: 100vw; height: 100vh; border-radius: 0; border: none; padding: 24px;
+      background: linear-gradient(155deg, #1e3a8a 0%, #7c2d12 100%);
+    }
+    .stage-photo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; z-index: 1; opacity: 0.92;
+      background: radial-gradient(circle at center, rgba(254, 243, 199, 0.14), rgba(15, 23, 42, 0.45));
+    }
+    .stage-fallback {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fef3c7; text-align: center; padding: 16px;
+      background:
+        radial-gradient(circle at 75% 22%, rgba(253, 224, 71, 0.35), transparent 36%),
+        linear-gradient(160deg, #1e3a8a 0%, #9a3412 100%);
+    }
+    .stage-scrim {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, transparent 40%, rgba(15, 23, 42, 0.65) 100%);
+    }
+    .stage-topbar { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .postcard-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px);
+      border: 1px solid rgba(254, 240, 138, 0.55);
+      color: #fef08a; font-family: 'Fredoka', sans-serif; font-size: 0.78rem;
+      padding: 4px 12px; border-radius: 999px;
+    }
+
+    /* Overlay Subtitle (Default ON) */
+    .sub-overlay {
+      position: relative; z-index: 5;
+      width: 100%; max-width: 96%; margin: auto auto 0;
+      background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(254, 240, 138, 0.5);
+      border-radius: 14px; padding: 10px 14px; text-align: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+    }
+    .sub-overlay.hidden { display: none; }
+    .sub-line {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      font-size: clamp(0.95rem, 2.8vw, 1.24rem); line-height: 1.5; color: #f8fafc; font-weight: 500;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 5px;
+    }
+    .stage-wrap.is-fullscreen .sub-line, .stage-wrap:fullscreen .sub-line {
+      font-size: clamp(1.18rem, 3.6vw, 1.85rem); line-height: 1.55;
+    }
+    .sub-word {
+      display: inline-block; padding: 1px 4px; border-radius: 6px;
+      cursor: pointer; transition: background-color 0.04s linear, color 0.04s linear;
+    }
+    .sub-word:hover { background: rgba(255, 255, 255, 0.16); }
+    .sub-word.is-vocab { border-bottom: 2px dotted #fde68a; }
+    .sub-word.active { background: #f59e0b; color: #1e293b; font-weight: 700; }
+    .sub-hint-mini { font-size: 0.69rem; color: #fed7aa; margin-top: 3px; opacity: 0.9; }
+
+    /* Fullscreen-Only Top-Right Controls */
+    .fs-controls {
+      display: none; position: fixed; top: 12px; right: 12px; z-index: 9500;
+      align-items: center; gap: 6px;
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(8px);
+      padding: 6px 8px; border-radius: 999px;
+      border: 1.5px solid rgba(254, 240, 138, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .stage-wrap.is-fullscreen .fs-controls, .stage-wrap:fullscreen .fs-controls { display: flex; }
+    .fs-btn {
+      border: none; background: rgba(255, 255, 255, 0.14); color: #fff;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .fs-btn.on { background: var(--gold); color: #451a03; }
+    .fs-btn.exit { background: var(--crimson); }
+
+    /* Audio Controls Strip */
+    .player-controls { display: flex; flex-direction: column; gap: 10px; }
+    .seek-row { display: flex; align-items: center; gap: 10px; }
+    .time-lbl { font-family: 'Fredoka', sans-serif; font-size: 0.82rem; color: var(--terra-dark); min-width: 40px; text-align: center; }
+    .seek-slider { flex: 1; accent-color: var(--terra); height: 7px; cursor: pointer; }
+    .btn-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .ctrl-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    /* 3D Buttons */
+    .btn-3d {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-weight: 600; font-size: 0.88rem;
+      padding: 9px 14px; border-radius: 12px; border: none; cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+    }
+    .btn-3d.terra { background: var(--terra); color: #fff; box-shadow: 0 4px 0 var(--terra-dark); }
+    .btn-3d.terra:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--terra-dark); }
+    .btn-3d.royal { background: var(--royal); color: #fff; box-shadow: 0 4px 0 var(--royal-deep); }
+    .btn-3d.royal:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--royal-deep); }
+    .btn-3d.gold { background: var(--gold); color: #451a03; box-shadow: 0 4px 0 var(--gold-dark); }
+    .btn-3d.gold:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--gold-dark); }
+    .btn-3d.ghost { background: #f8fafc; color: var(--ink); box-shadow: 0 4px 0 #cbd5e1; }
+    .btn-3d.ghost.on { background: var(--gold-soft); color: #92400e; box-shadow: 0 4px 0 var(--gold); }
+    .btn-3d.ghost:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .btn-3d:disabled { background: #cbd5e1 !important; color: #64748b !important; box-shadow: 0 3px 0 #94a3b8 !important; cursor: not-allowed; }
+
+    /* Letter Stationery Card (Default OPEN) */
+    .script-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .script-head h2 { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; color: var(--terra-dark); }
+    .letter-body-wrap { display: none; margin-top: 12px; }
+    .letter-body-wrap.open { display: block; animation: fadeIn 0.2s ease; }
+
+    .script-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .script-tip { font-size: 0.78rem; color: var(--muted); }
+
+    /* Airmail Letter Paper */
+    .letter-paper {
+      position: relative;
+      background-color: var(--paper);
+      background-image:
+        repeating-linear-gradient(135deg, #dc2626 0 12px, #ffffff 12px 20px, #1d4ed8 20px 32px, #ffffff 32px 40px),
+        repeating-linear-gradient(0deg, transparent, transparent 31px, var(--paper-line) 31px, var(--paper-line) 32px);
+      background-size: 100% 8px, 100% 32px;
+      background-position: top left, 0 28px;
+      background-repeat: no-repeat, repeat;
+      border: 1.5px solid #e7d8c3;
+      border-radius: 16px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 10px 24px rgba(124, 45, 18, 0.08);
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      font-size: 1.06rem;
+      line-height: 2rem;
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    /* Small Attached Madrid Photo (Polaroid Style) */
+    .attached-photo {
+      float: right;
+      width: 195px;
+      margin: 2px 0 12px 18px;
+      background: #ffffff;
+      padding: 8px 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #e2d9c8;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+      transform: rotate(2.4deg);
+      position: relative;
+    }
+    .attached-photo::before {
+      content: '';
+      position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+      width: 58px; height: 18px;
+      background: rgba(254, 240, 138, 0.78);
+      border: 1px solid rgba(180, 83, 9, 0.22);
+      border-radius: 3px;
+    }
+    .photo-frame {
+      width: 100%; aspect-ratio: 4 / 3;
+      background: #f1f5f9; border-radius: 6px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .photo-frame img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
+    .photo-fallback {
+      width: 100%; height: 100%; display: none;
+      flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, #dbeafe, #fef3c7);
+      color: var(--terra-dark); font-family: 'Fredoka', sans-serif; font-size: 0.78rem; text-align: center; padding: 6px;
+    }
+    .photo-caption {
+      text-align: center; font-family: 'Fredoka', sans-serif;
+      font-size: 0.76rem; color: var(--terra-dark); margin-top: 6px; line-height: 1.2;
+    }
+    @media (max-width: 540px) {
+      .letter-paper { padding: 24px 15px 20px; font-size: 0.98rem; line-height: 1.9rem; }
+      .attached-photo { float: none; width: min(210px, 78%); margin: 0 auto 14px; transform: rotate(1deg); }
+    }
+
+    .letter-salutation {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 1.15rem; font-weight: 600; color: var(--royal-deep);
+      margin-bottom: 6px;
+    }
+    .letter-para { margin-bottom: 14px; }
+    .letter-para:last-child { margin-bottom: 0; }
+    .letter-signoff { margin-top: 10px; font-weight: 600; color: var(--terra-dark); }
+
+    .script-word {
+      display: inline; padding: 1px 2px; border-radius: 5px;
+      cursor: pointer; transition: background-color 0.04s linear, color 0.04s linear;
+    }
+    .script-word:hover { background: rgba(245, 158, 11, 0.18); }
+    .script-word.is-vocab { border-bottom: 1.5px dotted var(--terra); color: var(--terra-dark); font-weight: 600; }
+    .script-word.active { background: #fde047; color: #0f172a; font-weight: 700; border-bottom-color: transparent; }
+
+    .para-th {
+      display: none; font-size: 0.88rem; line-height: 1.58; color: var(--muted);
+      margin-top: 4px; padding: 6px 10px;
+      background: rgba(254, 243, 199, 0.45);
+      border-left: 3px solid var(--gold); border-radius: 6px;
+    }
+    .letter-paper.show-th .para-th { display: block; }
+
+    /* Vocabulary Popover (Fullscreen-Safe) */
+    #vocab-popover {
+      display: none; position: fixed; z-index: 99999;
+      width: min(315px, calc(100vw - 24px));
+      background: var(--paper); border: 2px solid var(--terra);
+      border-radius: 16px; padding: 13px 14px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.34);
+      color: var(--ink);
+    }
+    #vocab-popover.open { display: block; animation: fadeIn 0.14s ease; }
+    .pop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .pop-term { font-family: 'Fredoka', sans-serif; font-size: 1.08rem; color: var(--terra-dark); line-height: 1.2; }
+    .pop-pos { font-size: 0.72rem; color: #92400e; background: var(--gold-soft); padding: 2px 7px; border-radius: 999px; font-weight: 600; }
+    .pop-close {
+      border: none; background: #fee2e2; color: var(--crimson-dark); width: 24px; height: 24px;
+      border-radius: 50%; cursor: pointer; font-weight: 700; flex-shrink: 0;
+    }
+    .pop-meaning { font-size: 0.94rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .pop-sent-box {
+      background: #fff7ed; border-left: 3px solid var(--terra);
+      border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; line-height: 1.45;
+    }
+    .pop-sent-en { color: var(--terra-dark); font-weight: 600; margin-bottom: 2px; }
+    .pop-sent-th { color: #334155; }
+
+    /* Quiz Section (7 Questions = 14 Points) */
+    .quiz-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-pill { font-family: 'Fredoka', sans-serif; font-size: 0.9rem; background: #ffedd5; color: var(--terra-dark); padding: 5px 13px; border-radius: 999px; }
+    .stat-pill { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: #dcfce7; color: var(--green-dark); }
+    .stat-pill.penalty { background: var(--gold-soft); color: var(--gold-dark); }
+    .btn-restart-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      background: #fee2e2; border: 1.5px solid #fca5a5; color: var(--crimson-dark);
+    }
+
+    .progress-track { width: 100%; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--terra), var(--gold), var(--royal)); transition: width 0.3s ease; }
+
+    .mini-ref-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 14px;
+      padding: 9px 12px; margin-bottom: 14px;
+    }
+
+    .quiz-prompt {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: clamp(1.12rem, 3.4vw, 1.38rem);
+      text-align: center; margin-bottom: 12px; color: var(--royal-deep);
+    }
+    .tools-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; }
+    .hint-box {
+      display: none; text-align: center; background: #fffbeb;
+      border: 2px dashed #fbbf24; border-radius: 14px;
+      padding: 10px 14px; margin-bottom: 14px;
+      color: #92400e; font-size: 0.9rem; line-height: 1.45;
+    }
+    .hint-box.show { display: block; animation: fadeIn 0.2s ease; }
+
+    .choices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .choices-grid.list-mode { grid-template-columns: 1fr; }
+    @media (max-width: 560px) { .choices-grid { grid-template-columns: 1fr; } }
+
+    .choice-btn {
+      font-family: 'Prompt', 'Sarabun', sans-serif; font-size: 0.98rem; font-weight: 600;
+      padding: 14px 16px; border-radius: 14px; border: 2px solid #cbd5e1;
+      background: #f8fafc; color: var(--ink); cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e1; transition: all 0.12s ease; text-align: center;
+    }
+    .choice-btn.list-choice { text-align: left; font-size: 0.92rem; font-weight: 500; line-height: 1.5; }
+    .choice-btn.list-choice ul { list-style: disc; padding-left: 18px; margin: 0; }
+    .choice-btn.list-choice li { margin-bottom: 2px; }
+    .choice-btn:hover:not(:disabled) { border-color: var(--terra); background: #fff7ed; }
+    .choice-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .choice-btn.correct { background: var(--green) !important; border-color: var(--green-dark) !important; color: #fff !important; box-shadow: 0 4px 0 var(--green-dark) !important; }
+    .choice-btn.wrong { background: var(--crimson) !important; border-color: var(--crimson-dark) !important; color: #fff !important; box-shadow: 0 4px 0 var(--crimson-dark) !important; }
+    .choice-btn:disabled { cursor: default; }
+
+    .feedback-msg { min-height: 26px; text-align: center; font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; }
+    .feedback-msg.ok { color: var(--green-dark); }
+    .feedback-msg.err { color: var(--crimson-dark); }
+
+    /* Vocab Tab */
+    .vocab-section-title {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.05rem;
+      color: var(--terra-dark); margin: 12px 0 8px; padding-bottom: 4px;
+      border-bottom: 2px solid #fed7aa;
+    }
+    .vocab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (max-width: 560px) { .vocab-grid { grid-template-columns: 1fr; } }
+    .vocab-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--paper); border: 1.5px solid #fed7aa; border-radius: 12px; padding: 9px 11px;
+    }
+    .vocab-item strong { display: block; font-size: 0.92rem; color: var(--terra-dark); }
+    .vocab-item span { font-size: 0.82rem; color: var(--muted); }
+    .btn-vspk {
+      border: none; background: #ffedd5; color: var(--terra-dark);
+      width: 34px; height: 34px; border-radius: 10px; cursor: pointer; flex-shrink: 0; font-size: 1rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 10000; background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    .modal-card {
+      width: 100%; max-width: 430px; background: #fff; border-radius: 22px;
+      padding: 26px 22px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.3);
+      border: 2px solid #fed7aa;
+    }
+    .modal-tag { display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.78rem; background: #ffedd5; color: var(--terra-dark); padding: 5px 12px; border-radius: 999px; margin-bottom: 8px; }
+    .modal-title { font-family: 'Fredoka', sans-serif; font-size: 1.55rem; color: var(--ink); margin-bottom: 6px; }
+    .modal-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input {
+      width: 100%; padding: 11px 14px; border-radius: 13px; border: 2px solid #cbd5e1;
+      font-family: 'Prompt', sans-serif; font-size: 0.95rem; outline: none;
+    }
+    .form-group input:focus { border-color: var(--terra); box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.14); }
+    .form-error { color: var(--crimson-dark); font-size: 0.84rem; font-weight: 500; min-height: 20px; margin-bottom: 10px; }
+
+    .score-circle {
+      width: 116px; height: 116px; margin: 8px auto 16px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--terra), var(--gold)); color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(194, 65, 12, 0.28);
+    }
+    .score-circle .big { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; line-height: 1; }
+    .score-circle .small { font-size: 0.82rem; opacity: 0.94; }
+
+    .breakdown-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem; }
+    .breakdown-row { display: flex; justify-content: space-between; padding: 4px 0; }
+    .breakdown-row.total { border-top: 1.5px dashed #cbd5e1; margin-top: 6px; padding-top: 8px; font-weight: 700; color: var(--terra-dark); font-size: 1rem; }
+
+    .save-status { text-align: center; font-size: 0.86rem; font-weight: 600; padding: 9px; border-radius: 11px; margin-bottom: 14px; background: var(--gold-soft); color: #92400e; }
+    .save-status.success { background: #dcfce7; color: #166534; }
+    .save-status.error { background: #fee2e2; color: #991b1b; }
+
+    @media (max-width: 520px) {
+      .tabs { gap: 5px; }
+      .tab-btn { font-size: 0.8rem; padding: 9px 6px; }
+      .stage-wrap { padding: 10px 10px 12px; }
+      .sub-overlay { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Student Profile Bar -->
+  <header id="profileBar" class="profile-bar">
+    <div class="student-badge">
+      <div id="studentAvatar" class="student-avatar">S</div>
+      <div class="student-meta">
+        <strong id="displayStudentName">Student Name</strong>
+        <span id="displayStudentInfo">Room • ID</span>
+      </div>
+    </div>
+    <button id="btnSwitchAccount" class="btn-switch" type="button">Switch Account</button>
+  </header>
+
+  <main class="app-wrap">
+    <section class="hero">
+      <div class="unit-pill">✉️ M.1 UNIT 10c • SEE YOU! (READING)</div>
+      <h1>A Letter from <span>Madrid</span></h1>
+      <p>Read and listen to Mary's holiday letter from Spain, tap underlined words to translate, then answer 7 questions!</p>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="read">✉️ Read &amp; Listen</button>
+      <button class="tab-btn" type="button" data-tab="quiz">📝 Quiz (7 Qs)</button>
+      <button class="tab-btn" type="button" data-tab="vocab">📘 Unit Vocab</button>
+    </nav>
+
+    <audio id="lessonAudio" preload="metadata" src="letter.mp3"></audio>
+
+    <!-- TAB 1: READ & LISTEN -->
+    <section id="tab-read" class="tab-panel active">
+      <div class="card">
+        <div id="audioStage" class="stage-wrap">
+          <img id="stageImg" class="stage-photo" src="madrid.jpg" alt="Madrid, Spain" />
+          <div id="stageFallback" class="stage-fallback" style="display:none;">
+            <div style="font-size:2.6rem; margin-bottom:6px;">🏛️🇪🇸</div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.35rem;">Greetings from Madrid!</div>
+            <div style="font-size:0.82rem; opacity:0.85;">Place madrid.jpg in this folder to show your Madrid photo</div>
+          </div>
+          <div class="stage-scrim"></div>
+
+          <!-- Fullscreen-Only Top-Right Controls -->
+          <div class="fs-controls" id="fsControls">
+            <button id="fsPrev" class="fs-btn" type="button" aria-label="Previous sentence">⏮️</button>
+            <button id="fsPlayPause" class="fs-btn" type="button">▶️ Play</button>
+            <button id="fsNext" class="fs-btn" type="button" aria-label="Next sentence">⏭️</button>
+            <button id="fsCC" class="fs-btn on" type="button" aria-pressed="true">CC: On</button>
+            <button id="fsExit" class="fs-btn exit" type="button">✕ Exit (Esc)</button>
+          </div>
+
+          <div class="stage-topbar">
+            <div class="postcard-badge">📮 Postcard from Madrid, Spain</div>
+          </div>
+
+          <!-- Overlay Subtitle (Default ON) -->
+          <div id="subtitleOverlay" class="sub-overlay">
+            <div id="subLine" class="sub-line"></div>
+            <div class="sub-hint-mini">Tap any word for Thai meaning &amp; full sentence</div>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <div class="seek-row">
+            <span id="curTime" class="time-lbl">0:00</span>
+            <input id="seekSlider" class="seek-slider" type="range" min="0" max="52" step="0.05" value="0" aria-label="Seek audio" />
+            <span id="durTime" class="time-lbl">0:51</span>
+          </div>
+          <div class="btn-row">
+            <div class="ctrl-group">
+              <button id="btnPlayPause" class="btn-3d terra" type="button">▶️ Play</button>
+              <button id="btnPrevSeg" class="btn-3d ghost" type="button" title="Previous sentence">⏮</button>
+              <button id="btnNextSeg" class="btn-3d ghost" type="button" title="Next sentence">⏭</button>
+              <button id="btnSpeed" class="btn-3d ghost" type="button">1.0x</button>
+            </div>
+            <div class="ctrl-group">
+              <button id="btnCC" class="btn-3d ghost on" type="button" aria-pressed="true">CC: On</button>
+              <button id="btnFullscreen" class="btn-3d gold" type="button">⛶ Fullscreen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Letter Stationery Paper (Default OPEN) -->
+      <div class="card">
+        <div class="script-head">
+          <h2>✉️ Mary's Letter</h2>
+          <div class="ctrl-group">
+            <button id="btnToggleLetter" class="btn-3d ghost on" type="button" aria-expanded="true">🙈 Hide Letter</button>
+            <button id="btnGoQuiz" class="btn-3d royal" type="button">Start Quiz →</button>
+          </div>
+        </div>
+
+        <div id="letterBodyWrap" class="letter-body-wrap open">
+          <div class="script-toolbar">
+            <span class="script-tip">Tap underlined words for Thai meaning • Tap other words to jump audio</span>
+            <button id="btnToggleAllTh" class="btn-3d ghost" type="button" style="padding:6px 12px; font-size:0.8rem;">Show Thai</button>
+          </div>
+
+          <article id="letterPaper" class="letter-paper">
+            <figure class="attached-photo">
+              <div class="photo-frame">
+                <img id="letterPhotoImg" src="madrid.jpg" alt="Madrid photo attached to Mary's letter" />
+                <div id="letterPhotoFallback" class="photo-fallback">
+                  <div style="font-size:1.7rem;">🏛️🇪🇸</div>
+                  <div>Madrid, Spain</div>
+                </div>
+              </div>
+              <figcaption class="photo-caption">Madrid, Spain 🇪🇸</figcaption>
+            </figure>
+
+            <div class="letter-salutation">Dear Sue,</div>
+            <div id="letterTextHost"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 7-QUESTION READING QUIZ (14 POINTS) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="mini-ref-bar">
+          <div class="ctrl-group">
+            <button id="qPlayPause" class="btn-3d terra" type="button" style="padding:7px 14px; font-size:0.84rem;">▶️ Play Audio</button>
+            <span id="qTimeDisp" class="time-lbl">0:00</span>
+          </div>
+          <button id="btnBackLetter" class="btn-3d ghost" type="button" style="padding:7px 12px; font-size:0.82rem;">✉️ View Letter</button>
+        </div>
+
+        <div class="quiz-topbar">
+          <span id="qCounter" class="q-pill">Question 1 / 7</span>
+          <div class="ctrl-group">
+            <span id="liveScorePill" class="stat-pill">Score: 0/14</span>
+            <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
+            <button id="btnRestartQuiz" class="btn-restart-pill" type="button">🔄 Restart</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <h2 id="quizPrompt" class="quiz-prompt"></h2>
+
+        <div class="tools-row">
+          <button id="btnHint" class="btn-3d gold" type="button">💡 Hint (-1 pt)</button>
+        </div>
+
+        <div id="hintBox" class="hint-box"></div>
+        <div id="choicesGrid" class="choices-grid"></div>
+        <div id="feedbackMsg" class="feedback-msg"></div>
+
+        <button id="btnNextQ" class="btn-3d royal" type="button" style="display:none; width:100%;">
+          Next Question →
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 3: UNIT VOCABULARY -->
+    <section id="tab-vocab" class="tab-panel">
+      <div class="card">
+        <div id="vocabContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Vocab Popover (Fullscreen-safe fixed position) -->
+  <div id="vocab-popover" role="dialog" aria-label="Vocabulary Meaning">
+    <div class="pop-head">
+      <div>
+        <div id="popTerm" class="pop-term"></div>
+        <span id="popPos" class="pop-pos"></span>
+      </div>
+      <button id="popClose" class="pop-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="popMeaning" class="pop-meaning"></div>
+    <div class="pop-sent-box">
+      <div id="popSentEn" class="pop-sent-en"></div>
+      <div id="popSentTh" class="pop-sent-th"></div>
+    </div>
+  </div>
+
+  <!-- ENGLISH-ONLY LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+    <div class="modal-card">
+      <span class="modal-tag">M.1 • UNIT 10c READING</span>
+      <h2 id="loginHeading" class="modal-title">Student Check-In</h2>
+      <p class="modal-sub">Enter your details to start the See you! reading lesson and save your score.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="inputFullName">Full Name</label>
+          <input id="inputFullName" type="text" placeholder="e.g. Somchai Jaidee" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="inputRoom">Class / Room</label>
+          <input id="inputRoom" type="text" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="inputStudentId">Student ID (5 digits)</label>
+          <input id="inputStudentId" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div id="loginError" class="form-error"></div>
+        <button type="submit" class="btn-3d terra" style="width:100%;">Start Lesson →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCORE MODAL -->
+  <div id="scoreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoreHeading">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag">READING COMPLETED</span>
+      <h2 id="scoreHeading" class="modal-title">¡Fantástico! 🇪🇸</h2>
+
+      <div class="score-circle">
+        <div id="finalNetScore" class="big">0</div>
+        <div class="small">out of 14</div>
+      </div>
+
+      <div class="breakdown-box">
+        <div class="breakdown-row">
+          <span>Correct (<span id="resCorrectCount">0</span>/7 × 2 pts)</span>
+          <strong id="resRawPts">0</strong>
+        </div>
+        <div class="breakdown-row" style="color:#b45309;">
+          <span>Hint Penalty (<span id="resHintCount">0</span> × -1 pt)</span>
+          <strong id="resHintPts">-0</strong>
+        </div>
+        <div class="breakdown-row total">
+          <span>Final Score</span>
+          <span id="resFinalText">0 / 14</span>
+        </div>
+      </div>
+
+      <div id="saveStatus" class="save-status">⏳ Saving score to Google Sheets...</div>
+
+      <button id="btnPlayAgain" class="btn-3d gold" type="button" style="width:100%;" disabled>Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CONFIG, EXACT LETTER.JSON TIMESTAMPS & CONTEXTUAL VOCABULARY
+       ===================================================================== */
+    const LESSON_NAME = 'ม.1 Unit 10 See you Reading';
+    const STORAGE_KEY = 'kruyanisa_student_profile';
+    const POINTS_PER_ITEM = 2;
+
+    // 14 segments directly from letter.json
+    const SEGMENTS = [
+      { p: 0, s: 0.651, e: 1.811, th: 'สวัสดี!', w: [['Hello!', 0.651, 1.811]] },
+      { p: 0, s: 2.432, e: 3.332, th: 'เป็นยังไงบ้าง?', w: [['How', 2.432, 2.552], ['are', 2.612, 2.692], ['things', 2.712, 2.912], ['with', 2.952, 3.092], ['you?', 3.132, 3.332]] },
+      { p: 0, s: 4.132, e: 8.293, th: 'พวกเราเพิ่งมาถึงกรุงมาดริด และตื่นเต้นมากที่ได้มาอยู่ที่นี่', w: [['We', 4.132, 4.312], ['just', 4.372, 4.592], ['got', 4.652, 4.832], ['to', 4.872, 4.972], ['Madrid', 4.992, 5.432], ['and', 5.672, 5.792], ['we', 5.872, 6.052], ['are', 6.193, 6.313], ['so', 6.533, 6.853], ['excited', 7.073, 7.653], ['to', 7.713, 7.793], ['be', 7.833, 7.993], ['here.', 8.053, 8.293]] },
+      { p: 0, s: 8.933, e: 12.914, th: 'เมืองนี้น่าทึ่งมาก และมีอะไรให้ดูและทำเยอะแยะไปหมดเลย', w: [['This', 8.933, 9.093], ['city', 9.173, 9.533], ['is', 9.633, 9.713], ['amazing', 9.853, 10.634], ['and', 10.954, 11.034], ['there', 11.074, 11.194], ['is', 11.254, 11.314], ['so', 11.434, 11.674], ['much', 11.734, 11.994], ['to', 12.074, 12.154], ['see', 12.234, 12.474], ['and', 12.574, 12.654], ['do.', 12.694, 12.914]] },
+
+      { p: 1, s: 13.974, e: 16.975, th: 'อย่างแรกเลย พวกเราจะไปเที่ยวชมสถานที่สำคัญกันเยอะมาก', w: [['To', 13.974, 14.094], ['start', 14.135, 14.395], ['with,', 14.435, 14.655], ["we're", 14.935, 15.195], ['going', 15.235, 15.435], ['to', 15.475, 15.555], ['do', 15.595, 15.735], ['lots', 15.915, 16.215], ['of', 16.335, 16.395], ['sightseeing.', 16.435, 16.975]] },
+      { p: 1, s: 17.475, e: 24.437, th: 'พวกเราจะไปชมพระราชวังหลวงปาลาซิโอ เรอัล, โรงอุปรากร, จัตุรัสปลาซา เด เอสปาญา และสวนพฤกษศาสตร์', w: [["We're", 17.475, 17.615], ['going', 17.635, 17.815], ['to', 17.855, 17.935], ['visit', 17.975, 18.256], ['the', 18.376, 18.536], ['Palacio', 18.616, 19.176], ['Real,', 19.236, 19.736], ['the', 20.176, 20.256], ['Opera', 20.416, 20.696], ['House,', 20.736, 21.136], ['the', 21.536, 21.656], ['Plaza', 21.696, 22.076], ['de', 22.116, 22.197], ['España', 22.277, 22.897], ['and', 23.217, 23.417], ['the', 23.437, 23.597], ['Botanic', 23.637, 24.017], ['Gardens.', 24.037, 24.437]] },
+      { p: 1, s: 25.257, e: 28.018, th: 'คุณพ่อยังจะพาพวกเราไปพิพิธภัณฑ์ปราโดด้วย', w: [['Dad', 25.257, 25.577], ['is', 25.697, 25.777], ['also', 25.917, 26.178], ['going', 26.238, 26.398], ['to', 26.438, 26.498], ['take', 26.518, 26.718], ['us', 26.798, 26.878], ['to', 26.958, 27.038], ['the', 27.078, 27.138], ['Prado', 27.198, 27.598], ['Museum.', 27.638, 28.018]] },
+      { p: 1, s: 28.903, e: 33.889, th: 'คุณแม่ตื่นเต้นมากที่จะได้ไปช็อปปิ้ง เพราะมีร้านค้าดีๆ อยู่เต็มไปหมด', w: [['Mum', 28.903, 29.183], ['is', 29.243, 29.324], ['really', 29.504, 29.824], ['excited', 29.904, 30.305], ['to', 30.345, 30.405], ['go', 30.445, 30.565], ['shopping', 30.625, 31.025], ['because', 31.266, 31.546], ['there', 31.566, 31.726], ['are', 31.786, 31.886], ['wonderful', 32.067, 32.667], ['shops', 32.727, 33.008], ['everywhere.', 33.328, 33.889]] },
+      { p: 1, s: 34.97, e: 39.095, th: 'สำหรับฉันแล้ว ฉันจะลองชิมอาหารท้องถิ่นให้ได้มากที่สุดเท่าที่จะทำได้', w: [['As', 34.97, 35.07], ['for', 35.11, 35.23], ['me,', 35.27, 35.43], ["I'm", 36.031, 36.171], ['going', 36.211, 36.432], ['to', 36.452, 36.512], ['try', 36.552, 36.832], ['as', 36.992, 37.072], ['many', 37.293, 37.613], ['local', 37.733, 38.033], ['dishes', 38.073, 38.394], ['as', 38.514, 38.594], ['possible.', 38.674, 39.095]] },
+      { p: 1, s: 39.915, e: 42.018, th: 'อาหารสเปนรสชาติอร่อยมาก!', w: [['Spanish', 39.915, 40.296], ['food', 40.336, 40.576], ['tastes', 40.636, 41.017], ['so', 41.337, 41.637], ['good.', 41.737, 42.018]] },
+      { p: 1, s: 42.819, e: 44.861, th: 'ฉันได้แต่หวังว่าเสื้อผ้าของฉันจะยังใส่ได้พอดีตอนเรากลับถึงบ้านนะ', w: [['I', 42.819, 42.859], ['just', 42.899, 43.039], ['hope', 43.079, 43.219], ['my', 43.239, 43.339], ['clothes', 43.399, 43.76], ['still', 43.78, 44.0], ['fit', 44.02, 44.18], ['when', 44.2, 44.3], ['we', 44.34, 44.42], ['get', 44.461, 44.581], ['home.', 44.641, 44.861]] },
+
+      { p: 2, s: 45.902, e: 47.744, th: 'เอาเป็นว่า เรื่องที่อยากเล่ามีเท่านี้ก่อนนะ', w: [['Anyway,', 45.902, 46.182], ["that's", 46.523, 46.763], ['all', 46.903, 47.023], ['from', 47.063, 47.204], ['me', 47.224, 47.344], ['for', 47.384, 47.504], ['now.', 47.544, 47.744]] },
+      { p: 2, s: 48.165, e: 49.006, th: 'เจอกันในอีกสองสัปดาห์นะ!', w: [['See', 48.165, 48.305], ['you', 48.345, 48.445], ['in', 48.485, 48.565], ['two', 48.605, 48.745], ['weeks.', 48.765, 49.006]] },
+
+      { p: 3, s: 49.907, e: 51.068, th: 'ด้วยรัก, แมรี', w: [['Love,', 49.907, 50.167], ['Mary.', 50.768, 51.068]] }
+    ];
+
+    /* Contextual Vocabulary for Popups (longest match checked first) */
+    const LETTER_VOCAB = [
+      { term: 'Botanic Gardens', pos: 'n.', th: 'สวนพฤกษศาสตร์ (สวนรวมพันธุ์ไม้ในมาดริด)' },
+      { term: 'Plaza de España', pos: 'n.', th: 'จัตุรัสปลาซา เด เอสปาญา (ลานสำคัญในมาดริด)' },
+      { term: 'Palacio Real', pos: 'n.', th: 'พระราชวังหลวงแห่งมาดริด' },
+      { term: 'Prado Museum', pos: 'n.', th: 'พิพิธภัณฑ์ปราโด (พิพิธภัณฑ์ศิลปะชื่อดังของสเปน)' },
+      { term: 'Opera House', pos: 'n.', th: 'โรงอุปรากร / โรงละครโอเปรา' },
+      { term: 'To start with', pos: 'phr.', th: 'อย่างแรกเลย / ก่อนอื่นใด (ความหมายเหมือน first of all)' },
+      { term: 'As for me', pos: 'phr.', th: 'สำหรับฉันแล้ว / ส่วนตัวฉัน' },
+      { term: 'local dishes', pos: 'n.', th: 'อาหารท้องถิ่น / เมนูพื้นเมือง' },
+      { term: 'in two weeks', pos: 'phr.', th: 'ในอีกสองสัปดาห์ข้างหน้า' },
+      { term: 'Madrid', pos: 'n.', th: 'กรุงมาดริด (เมืองหลวงของประเทศสเปน)' },
+      { term: 'sightseeing', pos: 'n.', th: 'การเที่ยวชมสถานที่สำคัญต่างๆ' },
+      { term: 'fit', pos: 'v.', th: 'ใส่ได้พอดี (ไม่คับเกินไปหลังกินอาหารอร่อยๆ)' },
+      { term: 'excited', pos: 'adj.', th: 'รู้สึกตื่นเต้น' },
+      { term: 'amazing', pos: 'adj.', th: 'น่าทึ่ง / ยอดเยี่ยมมาก' },
+      { term: 'wonderful', pos: 'adj.', th: 'วิเศษมาก / ยอดเยี่ยม' },
+      { term: 'Spanish', pos: 'adj.', th: 'ของประเทศสเปน' },
+      { term: 'tastes', pos: 'v.', th: 'มีรสชาติ' },
+      { term: 'possible', pos: 'adj.', th: 'เป็นไปได้ (as many ... as possible = ให้มากที่สุดเท่าที่จะทำได้)' },
+      { term: 'Anyway', pos: 'adv.', th: 'เอาเป็นว่า / ยังไงก็ตาม' }
+    ];
+
+    /* Official 7 Unit 10c Textbook Vocabulary Words */
+    const UNIT_10C_VOCAB = {
+      'Verbs (v.)': [
+        ['fit', 'ใส่ได้พอดี (เสื้อผ้าไม่คับหรือหลวมเกินไป)']
+      ],
+      'Nouns (n.)': [
+        ['Botanic Gardens', 'สวนพฤกษศาสตร์'],
+        ['ferry', 'เรือเฟอร์รี / เรือข้ามฟาก'],
+        ['Madrid', 'กรุงมาดริด (เมืองหลวงของสเปน)'],
+        ['Opera House', 'โรงอุปรากร / โรงละครโอเปรา']
+      ],
+      'Phrases (phr.)': [
+        ['as for me', 'สำหรับฉันแล้ว / ส่วนตัวฉัน'],
+        ['first of all', 'อย่างแรกเลย / ก่อนอื่นใด (ใช้แทน To start with ได้)']
+      ]
+    };
+
+    /* 7 Reading Questions (Ex. 1 + Ex. 2 = 14 pts) */
+    const QUIZ_ITEMS = [
+      {
+        id: 1,
+        prompt: '1. Look at the text. What is it?',
+        hint: 'ดูรูปแบบการขึ้นต้นด้วย "Dear Sue," และลงท้ายว่า "Love, Mary"',
+        answer: 'It is a letter.',
+        choices: ['It is a letter.', 'It is a newspaper article.', 'It is a restaurant menu.', 'It is a bus timetable.']
+      },
+      {
+        id: 2,
+        prompt: '2. Who is the writer?',
+        hint: 'ดูชื่อผู้ส่งที่ลงชื่อไว้ท้ายจดหมายหลังคำว่า "Love,"',
+        answer: 'Mary',
+        choices: ['Mary', 'Sue', "Mary's dad", "Mary's mum"]
+      },
+      {
+        id: 3,
+        prompt: '3. Who is going to read it?',
+        hint: 'ดูชื่อผู้รับที่อยู่บรรทัดแรกหลังคำว่า "Dear ..."',
+        answer: 'Sue',
+        choices: ['Sue', 'Mary', 'A tour guide', 'Her teacher']
+      },
+      {
+        id: 4,
+        prompt: "4. Where's Mary?",
+        hint: 'อ่านย่อหน้าแรก: "We just got to _____"',
+        answer: 'In Madrid.',
+        choices: ['In Madrid.', 'In London.', 'In Ireland.', 'In Paris.']
+      },
+      {
+        id: 5,
+        prompt: '5. How long is she going to stay there?',
+        hint: 'ดูประโยคท้ายจดหมาย: "See you in _____!"',
+        answer: 'Two weeks.',
+        choices: ['Two weeks.', 'Two days.', 'One week.', 'One month.']
+      },
+      {
+        id: 6,
+        prompt: '6. Who is she with?',
+        hint: 'ดูบุคคลที่ Mary พูดถึงในย่อหน้าที่ 2 (Dad และ Mum)',
+        answer: 'Her mother and father.',
+        choices: ['Her mother and father.', 'Her best friend Sue.', 'Her sister and brother.', 'Her school friends.']
+      },
+      {
+        id: 7,
+        isList: true,
+        prompt: '7. What are they going to do there?',
+        hint: 'เช็กกิจกรรมของทุกคนในย่อหน้าที่ 2: Sightseeing 4 แห่ง, พ่อพาไป Prado Museum, แม่ช็อปปิ้ง และ Mary ชิมอาหารสเปน',
+        answer: 'madrid_all',
+        choices: [
+          {
+            id: 'madrid_all',
+            items: [
+              'Do sightseeing: Palacio Real, Opera House, Plaza de España & Botanic Gardens',
+              'Visit the Prado Museum (with Dad)',
+              'Go shopping (Mum)',
+              'Try local Spanish dishes (Mary)'
+            ]
+          },
+          {
+            id: 'wrong_beach',
+            items: [
+              'Go skiing on steep hills',
+              'Take a ferry to Ireland (with Dad)',
+              'Camp on Golden Beach (Mum)',
+              'Go fishing by the sea (Mary)'
+            ]
+          },
+          {
+            id: 'wrong_hotel',
+            items: [
+              'Visit only the Prado Museum',
+              'Stay inside the hotel for two weeks',
+              'Cook Thai food every evening',
+              'Take a train home tomorrow'
+            ]
+          },
+          {
+            id: 'wrong_london',
+            items: [
+              'Do sightseeing in London: Big Ben & Tower Bridge',
+              'Visit Hamleys toy shop (with Dad)',
+              'Go swimming at the pool (Mum)',
+              'Buy postcards and souvenirs (Mary)'
+            ]
+          }
+        ]
+      }
+    ];
+    const MAX_SCORE = QUIZ_ITEMS.length * POINTS_PER_ITEM; // 14
+
+    /* Image Fallbacks if madrid.jpg is not uploaded yet */
+    const stageImg = document.getElementById('stageImg');
+    stageImg.addEventListener('error', () => {
+      stageImg.style.display = 'none';
+      document.getElementById('stageFallback').style.display = 'flex';
+    });
+    const letterPhotoImg = document.getElementById('letterPhotoImg');
+    letterPhotoImg.addEventListener('error', () => {
+      letterPhotoImg.style.display = 'none';
+      document.getElementById('letterPhotoFallback').style.display = 'flex';
+    });
+
+    /* Build Per-Word Vocab Map */
+    function cleanWord(s) {
+      return s.toLowerCase().replace(/[’`]/g, "'").replace(/^[^a-z0-9ñ]+|[^a-z0-9ñ']+$/g, '');
+    }
+    const SEG_VOCAB_MAP = SEGMENTS.map((seg) => {
+      const cleaned = seg.w.map((w) => cleanWord(w[0]));
+      const map = new Array(cleaned.length).fill(null);
+      LETTER_VOCAB.forEach((v) => {
+        const parts = v.term.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9ñ'\s-]/g, ' ').trim().split(/\s+/);
+        for (let i = 0; i <= cleaned.length - parts.length; i++) {
+          let ok = true;
+          for (let k = 0; k < parts.length; k++) {
+            if (cleaned[i + k] !== parts[k]) { ok = false; break; }
+          }
+          if (ok) {
+            for (let k = 0; k < parts.length; k++) {
+              if (!map[i + k]) map[i + k] = v;
+            }
+          }
+        }
+      });
+      return map;
+    });
+
+    /* =====================================================================
+       2. AUDIO PLAYER, 60FPS SYNC (CC + LETTER PAPER) & FULLSCREEN
+       ===================================================================== */
+    const audioEl = document.getElementById('lessonAudio');
+    const audioStage = document.getElementById('audioStage');
+    const subOverlay = document.getElementById('subtitleOverlay');
+    const subLine = document.getElementById('subLine');
+    const seekSlider = document.getElementById('seekSlider');
+    const letterBodyWrap = document.getElementById('letterBodyWrap');
+    const letterPaper = document.getElementById('letterPaper');
+    const popover = document.getElementById('vocab-popover');
+
+    let rafId = null;
+    let currentSegIdx = -1;
+    let currentWordIdx = -1;
+    let ccEnabled = true;      // Default ON
+    let letterOpen = true;     // Default ON
+    const speeds = [0.75, 0.9, 1.0, 1.25];
+    let speedIdx = 2;
+
+    const scriptWordEls = SEGMENTS.map(() => []);
+    let activeOverlayEl = null;
+    let activeScriptEl = null;
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderOverlaySegment(idx) {
+      const seg = SEGMENTS[idx];
+      if (!seg) return;
+      activeOverlayEl = null;
+      subLine.innerHTML = '';
+      seg.w.forEach((entry, wIdx) => {
+        const sp = document.createElement('span');
+        sp.className = 'sub-word' + (SEG_VOCAB_MAP[idx][wIdx] ? ' is-vocab' : '');
+        sp.textContent = entry[0];
+        sp.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          audioEl.pause();
+          showVocabPopover(ev, idx, wIdx);
+        });
+        subLine.appendChild(sp);
+      });
+    }
+
+    function applyWordHighlight(segIdx, wIdx) {
+      if (activeOverlayEl) activeOverlayEl.classList.remove('active');
+      const nextOverlay = wIdx >= 0 ? subLine.children[wIdx] : null;
+      if (nextOverlay) { nextOverlay.classList.add('active'); activeOverlayEl = nextOverlay; }
+      else activeOverlayEl = null;
+
+      if (activeScriptEl) activeScriptEl.classList.remove('active');
+      const nextScript = (wIdx >= 0 && scriptWordEls[segIdx]) ? scriptWordEls[segIdx][wIdx] : null;
+      if (nextScript) { nextScript.classList.add('active'); activeScriptEl = nextScript; }
+      else activeScriptEl = null;
+    }
+
+    function updateActiveSubtitle(t) {
+      let segIdx = -1;
+      for (let i = SEGMENTS.length - 1; i >= 0; i--) {
+        if (t >= SEGMENTS[i].s) { segIdx = i; break; }
+      }
+      if (segIdx === -1) segIdx = 0;
+
+      if (segIdx !== currentSegIdx) {
+        currentSegIdx = segIdx;
+        currentWordIdx = -1;
+        renderOverlaySegment(segIdx);
+      }
+
+      const words = SEGMENTS[segIdx].w;
+      let wordIdx = -1;
+      for (let j = words.length - 1; j >= 0; j--) {
+        if (t >= words[j][1]) { wordIdx = j; break; }
+      }
+      if (wordIdx !== currentWordIdx) {
+        currentWordIdx = wordIdx;
+        applyWordHighlight(segIdx, wordIdx);
+      }
+    }
+
+    function syncLoop() {
+      if (audioEl.paused || audioEl.ended) { rafId = null; return; }
+      const t = audioEl.currentTime + 0.04; // +40ms lead offset
+      updateActiveSubtitle(t);
+      seekSlider.value = String(audioEl.currentTime);
+      const tf = fmtTime(audioEl.currentTime);
+      document.getElementById('curTime').textContent = tf;
+      document.getElementById('qTimeDisp').textContent = tf;
+      rafId = requestAnimationFrame(syncLoop);
+    }
+
+    function updatePlayButtons() {
+      const playing = !audioEl.paused && !audioEl.ended;
+      document.getElementById('btnPlayPause').textContent = playing ? '⏸ Pause' : '▶️ Play';
+      document.getElementById('fsPlayPause').textContent = playing ? '⏸ Pause' : '▶️ Play';
+      document.getElementById('qPlayPause').textContent = playing ? '⏸ Pause' : '▶️ Play Audio';
+    }
+
+    function togglePlay() {
+      if (audioEl.paused || audioEl.ended) {
+        audioEl.play().catch(() => {
+          Swal.fire({ icon: 'info', title: 'Audio File Missing', text: 'Please place letter.mp3 in the same folder as this HTML file.', confirmButtonColor: '#c2410c' });
+        });
+      } else {
+        audioEl.pause();
+      }
+    }
+
+    function jumpToSegment(idx) {
+      const clamped = Math.max(0, Math.min(SEGMENTS.length - 1, idx));
+      audioEl.currentTime = SEGMENTS[clamped].s;
+      updateActiveSubtitle(SEGMENTS[clamped].s + 0.04);
+      seekSlider.value = String(audioEl.currentTime);
+      const tf = fmtTime(audioEl.currentTime);
+      document.getElementById('curTime').textContent = tf;
+      document.getElementById('qTimeDisp').textContent = tf;
+      closePopover();
+    }
+
+    function toggleCC() {
+      ccEnabled = !ccEnabled;
+      subOverlay.classList.toggle('hidden', !ccEnabled);
+      const lbl = ccEnabled ? 'CC: On' : 'CC: Off';
+      const btnCC = document.getElementById('btnCC');
+      const fsCC = document.getElementById('fsCC');
+      btnCC.textContent = lbl; btnCC.classList.toggle('on', ccEnabled); btnCC.setAttribute('aria-pressed', String(ccEnabled));
+      fsCC.textContent = lbl; fsCC.classList.toggle('on', ccEnabled); fsCC.setAttribute('aria-pressed', String(ccEnabled));
+      if (!ccEnabled) closePopover();
+    }
+
+    function toggleLetter() {
+      letterOpen = !letterOpen;
+      letterBodyWrap.classList.toggle('open', letterOpen);
+      const btn = document.getElementById('btnToggleLetter');
+      btn.textContent = letterOpen ? '🙈 Hide Letter' : '👁️ Show Letter';
+      btn.classList.toggle('on', letterOpen);
+      btn.setAttribute('aria-expanded', String(letterOpen));
+      if (!letterOpen) closePopover();
+    }
+
+    audioEl.addEventListener('loadedmetadata', () => {
+      seekSlider.max = String(audioEl.duration || 52);
+      document.getElementById('durTime').textContent = fmtTime(audioEl.duration || 52);
+    });
+    audioEl.addEventListener('play', () => {
+      updatePlayButtons();
+      closePopover();
+      if (!rafId) rafId = requestAnimationFrame(syncLoop);
+    });
+    audioEl.addEventListener('pause', () => {
+      updatePlayButtons();
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    });
+    audioEl.addEventListener('ended', () => {
+      updatePlayButtons();
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    });
+
+    seekSlider.addEventListener('input', () => {
+      const v = parseFloat(seekSlider.value);
+      audioEl.currentTime = v;
+      updateActiveSubtitle(v + 0.04);
+      const tf = fmtTime(v);
+      document.getElementById('curTime').textContent = tf;
+      document.getElementById('qTimeDisp').textContent = tf;
+    });
+
+    document.getElementById('btnPlayPause').addEventListener('click', togglePlay);
+    document.getElementById('fsPlayPause').addEventListener('click', togglePlay);
+    document.getElementById('qPlayPause').addEventListener('click', togglePlay);
+    document.getElementById('btnPrevSeg').addEventListener('click', () => jumpToSegment(Math.max(0, currentSegIdx - 1)));
+    document.getElementById('btnNextSeg').addEventListener('click', () => jumpToSegment(Math.min(SEGMENTS.length - 1, currentSegIdx + 1)));
+    document.getElementById('fsPrev').addEventListener('click', () => jumpToSegment(Math.max(0, currentSegIdx - 1)));
+    document.getElementById('fsNext').addEventListener('click', () => jumpToSegment(Math.min(SEGMENTS.length - 1, currentSegIdx + 1)));
+    document.getElementById('btnSpeed').addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      audioEl.playbackRate = speeds[speedIdx];
+      document.getElementById('btnSpeed').textContent = `${speeds[speedIdx]}x`;
+    });
+    document.getElementById('btnCC').addEventListener('click', toggleCC);
+    document.getElementById('fsCC').addEventListener('click', toggleCC);
+    document.getElementById('btnToggleLetter').addEventListener('click', toggleLetter);
+
+    /* Fullscreen with CSS pseudo-fullscreen fallback */
+    function isInFullscreen() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement || audioStage.classList.contains('is-fullscreen'));
+    }
+    function enterFullscreen() {
+      if (audioStage.requestFullscreen) {
+        audioStage.requestFullscreen().catch(() => audioStage.classList.add('is-fullscreen'));
+      } else if (audioStage.webkitRequestFullscreen) {
+        audioStage.webkitRequestFullscreen();
+      } else {
+        audioStage.classList.add('is-fullscreen');
+      }
+    }
+    function exitFullscreen() {
+      audioStage.classList.remove('is-fullscreen');
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+      closePopover();
+    }
+    document.getElementById('btnFullscreen').addEventListener('click', () => isInFullscreen() ? exitFullscreen() : enterFullscreen());
+    document.getElementById('fsExit').addEventListener('click', exitFullscreen);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isInFullscreen()) exitFullscreen(); });
+
+    /* Vocab Popover (Fullscreen-Safe Fixed Positioning) */
+    function closePopover() { popover.classList.remove('open'); }
+    document.getElementById('popClose').addEventListener('click', closePopover);
+    document.addEventListener('click', (e) => {
+      if (popover.classList.contains('open') && !popover.contains(e.target) && !e.target.classList.contains('sub-word') && !e.target.classList.contains('is-vocab')) {
+        closePopover();
+      }
+    });
+
+    function showVocabPopover(ev, segIdx, wordIdx) {
+      const seg = SEGMENTS[segIdx];
+      const v = SEG_VOCAB_MAP[segIdx][wordIdx];
+      const rawWord = seg.w[wordIdx][0];
+      const host = document.fullscreenElement || document.webkitFullscreenElement || document.body;
+      if (popover.parentElement !== host) host.appendChild(popover);
+
+      document.getElementById('popTerm').textContent = v ? v.term : rawWord.replace(/[.,!?]+$/, '');
+      document.getElementById('popPos').textContent = v ? v.pos : 'sentence';
+      document.getElementById('popMeaning').textContent = v ? v.th : 'ดูความหมายรวมของประโยคนี้ด้านล่างได้เลย';
+      document.getElementById('popSentEn').textContent = seg.w.map((x) => x[0]).join(' ');
+      document.getElementById('popSentTh').textContent = seg.th;
+
+      popover.classList.add('open');
+      const pw = popover.offsetWidth || 295;
+      const ph = popover.offsetHeight || 150;
+      const cx = ev.clientX || (window.innerWidth / 2);
+      const cy = ev.clientY || (window.innerHeight / 2);
+      const left = Math.max(12, Math.min(window.innerWidth - pw - 12, cx - pw / 2));
+      const top = (cy - ph - 16 >= 12) ? (cy - ph - 16) : Math.min(window.innerHeight - ph - 12, cy + 16);
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+    }
+
+    /* Render Letter Paragraphs on Stationery Paper */
+    function renderLetterText() {
+      const host = document.getElementById('letterTextHost');
+      host.innerHTML = '';
+      const grouped = [[], [], [], []];
+      SEGMENTS.forEach((seg, idx) => grouped[seg.p].push(idx));
+
+      grouped.forEach((segIndices, pIdx) => {
+        const block = document.createElement('div');
+        block.className = pIdx === 3 ? 'letter-para letter-signoff' : 'letter-para';
+
+        const thParts = [];
+        segIndices.forEach((segIdx) => {
+          const seg = SEGMENTS[segIdx];
+          thParts.push(seg.th);
+          seg.w.forEach((entry, wIdx) => {
+            const sp = document.createElement('span');
+            const isVocab = !!SEG_VOCAB_MAP[segIdx][wIdx];
+            sp.className = 'script-word' + (isVocab ? ' is-vocab' : '');
+            sp.textContent = entry[0];
+            sp.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              if (isVocab) {
+                audioEl.pause();
+                showVocabPopover(ev, segIdx, wIdx);
+              } else {
+                closePopover();
+                audioEl.currentTime = entry[1];
+                updateActiveSubtitle(entry[1] + 0.04);
+                seekSlider.value = String(audioEl.currentTime);
+                const tf = fmtTime(audioEl.currentTime);
+                document.getElementById('curTime').textContent = tf;
+                document.getElementById('qTimeDisp').textContent = tf;
+                audioEl.play().catch(() => {});
+              }
+            });
+            scriptWordEls[segIdx].push(sp);
+            block.appendChild(sp);
+            if (pIdx === 3 && wIdx === 0) block.appendChild(document.createElement('br'));
+            else block.appendChild(document.createTextNode(' '));
+          });
+        });
+
+        const th = document.createElement('div');
+        th.className = 'para-th';
+        th.textContent = thParts.join(' ');
+        block.appendChild(th);
+        host.appendChild(block);
+      });
+    }
+
+    document.getElementById('btnToggleAllTh').addEventListener('click', (e) => {
+      const showing = letterPaper.classList.toggle('show-th');
+      e.currentTarget.textContent = showing ? 'Hide Thai' : 'Show Thai';
+      e.currentTarget.classList.toggle('on', showing);
+    });
+
+    /* Render Vocab Tab */
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderVocabTab() {
+      const box = document.getElementById('vocabContainer');
+      const addSection = (title, rows) => {
+        const h = document.createElement('h3');
+        h.className = 'vocab-section-title';
+        h.textContent = title;
+        box.appendChild(h);
+        const grid = document.createElement('div');
+        grid.className = 'vocab-grid';
+        rows.forEach(([en, th]) => {
+          const item = document.createElement('div');
+          item.className = 'vocab-item';
+          item.innerHTML = `<div><strong>${en}</strong><span>${th}</span></div>`;
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'btn-vspk'; btn.textContent = '🔊';
+          btn.addEventListener('click', () => speakWord(en.replace(/\s*\([^)]*\)$/, '')));
+          item.appendChild(btn);
+          grid.appendChild(item);
+        });
+        box.appendChild(grid);
+      };
+
+      Object.entries(UNIT_10C_VOCAB).forEach(([cat, items]) => addSection(`📘 Unit 10c: ${cat}`, items));
+      addSection('✉️ Key Words & Places in the Letter', LETTER_VOCAB.map((v) => [`${v.term} (${v.pos})`, v.th]));
+    }
+
+    /* Tabs */
+    function switchTab(name) {
+      closePopover();
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${name}`));
+    }
+    document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('btnGoQuiz').addEventListener('click', () => switchTab('quiz'));
+    document.getElementById('btnBackLetter').addEventListener('click', () => switchTab('read'));
+
+    /* =====================================================================
+       3. 7-QUESTION READING QUIZ (14 PTS, UNIQUE -1 PT HINT)
+       ===================================================================== */
+    let currentStudent = null;
+    let isSubmittingScore = false;
+    let qIdx = 0;
+    let correctCount = 0;
+    let answeredCurrent = false;
+    let hintedIds = new Set();
+    let autoNextTimer = null;
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let sfxCtx = null;
+    function playTone(freq, dur, type = 'triangle', delay = 0, vol = 0.14) {
+      try {
+        if (!sfxCtx) sfxCtx = new AudioCtx();
+        if (sfxCtx.state === 'suspended') sfxCtx.resume();
+        const osc = sfxCtx.createOscillator();
+        const g = sfxCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, sfxCtx.currentTime + delay);
+        g.gain.setValueAtTime(vol, sfxCtx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + delay + dur);
+        osc.connect(g); g.connect(sfxCtx.destination);
+        osc.start(sfxCtx.currentTime + delay);
+        osc.stop(sfxCtx.currentTime + delay + dur);
+      } catch (_) {}
+    }
+    const playCorrect = () => { playTone(523.25, 0.12, 'triangle', 0); playTone(659.25, 0.14, 'triangle', 0.09); playTone(783.99, 0.22, 'triangle', 0.18); };
+    const playWrong = () => { playTone(260, 0.16, 'sawtooth', 0, 0.1); playTone(200, 0.22, 'sawtooth', 0.13, 0.1); };
+    const playFanfare = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.2, 'triangle', i * 0.09));
+
+    function shuffle(arr) {
+      const c = [...arr];
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    function updateStatsUI() {
+      const raw = correctCount * POINTS_PER_ITEM;
+      const pen = hintedIds.size;
+      const net = Math.max(0, raw - pen);
+      document.getElementById('liveScorePill').textContent = `Score: ${net}/${MAX_SCORE}`;
+      document.getElementById('livePenaltyPill').textContent = `Hint: -${pen}`;
+    }
+
+    function startQuiz() {
+      clearTimeout(autoNextTimer);
+      qIdx = 0;
+      correctCount = 0;
+      hintedIds = new Set();
+      document.getElementById('scoreModal').classList.remove('open');
+      updateStatsUI();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearTimeout(autoNextTimer);
+      answeredCurrent = false;
+      const item = QUIZ_ITEMS[qIdx];
+
+      document.getElementById('qCounter').textContent = `Question ${qIdx + 1} / ${QUIZ_ITEMS.length}`;
+      document.getElementById('progressFill').style.width = `${(qIdx / QUIZ_ITEMS.length) * 100}%`;
+      document.getElementById('quizPrompt').textContent = item.prompt;
+
+      const hintBox = document.getElementById('hintBox');
+      hintBox.classList.remove('show'); hintBox.innerHTML = '';
+      document.getElementById('btnHint').disabled = false;
+
+      const fb = document.getElementById('feedbackMsg');
+      fb.className = 'feedback-msg'; fb.textContent = '';
+
+      const btnNext = document.getElementById('btnNextQ');
+      btnNext.style.display = 'none';
+      btnNext.textContent = qIdx === QUIZ_ITEMS.length - 1 ? 'Finish & Submit Score 🏆' : 'Next Question →';
+
+      const grid = document.getElementById('choicesGrid');
+      grid.innerHTML = '';
+      grid.classList.toggle('list-mode', !!item.isList);
+
+      shuffle(item.choices).forEach((choice) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'choice-btn' + (item.isList ? ' list-choice' : '');
+
+        if (item.isList) {
+          const ul = document.createElement('ul');
+          choice.items.forEach((line) => {
+            const li = document.createElement('li');
+            li.textContent = line;
+            ul.appendChild(li);
+          });
+          b.appendChild(ul);
+          b.dataset.correct = choice.id === item.answer ? '1' : '0';
+          b.addEventListener('click', () => handleAnswer(b, choice.id === item.answer, item));
+        } else {
+          b.textContent = choice;
+          b.dataset.correct = choice === item.answer ? '1' : '0';
+          b.addEventListener('click', () => handleAnswer(b, choice === item.answer, item));
+        }
+        grid.appendChild(b);
+      });
+    }
+
+    function handleAnswer(btn, isOk, item) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      document.querySelectorAll('#choicesGrid .choice-btn').forEach((b) => (b.disabled = true));
+      document.getElementById('btnHint').disabled = true;
+      document.getElementById('progressFill').style.width = `${((qIdx + 1) / QUIZ_ITEMS.length) * 100}%`;
+
+      const fb = document.getElementById('feedbackMsg');
+      if (isOk) {
+        correctCount++;
+        btn.classList.add('correct');
+        fb.className = 'feedback-msg ok';
+        fb.textContent = item.isList ? '✅ Correct! All Madrid plans matched! (+2 pts)' : `✅ Correct! ${item.answer} (+2 pts)`;
+        playCorrect();
+        updateStatsUI();
+        autoNextTimer = setTimeout(goNextQ, 950);
+      } else {
+        btn.classList.add('wrong');
+        document.querySelectorAll('#choicesGrid .choice-btn').forEach((b) => {
+          if (b.dataset.correct === '1') b.classList.add('correct');
+        });
+        fb.className = 'feedback-msg err';
+        fb.textContent = item.isList ? '❌ Check the highlighted green plan above!' : `❌ Answer: ${item.answer}`;
+        playWrong();
+        updateStatsUI();
+        document.getElementById('btnNextQ').style.display = 'inline-flex';
+      }
+    }
+
+    function goNextQ() {
+      if (qIdx < QUIZ_ITEMS.length - 1) { qIdx++; renderQuestion(); }
+      else finishQuiz();
+    }
+
+    document.getElementById('btnHint').addEventListener('click', () => {
+      if (answeredCurrent) return;
+      const item = QUIZ_ITEMS[qIdx];
+      if (!hintedIds.has(item.id)) {
+        hintedIds.add(item.id);
+        updateStatsUI();
+      }
+      const box = document.getElementById('hintBox');
+      box.innerHTML = `💡 <strong>Hint:</strong> ${item.hint}`;
+      box.classList.add('show');
+    });
+
+    document.getElementById('btnNextQ').addEventListener('click', goNextQ);
+    document.getElementById('btnRestartQuiz').addEventListener('click', async () => {
+      if (isSubmittingScore) return;
+      if (qIdx === 0 && !answeredCurrent && hintedIds.size === 0) { startQuiz(); return; }
+      const r = await Swal.fire({
+        title: 'Restart Quiz?',
+        text: 'Clear your progress and start again from Question 1?',
+        icon: 'question', showCancelButton: true,
+        confirmButtonColor: '#dc2626', cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Restart', cancelButtonText: 'Cancel'
+      });
+      if (r.isConfirmed) startQuiz();
+    });
+
+    /* =====================================================================
+       4. GOOGLE SHEETS SCORE SUBMISSION
+       ===================================================================== */
+    function resolveScriptEndpoint() {
+      try { if (typeof QUIZ_CONFIG !== 'undefined' && QUIZ_CONFIG) return QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.GAS_URL || QUIZ_CONFIG.WEB_APP_URL || QUIZ_CONFIG.API_URL || QUIZ_CONFIG.url || ''; } catch (_) {}
+      try { if (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) return GOOGLE_SCRIPT_URL; } catch (_) {}
+      try { if (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) return SCRIPT_URL; } catch (_) {}
+      try { if (typeof WEB_APP_URL !== 'undefined' && WEB_APP_URL) return WEB_APP_URL; } catch (_) {}
+      try { if (typeof API_URL !== 'undefined' && API_URL) return API_URL; } catch (_) {}
+      return (window.QUIZ_CONFIG && (window.QUIZ_CONFIG.SCRIPT_URL || window.QUIZ_CONFIG.GAS_URL || window.QUIZ_CONFIG.WEB_APP_URL || window.QUIZ_CONFIG.API_URL || window.QUIZ_CONFIG.url)) ||
+        window.GOOGLE_SCRIPT_URL || window.SCRIPT_URL || window.WEB_APP_URL || window.API_URL || '';
+    }
+
+    async function finishQuiz() {
+      audioEl.pause();
+      playFanfare();
+      const rawPts = correctCount * POINTS_PER_ITEM;
+      const pen = hintedIds.size;
+      const netScore = Math.max(0, rawPts - pen);
+
+      document.getElementById('finalNetScore').textContent = netScore;
+      document.getElementById('resCorrectCount').textContent = correctCount;
+      document.getElementById('resRawPts').textContent = rawPts;
+      document.getElementById('resHintCount').textContent = pen;
+      document.getElementById('resHintPts').textContent = `-${pen}`;
+      document.getElementById('resFinalText').textContent = `${netScore} / ${MAX_SCORE}`;
+      document.getElementById('btnPlayAgain').disabled = true;
+
+      const status = document.getElementById('saveStatus');
+      status.className = 'save-status';
+      status.textContent = '⏳ Saving score to Google Sheets...';
+      document.getElementById('scoreModal').classList.add('open');
+
+      if (isSubmittingScore) return;
+      isSubmittingScore = true;
+      const payload = {
+        name: currentStudent ? currentStudent.name : 'Guest',
+        room: currentStudent ? currentStudent.room : '-',
+        studentId: currentStudent ? currentStudent.studentId : '00000',
+        lesson: LESSON_NAME,
+        score: netScore,
+        maxScore: MAX_SCORE
+      };
+
+      try {
+        if (typeof window.submitQuizScore === 'function') {
+          await window.submitQuizScore(payload);
+        } else {
+          const endpoint = resolveScriptEndpoint();
+          if (!endpoint) throw new Error('Endpoint not found in quiz-config.js');
+          await fetch(endpoint, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        }
+        status.className = 'save-status success';
+        status.textContent = '✅ Score saved successfully!';
+      } catch (err) {
+        console.error(err);
+        status.className = 'save-status error';
+        status.textContent = '⚠️ Could not save score. Please check connection.';
+      } finally {
+        isSubmittingScore = false;
+        document.getElementById('btnPlayAgain').disabled = false;
+      }
+    }
+
+    document.getElementById('btnPlayAgain').addEventListener('click', startQuiz);
+
+    /* =====================================================================
+       5. ENGLISH-ONLY LOGIN & ACCOUNT SWITCHING
+       ===================================================================== */
+    const loginModal = document.getElementById('loginModal');
+    const loginForm = document.getElementById('loginForm');
+    const inputFullName = document.getElementById('inputFullName');
+    const inputRoom = document.getElementById('inputRoom');
+    const inputStudentId = document.getElementById('inputStudentId');
+    const loginError = document.getElementById('loginError');
+    const profileBar = document.getElementById('profileBar');
+
+    function formatThaiRoom(raw) {
+      const val = raw.trim().replace(/\s+/g, '');
+      if (!val) return '';
+      if (/^ม\.\d+\/\d+$/.test(val)) return val;
+      if (/^ม\d+\/\d+$/.test(val)) return 'ม.' + val.slice(1);
+      if (/^\d+\/\d+$/.test(val)) return 'ม.' + val;
+      return val;
+    }
+    inputRoom.addEventListener('blur', () => { if (inputRoom.value.trim()) inputRoom.value = formatThaiRoom(inputRoom.value); });
+
+    function renderProfileBar() {
+      if (!currentStudent) { profileBar.classList.remove('visible'); return; }
+      document.getElementById('studentAvatar').textContent = currentStudent.name.charAt(0).toUpperCase();
+      document.getElementById('displayStudentName').textContent = currentStudent.name;
+      document.getElementById('displayStudentInfo').textContent = `${currentStudent.room} • ID: ${currentStudent.studentId}`;
+      profileBar.classList.add('visible');
+    }
+
+    function openLoginModal() {
+      loginError.textContent = '';
+      loginModal.classList.add('open');
+      setTimeout(() => inputFullName.focus(), 100);
+    }
+
+    function loadSavedStudent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.studentId) {
+          currentStudent = saved; renderProfileBar(); return;
+        }
+      } catch (_) {}
+      openLoginModal();
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inputFullName.value.trim();
+      const room = formatThaiRoom(inputRoom.value);
+      const studentId = inputStudentId.value.trim();
+
+      if (!name) { loginError.textContent = 'Please enter your full name.'; inputFullName.focus(); return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room.'; inputRoom.focus(); return; }
+      if (!/^\d{5}$/.test(studentId)) { loginError.textContent = 'Please enter a valid 5-digit student ID.'; inputStudentId.focus(); return; }
+
+      inputRoom.value = room;
+      currentStudent = { name, room, studentId };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentStudent));
+      loginError.textContent = '';
+      loginModal.classList.remove('open');
+      renderProfileBar();
+    });
+
+    document.getElementById('btnSwitchAccount').addEventListener('click', async () => {
+      const r = await Swal.fire({
+        title: 'Switch Account?',
+        text: 'Sign out current student and open check-in for a new student?',
+        icon: 'question', showCancelButton: true,
+        confirmButtonColor: '#c2410c', cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Switch', cancelButtonText: 'Cancel'
+      });
+      if (r.isConfirmed) {
+        clearTimeout(autoNextTimer);
+        audioEl.pause();
+        localStorage.removeItem(STORAGE_KEY);
+        currentStudent = null;
+        isSubmittingScore = false;
+        profileBar.classList.remove('visible');
+        inputFullName.value = ''; inputRoom.value = ''; inputStudentId.value = '';
+        startQuiz();
+        openLoginModal();
+      }
+    });
+
+    /* Init */
+    renderOverlaySegment(0);
+    renderLetterText();
+    renderVocabTab();
+    startQuiz();
+    loadSavedStudent();
+  </script>
+</body>
+</html>
