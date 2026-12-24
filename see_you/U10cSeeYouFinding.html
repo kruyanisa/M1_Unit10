@@ -167,6 +167,16 @@
     }
     .stat-pill.score { background: #dcfce7; color: var(--pen-c-text); }
     .stat-pill.penalty { background: var(--gold-soft); color: var(--gold-dark); }
+    .stat-pill.lives { background: #ffe4e6; color: #9f1239; border: 1px solid #fecdd3; }
+    .stat-pill.lives.warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .stat-pill.lives.danger {
+      background: #dc2626; color: #ffffff; border-color: #991b1b;
+      animation: dangerPulse 0.9s ease-in-out infinite;
+    }
+    @keyframes dangerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
 
     .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .progress-fill {
@@ -193,12 +203,13 @@
     .feedback-bar {
       min-height: 28px; display: flex; align-items: center; justify-content: center;
       text-align: center; font-size: 0.88rem; font-weight: 600;
-      border-radius: 10px; padding: 4px 10px; transition: all 0.2s ease;
+      border-radius: 10px; padding: 5px 10px; transition: all 0.2s ease;
     }
     .feedback-bar.ok-c { background: #dcfce7; color: var(--pen-c-text); }
     .feedback-bar.ok-e { background: #dbeafe; color: var(--pen-e-text); }
     .feedback-bar.nudge { background: #fef3c7; color: #92400e; }
     .feedback-bar.miss { background: #fee2e2; color: var(--crimson-dark); }
+    .feedback-bar.final { background: #dc2626; color: #ffffff; }
 
     .hint-box {
       display: none;
@@ -292,7 +303,7 @@
     .letter-para:last-child { margin-bottom: 0; }
     .letter-signoff { margin-top: 10px; font-weight: 600; color: var(--terra-dark); }
 
-    /* Natural Phrase Chunks (single-tap selection, uniform hover for zero spoilers) */
+    /* Natural Phrase Chunks */
     .chunk {
       display: inline;
       padding: 2px 3px;
@@ -318,7 +329,7 @@
       font-weight: 600;
       border-bottom: 2.5px solid var(--pen-e);
     }
-    /* Chunk belonging to BOTH a contraction & everyday sentence ("that's all from me") */
+    /* Overlapping chunk: contraction + everyday sentence */
     .chunk.hl-c.hl-e {
       background: var(--pen-e-bg);
       color: var(--pen-c-text);
@@ -441,7 +452,7 @@
     <section class="hero">
       <div class="unit-pill">🔍 M.1 UNIT 10c • SEE YOU! (FINDING)</div>
       <h1>Find <span>Informal Language</span></h1>
-      <p>Pick a highlighter pen and tap the matching phrases on Mary's letter to find <strong>4 contractions</strong> and <strong>4 everyday phrases</strong>!</p>
+      <p>Pick a highlighter pen and find <strong>4 contractions</strong> and <strong>4 everyday phrases</strong>. Don't guess — <strong>4 wrong taps reset the letter!</strong></p>
     </section>
 
     <!-- Compact Learning-to-Learn Guide -->
@@ -467,6 +478,7 @@
         <div class="pill-group">
           <span id="liveScorePill" class="stat-pill score">Score: 0 / 16</span>
           <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
+          <span id="livesPill" class="stat-pill lives" aria-live="polite">❤️❤️❤️ 0/3</span>
         </div>
         <div class="pill-group">
           <button id="btnHint" class="btn-3d gold" type="button">💡 Hint (-1 pt)</button>
@@ -478,7 +490,7 @@
         <div id="progressFill" class="progress-fill"></div>
       </div>
 
-      <div id="feedbackBar" class="feedback-bar">Tap any phrase on the letter using the selected highlighter pen.</div>
+      <div id="feedbackBar" class="feedback-bar">Tap any phrase carefully — 3 mistakes allowed, 4th starts over.</div>
       <div id="hintBox" class="hint-box"></div>
     </section>
 
@@ -575,20 +587,19 @@
 
   <script>
     /* =====================================================================
-       1. CONFIG, 8 TARGETS & NATURAL 3-4 WORD CHUNKED LETTER DATA
+       1. CONFIG, 8 TARGETS, MISTAKE LIMIT & 3-4 WORD CHUNKED LETTER DATA
        ===================================================================== */
     const LESSON_NAME = 'ม.1 Unit 10 See you Finding';
     const STORAGE_KEY = 'kruyanisa_student_profile';
     const POINTS_PER_ITEM = 2;
+    const MAX_MISTAKES = 3; // 3 wrong taps trigger final warning; 4th wrong tap resets
 
     const TARGETS = {
-      // 4 Contraction phrases (Green — one tap highlights full phrase)
       c1: { id: 'c1', type: 'c', p: 1, label: "we're going to do", note: "we're = we are (ย่อหน้า 2)", hint: 'ย่อหน้า 2 ประโยคแรก — มีคำย่อของ "we are" นำหน้า going to do' },
       c2: { id: 'c2', type: 'c', p: 1, label: "We're going to", note: "We're = We are (ย่อหน้า 2)", hint: 'ย่อหน้า 2 ประโยคที่ 2 — คำย่อของ "We are" หน้าคำว่า visit' },
       c3: { id: 'c3', type: 'c', p: 1, label: "I'm going to", note: "I'm = I am (ย่อหน้า 2)", hint: 'ย่อหน้า 2 หลังคำว่า "As for me," — คำย่อของ "I am"' },
       c4: { id: 'c4', type: 'c', p: 2, label: "that's all from me", note: "that's = that is (ย่อหน้า 3)", hint: 'ย่อหน้า 3 ประโยคแรก — มีคำย่อของ "that is"' },
 
-      // 4 Everyday Language sentences (Blue — tapping any chunk selects whole sentence)
       e1: { id: 'e1', type: 'e', p: 0, label: 'Hello! How are things with you?', note: 'คำทักทายถามไถ่แบบเป็นกันเอง', hint: 'ย่อหน้า 1 — ประโยคทักทายตอนต้นจดหมาย' },
       e2: { id: 'e2', type: 'e', p: 0, label: 'This city is amazing and there is so much to see and do.', note: 'สำนวนชมเมืองแบบภาษาพูด', hint: 'ย่อหน้า 1 ประโยคสุดท้าย — บอกว่าเมืองนี้สุดยอดและมีอะไรให้ทำเยอะมาก' },
       e3: { id: 'e3', type: 'e', p: 2, label: "Anyway, that's all from me for now.", note: 'สำนวนปิดเรื่องเล่าแบบสบายๆ', hint: 'ย่อหน้า 3 ประโยคแรก — บอกว่า "เอาเป็นว่าเรื่องที่เล่ามีเท่านี้ก่อนนะ"' },
@@ -600,9 +611,7 @@
     const ALL_IDS = [...C_IDS, ...E_IDS];
     const MAX_SCORE = ALL_IDS.length * POINTS_PER_ITEM; // 16
 
-    // Grouped into ~3-4 word chunks (with realistic distractors) so chunk length gives zero spoilers
     const PARAGRAPHS = [
-      // Paragraph 0
       [
         { t: 'Hello! How are things', e: 'e1' },
         { t: 'with you?', e: 'e1' },
@@ -613,7 +622,6 @@
         { t: 'and there is so much', e: 'e2' },
         { t: 'to see and do.', e: 'e2' }
       ],
-      // Paragraph 1
       [
         { t: 'To start with,' },
         { t: "we're going to do", c: 'c1' },
@@ -640,7 +648,6 @@
         { t: 'my clothes still fit' },
         { t: 'when we get home.' }
       ],
-      // Paragraph 2
       [
         { t: 'Anyway,', e: 'e3' },
         { t: "that's all from me", c: 'c4', e: 'e3' },
@@ -677,7 +684,9 @@
       } catch (_) {}
     }
     const playFound = () => { playTone(523.25, 0.11, 'triangle', 0); playTone(659.25, 0.15, 'triangle', 0.08); };
-    const playWrong = () => playTone(230, 0.15, 'sawtooth', 0, 0.08);
+    const playWrong = () => playTone(230, 0.15, 'sawtooth', 0, 0.09);
+    const playWarn = () => { playTone(330, 0.12, 'sawtooth', 0, 0.1); playTone(260, 0.2, 'sawtooth', 0.14, 0.1); };
+    const playResetSfx = () => { playTone(280, 0.14, 'sawtooth', 0, 0.11); playTone(210, 0.16, 'sawtooth', 0.14, 0.11); playTone(150, 0.28, 'sawtooth', 0.28, 0.11); };
     const playNudge = () => playTone(380, 0.1, 'sine', 0, 0.09);
     const playFanfare = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', i * 0.09));
 
@@ -691,15 +700,17 @@
     }
 
     /* =====================================================================
-       3. FINDING GAME STATE & RENDERING
+       3. FINDING GAME STATE, 3+1 MISTAKE SYSTEM & RENDERING
        ===================================================================== */
     let currentStudent = null;
     let isSubmittingScore = false;
     let activePen = 'c';
     let foundIds = new Set();
-    let hintedIds = new Set();
+    let hintedIds = new Set(); // Retained across auto-reset & manual Restart
+    let mistakes = 0;
     let activeHintTargetId = null;
     let finished = false;
+    let isAlertOpen = false;
     let finishTimer = null;
 
     const chunkEls = [];
@@ -708,6 +719,7 @@
     const letterPaper = document.getElementById('letterPaper');
     const feedbackBar = document.getElementById('feedbackBar');
     const hintBox = document.getElementById('hintBox');
+    const livesPill = document.getElementById('livesPill');
 
     function setFeedback(text, kind = '') {
       feedbackBar.className = 'feedback-bar' + (kind ? ` ${kind}` : '');
@@ -730,6 +742,17 @@
       paraEls.forEach((p) => p.classList.remove('hint-para'));
     }
 
+    function updateLivesUI() {
+      if (mistakes < MAX_MISTAKES) {
+        const hearts = '❤️'.repeat(MAX_MISTAKES - mistakes) + '🤍'.repeat(mistakes);
+        livesPill.textContent = `${hearts} ${mistakes}/${MAX_MISTAKES}`;
+        livesPill.className = 'stat-pill lives' + (mistakes === 2 ? ' warn' : '');
+      } else {
+        livesPill.textContent = `⚠️ 1 Left! (${MAX_MISTAKES}/${MAX_MISTAKES})`;
+        livesPill.className = 'stat-pill lives danger';
+      }
+    }
+
     function updateStatsUI() {
       const cDone = C_IDS.filter((id) => foundIds.has(id)).length;
       const eDone = E_IDS.filter((id) => foundIds.has(id)).length;
@@ -743,6 +766,7 @@
       document.getElementById('liveScorePill').textContent = `Score: ${net} / ${MAX_SCORE}`;
       document.getElementById('livePenaltyPill').textContent = `Hint: -${pen}`;
       document.getElementById('progressFill').style.width = `${(totalDone / ALL_IDS.length) * 100}%`;
+      updateLivesUI();
     }
 
     function renderChecklist() {
@@ -790,15 +814,61 @@
     }
 
     function flashWrong(el) {
-      playWrong();
       el.classList.remove('wrong-flash');
       void el.offsetWidth;
       el.classList.add('wrong-flash');
       setTimeout(() => el.classList.remove('wrong-flash'), 440);
     }
 
+    /* Handles wrong taps: 1-2 warn gently, 3 shows Last Chance alert, 4 resets letter */
+    async function registerMistake(el, reason) {
+      mistakes++;
+      flashWrong(el);
+      updateLivesUI();
+
+      // 4th mistake -> reset letter (keep accumulated hint penalty)
+      if (mistakes > MAX_MISTAKES) {
+        playResetSfx();
+        isAlertOpen = true;
+        await Swal.fire({
+          icon: 'error',
+          title: 'Starting Over! 🔄',
+          html: 'You tapped wrong <strong>4 times</strong>.<br>ระบบเริ่มหาใหม่ทั้งหมด — อ่านให้ดีก่อนแตะนะครับ',
+          confirmButtonColor: '#dc2626',
+          confirmButtonText: 'Try Again',
+          allowOutsideClick: false
+        });
+        isAlertOpen = false;
+        resetGame(true);
+        setFeedback('Started over! Read carefully before tapping each phrase.', 'nudge');
+        return;
+      }
+
+      // 3rd mistake -> explicit Last Chance warning
+      if (mistakes === MAX_MISTAKES) {
+        playWarn();
+        setFeedback('⚠️ Last chance! 1 more wrong tap will start over (เหลืออีก 1 ครั้งระบบจะเริ่มใหม่)', 'final');
+        isAlertOpen = true;
+        await Swal.fire({
+          icon: 'warning',
+          title: 'Last Chance! ⚠️',
+          html: `${reason}<br><br><strong>คุณเหลือเพียง 1 ครั้ง!</strong><br>หากกดผิดอีกครั้ง ระบบจะล้างคำตอบและเริ่มหาใหม่ทั้งหมด`,
+          confirmButtonColor: '#f59e0b',
+          confirmButtonText: 'OK, Got It',
+          allowOutsideClick: false
+        });
+        isAlertOpen = false;
+        return;
+      }
+
+      // 1st or 2nd mistake
+      playWrong();
+      const leftBeforeReset = (MAX_MISTAKES + 1) - mistakes;
+      setFeedback(`${reason} (Wrong ${mistakes}/${MAX_MISTAKES} • ${leftBeforeReset} left before reset)`, 'miss');
+    }
+
     function handleChunkTap(el, chunk) {
-      if (finished) return;
+      if (finished || isAlertOpen) return;
 
       if (activePen === 'c') {
         if (chunk.c) {
@@ -818,11 +888,9 @@
           setFeedback(`✅ Contraction found: "${TARGETS[chunk.c].label}" (+2 pts)`, 'ok-c');
           afterFoundCheck('c');
         } else if (chunk.e && !foundIds.has(chunk.e)) {
-          playNudge();
-          setFeedback('That looks like everyday language! Switch to the 🔵 Blue pen.', 'nudge');
+          registerMistake(el, 'Wrong pen! Switch to the 🔵 Blue pen for everyday phrases.');
         } else {
-          flashWrong(el);
-          setFeedback(chunk.missC || "Not a contraction — look for short forms with an apostrophe (').", 'miss');
+          registerMistake(el, chunk.missC || "Not a contraction — look for short forms with an apostrophe (').");
         }
       } else {
         if (chunk.e) {
@@ -842,11 +910,9 @@
           setFeedback('✅ Everyday language found! (+2 pts)', 'ok-e');
           afterFoundCheck('e');
         } else if (chunk.c && !foundIds.has(chunk.c)) {
-          playNudge();
-          setFeedback("That's a contraction phrase! Switch to the 🟢 Green pen.", 'nudge');
+          registerMistake(el, "Wrong pen! Switch to the 🟢 Green pen for contractions.");
         } else {
-          flashWrong(el);
-          setFeedback('Not an everyday chat expression — try greetings, exclamations, or closing lines.', 'miss');
+          registerMistake(el, 'Not an everyday chat expression — try greetings, exclamations, or closing lines.');
         }
       }
     }
@@ -901,10 +967,11 @@
       });
     }
 
-    function resetGame() {
+    function resetGame(keepPenalty = false) {
       clearTimeout(finishTimer);
       foundIds = new Set();
-      hintedIds = new Set();
+      if (!keepPenalty) hintedIds = new Set();
+      mistakes = 0;
       activeHintTargetId = null;
       finished = false;
       document.getElementById('btnHint').disabled = false;
@@ -915,11 +982,11 @@
       setPen('c');
       updateStatsUI();
       renderChecklist();
-      setFeedback('Tap any phrase on the letter using the selected highlighter pen.');
+      setFeedback('Tap any phrase carefully — 3 mistakes allowed, 4th starts over.');
     }
 
     document.getElementById('btnHint').addEventListener('click', () => {
-      if (finished) return;
+      if (finished || isAlertOpen) return;
       let pool = activePen === 'c' ? C_IDS : E_IDS;
       let targetId = pool.find((id) => !foundIds.has(id));
       if (!targetId) {
@@ -942,20 +1009,22 @@
       hintBox.classList.add('show');
     });
 
-    document.getElementById('btnPenC').addEventListener('click', () => setPen('c'));
-    document.getElementById('btnPenE').addEventListener('click', () => setPen('e'));
+    document.getElementById('btnPenC').addEventListener('click', () => { if (!isAlertOpen) setPen('c'); });
+    document.getElementById('btnPenE').addEventListener('click', () => { if (!isAlertOpen) setPen('e'); });
 
     document.getElementById('btnRestart').addEventListener('click', async () => {
-      if (isSubmittingScore) return;
-      if (foundIds.size === 0 && hintedIds.size === 0) { resetGame(); return; }
+      if (isSubmittingScore || isAlertOpen) return;
+      if (foundIds.size === 0 && mistakes === 0) { resetGame(true); return; }
+      isAlertOpen = true;
       const r = await Swal.fire({
         title: 'Restart Activity?',
-        text: 'Clear all highlighted answers and start again?',
+        text: 'Clear all highlighted answers and start again? (Hint penalty stays)',
         icon: 'question', showCancelButton: true,
         confirmButtonColor: '#dc2626', cancelButtonColor: '#94a3b8',
         confirmButtonText: 'Yes, Restart', cancelButtonText: 'Cancel'
       });
-      if (r.isConfirmed) resetGame();
+      isAlertOpen = false;
+      if (r.isConfirmed) resetGame(true);
     });
 
     /* =====================================================================
@@ -1027,7 +1096,7 @@
       }
     }
 
-    document.getElementById('btnPlayAgain').addEventListener('click', resetGame);
+    document.getElementById('btnPlayAgain').addEventListener('click', () => resetGame(false));
 
     /* =====================================================================
        5. ENGLISH-ONLY LOGIN & ACCOUNT SWITCHING
@@ -1093,6 +1162,8 @@
     });
 
     document.getElementById('btnSwitchAccount').addEventListener('click', async () => {
+      if (isAlertOpen) return;
+      isAlertOpen = true;
       const r = await Swal.fire({
         title: 'Switch Account?',
         text: 'Sign out current student and open check-in for a new student?',
@@ -1100,6 +1171,7 @@
         confirmButtonColor: '#c2410c', cancelButtonColor: '#94a3b8',
         confirmButtonText: 'Yes, Switch', cancelButtonText: 'Cancel'
       });
+      isAlertOpen = false;
       if (r.isConfirmed) {
         clearTimeout(finishTimer);
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -1108,13 +1180,13 @@
         isSubmittingScore = false;
         profileBar.classList.remove('visible');
         inputFullName.value = ''; inputRoom.value = ''; inputStudentId.value = '';
-        resetGame();
+        resetGame(false);
         openLoginModal();
       }
     });
 
     /* Init */
-    resetGame();
+    resetGame(false);
     loadSavedStudent();
   </script>
 </body>
