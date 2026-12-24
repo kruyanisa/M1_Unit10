@@ -22,7 +22,6 @@
       --gold-soft: #fef3c7;
       --royal: #1d4ed8;
       --royal-deep: #1e3a8a;
-      --sea: #0284c7;
       --green: #16a34a;
       --green-dark: #15803d;
       --green-bg: #dcfce7;
@@ -181,7 +180,6 @@
       color: #fef08a; white-space: nowrap; letter-spacing: 0.3px;
     }
 
-    /* Animated Equalizer Bars */
     .eq-bars {
       display: inline-flex; align-items: flex-end; gap: 3px;
       height: 20px; width: 28px; flex-shrink: 0;
@@ -203,10 +201,7 @@
     .eq-bars span:nth-child(3) { animation-delay: 0.24s; }
     .eq-bars span:nth-child(4) { animation-delay: 0.08s; }
     .eq-bars span:nth-child(5) { animation-delay: 0.2s; }
-    @keyframes eqBounce {
-      0% { height: 4px; }
-      100% { height: 20px; }
-    }
+    @keyframes eqBounce { 0% { height: 4px; } 100% { height: 20px; } }
 
     .voice-select {
       max-width: 220px; min-width: 150px; flex: 1;
@@ -251,6 +246,11 @@
     .btn-3d.muted { background: #e2e8f0; color: #334155; box-shadow: 0 4px 0 #cbd5e1; }
     .btn-3d.muted:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
     .btn-3d.ghost-red { background: #fee2e2; color: var(--crimson-dark); box-shadow: 0 3px 0 #fca5a5; }
+    .btn-3d.pulse-rec { animation: recPulse 1.1s ease-in-out infinite; }
+    @keyframes recPulse {
+      0%, 100% { box-shadow: 0 4px 0 var(--crimson-dark), 0 0 0 0 rgba(220, 38, 38, 0.35); }
+      50% { box-shadow: 0 4px 0 var(--crimson-dark), 0 0 0 8px rgba(220, 38, 38, 0); }
+    }
     .btn-3d:disabled { background: #cbd5e1 !important; color: #64748b !important; box-shadow: 0 3px 0 #94a3b8 !important; cursor: not-allowed; }
 
     .panel { display: none; }
@@ -260,21 +260,15 @@
     /* TAB 1: Mind Map Plan Builder Cards */
     .builder-grid { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
     .q-card {
-      position: relative;
-      background: var(--paper);
-      border: 2px solid var(--border);
-      border-radius: 20px;
+      position: relative; background: var(--paper);
+      border: 2px solid var(--border); border-radius: 20px;
       padding: 18px 18px 16px;
       box-shadow: 0 8px 20px rgba(154, 52, 18, 0.07);
-      overflow: hidden;
-      transition: border-color 0.2s ease;
+      overflow: hidden; transition: border-color 0.2s ease;
     }
     .q-card.done { border-color: #86efac; }
     .q-card.is-hinted { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2); }
-    .q-head {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
-    }
+    .q-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .q-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .q-num {
       width: 28px; height: 28px; border-radius: 50%;
@@ -290,32 +284,24 @@
       background: #ecfccb; color: #3f6212; border: 1px solid #bef264;
       text-transform: uppercase; letter-spacing: 0.4px;
     }
-    .q-sub-label {
-      font-size: 0.8rem; font-weight: 600; color: var(--muted);
-      margin: 8px 0 6px;
-    }
+    .q-sub-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin: 8px 0 6px; }
 
-    .chip-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-    }
+    .chip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     @media (max-width: 720px) { .chip-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 420px) { .chip-grid { grid-template-columns: 1fr; } }
 
     .opt-chip {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; text-align: center;
-      padding: 11px 10px; border-radius: 14px;
+      gap: 3px; text-align: center; padding: 11px 10px; border-radius: 14px;
       border: 2px solid #cbd5e1; background: #ffffff; color: var(--ink);
       cursor: pointer; font-family: 'Prompt', sans-serif;
-      box-shadow: 0 3px 0 #cbd5e1;
-      transition: all 0.13s ease;
+      box-shadow: 0 3px 0 #cbd5e1; transition: all 0.13s ease;
     }
     .opt-chip:hover { border-color: var(--royal); background: #eff6ff; }
     .opt-chip:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
     .opt-chip.selected {
       background: linear-gradient(155deg, var(--royal), var(--royal-deep));
-      border-color: #172554; color: #ffffff;
-      box-shadow: 0 4px 0 #172554;
+      border-color: #172554; color: #ffffff; box-shadow: 0 4px 0 #172554;
     }
     .opt-chip .em { font-size: 1.55rem; line-height: 1.1; }
     .opt-chip .lbl { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.92rem; font-weight: 600; line-height: 1.2; }
@@ -324,7 +310,7 @@
 
     .cta-row { text-align: center; margin-top: 8px; }
 
-    /* TAB 2: Airmail Postcard Speak Check */
+    /* TAB 2: Airmail Postcard Q&A Speak Check */
     .speech-paper {
       position: relative;
       background-color: var(--paper);
@@ -340,50 +326,94 @@
       box-shadow: var(--shadow-card);
       margin-bottom: 16px;
     }
-    .speech-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
-    }
-    .speech-head h2 {
-      font-family: 'Fredoka', sans-serif; font-size: 1.22rem; color: var(--terra-dark);
-    }
+    .speech-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .speech-head h2 { font-family: 'Fredoka', sans-serif; font-size: 1.22rem; color: var(--terra-dark); }
 
-    .speak-list { display: flex; flex-direction: column; gap: 11px; }
+    .speak-list { display: flex; flex-direction: column; gap: 13px; }
     .speak-card {
       background: #ffffff;
       border: 2px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 13px 14px;
-      display: flex; flex-direction: column; gap: 9px;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      border-radius: 18px;
+      padding: 14px 15px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
+    .speak-card.asking { border-color: var(--royal); background: #eff6ff; box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14); }
     .speak-card.reading { border-color: var(--gold); background: #fffbeb; }
     .speak-card.listening { border-color: var(--crimson); background: #fff1f2; box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.14); }
     .speak-card.passed { border-color: var(--green); background: #f0fdf4; }
 
     .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .sc-meta { display: flex; align-items: center; gap: 7px; }
     .sc-badge {
       font-family: 'Fredoka', sans-serif; font-size: 0.72rem; font-weight: 600;
-      padding: 3px 9px; border-radius: 999px;
+      padding: 3px 10px; border-radius: 999px;
       background: #dbeafe; color: var(--royal-deep);
     }
     .speak-card.passed .sc-badge { background: var(--green); color: #fff; }
     .sc-status { font-family: 'Fredoka', sans-serif; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
     .speak-card.passed .sc-status { color: var(--green-dark); }
 
+    /* Partner Question Bubble */
+    .qa-partner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 4px solid var(--royal);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+    .speak-card.asking .qa-partner { background: #dbeafe; border-color: var(--royal); }
+    .qa-p-text { min-width: 0; }
+    .qa-role {
+      display: block; font-family: 'Fredoka', sans-serif; font-size: 0.68rem;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      color: var(--royal); margin-bottom: 1px;
+    }
+    .qa-q {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      font-size: 0.96rem; font-weight: 700; color: var(--royal-deep); line-height: 1.35;
+    }
+    .btn-q-replay {
+      border: none; background: #ffffff; color: var(--royal-deep);
+      font-family: 'Fredoka', sans-serif; font-size: 0.76rem; font-weight: 600;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+      border: 1.5px solid #93c5fd; white-space: nowrap; flex-shrink: 0;
+    }
+    .btn-q-replay:hover { background: #dbeafe; }
+
+    /* Student Answer Area */
+    .qa-student {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-left: 4px solid var(--terra);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .speak-card.passed .qa-student { background: #ffffff; border-color: #bbf7d0; border-left-color: var(--green); }
+    .qa-role.you { color: var(--terra-dark); }
+    .speak-card.passed .qa-role.you { color: var(--green-dark); }
+
     .sc-sentence {
       font-family: 'Prompt', 'Sarabun', sans-serif;
-      font-size: 1.08rem; font-weight: 600; color: var(--ink); line-height: 1.5;
+      font-size: 1.07rem; font-weight: 600; color: var(--ink); line-height: 1.55;
     }
     .w-hit { background: #bbf7d0; color: #14532d; padding: 0 3px; border-radius: 4px; }
     .w-miss { background: #fef3c7; color: #92400e; padding: 0 3px; border-radius: 4px; border-bottom: 1.5px dotted #b45309; }
 
-    .sc-transcript {
-      font-size: 0.8rem; color: var(--muted);
-      background: #f8fafc; border-radius: 8px; padding: 5px 9px;
-      border-left: 3px solid #cbd5e1;
+    /* Live Interim Hearing Box */
+    .sc-live-box {
       display: none;
+      font-size: 0.84rem; color: #9f1239;
+      background: #fff1f2; border: 1.5px dashed #fb7185;
+      border-radius: 10px; padding: 7px 10px; line-height: 1.45;
+    }
+    .sc-live-box.show { display: block; }
+    .sc-live-meta { font-size: 0.74rem; color: #be123c; margin-top: 2px; }
+
+    .sc-transcript {
+      font-size: 0.81rem; color: var(--muted);
+      background: #f8fafc; border-radius: 8px; padding: 6px 10px;
+      border-left: 3px solid #cbd5e1; display: none; line-height: 1.45;
     }
     .sc-transcript.show { display: block; }
     .sc-transcript.ok { border-left-color: var(--green); color: #166534; background: #dcfce7; }
@@ -426,10 +456,7 @@
     .dialog-card.v-danger { border-color: #fca5a5; }
     .dialog-card.v-confirm { border-color: #93c5fd; }
 
-    .dlg-icon-wrap {
-      width: 68px; height: 68px; margin: 0 auto 12px;
-      border-radius: 50%; display: grid; place-items: center;
-    }
+    .dlg-icon-wrap { width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; }
     .v-danger .dlg-icon-wrap { background: linear-gradient(145deg, #fee2e2, #fecaca); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.12); }
     .v-confirm .dlg-icon-wrap { background: linear-gradient(145deg, #dbeafe, #bfdbfe); box-shadow: 0 0 0 8px rgba(29, 78, 216, 0.12); }
     .dlg-tag {
@@ -442,10 +469,7 @@
     .dlg-title { font-family: 'Fredoka', sans-serif; font-size: 1.55rem; margin-bottom: 10px; }
     .v-danger .dlg-title { color: #991b1b; }
     .v-confirm .dlg-title { color: var(--royal-deep); }
-    .dlg-callout {
-      border-radius: 14px; padding: 12px 14px; margin-bottom: 20px;
-      line-height: 1.48; border-left: 4px solid;
-    }
+    .dlg-callout { border-radius: 14px; padding: 12px 14px; margin-bottom: 20px; line-height: 1.48; border-left: 4px solid; }
     .v-danger .dlg-callout { background: #fef2f2; border-color: var(--crimson); color: #7f1d1d; }
     .v-confirm .dlg-callout { background: #eff6ff; border-color: var(--royal); color: #1e3a8a; }
     .dlg-main-msg { font-weight: 700; font-size: 0.96rem; margin-bottom: 2px; }
@@ -506,6 +530,7 @@
       .voice-select { max-width: none; width: 100%; }
       .tone-group { justify-content: space-between; }
       .tone-btn { flex: 1; text-align: center; }
+      .qa-partner { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
   </style>
 </head>
@@ -526,12 +551,12 @@
     <section class="hero">
       <div class="unit-pill">🎤 M.1 UNIT 10c • SEE YOU! (SPEAKING EX. 5)</div>
       <h1>Holiday Plan <span>Speaking Studio</span></h1>
-      <p>Build your summer holiday speech using the mind map, listen with a bold studio voice, and speak all <strong>5 sentences</strong> aloud!</p>
+      <p>Build your holiday plan, then let the partner ask you each question aloud and <strong>answer clearly with the mic</strong>!</p>
     </section>
 
     <nav class="mode-tabs" role="tablist">
       <button class="tab-btn active" type="button" data-tab="build">🗺️ 1. Build Plan</button>
-      <button class="tab-btn" type="button" data-tab="speak">🎤 2. Speak Check (10 pts)</button>
+      <button class="tab-btn" type="button" data-tab="speak">🎤 2. Speak Q&amp;A (10 pts)</button>
     </nav>
 
     <!-- Powerful Voice Studio Bar -->
@@ -570,7 +595,7 @@
       <div class="progress-track">
         <div id="progressFill" class="progress-fill"></div>
       </div>
-      <div id="feedbackBar" class="feedback-bar">Pick one option for each of the 5 questions to generate your holiday speech!</div>
+      <div id="feedbackBar" class="feedback-bar">Pick one option for each of the 5 questions to build your holiday answers!</div>
       <div id="hintBox" class="hint-box"></div>
     </section>
 
@@ -578,17 +603,17 @@
     <section id="panel-build" class="panel active">
       <div id="builderGrid" class="builder-grid"></div>
       <div class="cta-row">
-        <button id="btnGoSpeak" class="btn-3d lg terra" type="button">Continue to Speak Check →</button>
+        <button id="btnGoSpeak" class="btn-3d lg terra" type="button">Continue to Q&amp;A Speak Check →</button>
       </div>
     </section>
 
-    <!-- TAB 2: SPEAK CHECK (5 SENTENCES = 10 PTS) -->
+    <!-- TAB 2: Q&A SPEAK CHECK (SYSTEM ASKS → STUDENT ANSWERS, 10 PTS) -->
     <section id="panel-speak" class="panel">
       <article class="speech-paper">
         <div class="speech-head">
-          <h2>✉️ My Summer Holiday Speech</h2>
+          <h2>🗣️ Partner Q&amp;A Practice</h2>
           <div class="pill-group">
-            <button id="btnSpeakAll" class="btn-3d royal" type="button">🔊 Play Full Speech</button>
+            <button id="btnSpeakAll" class="btn-3d royal" type="button">▶️ Full Q&amp;A</button>
             <button id="btnStopAudio" class="btn-3d muted" type="button">⏹ Stop</button>
           </div>
         </div>
@@ -596,7 +621,7 @@
       </article>
 
       <div id="submitWrap" class="cta-row">
-        <button id="btnSubmitScore" class="btn-3d lg green" type="button" disabled>✅ Complete All 5 Lines to Submit</button>
+        <button id="btnSubmitScore" class="btn-3d lg green" type="button" disabled>✅ Answer All 5 Questions to Submit</button>
       </div>
     </section>
   </main>
@@ -641,7 +666,7 @@
     <div class="modal-card">
       <span class="modal-tag">M.1 • UNIT 10c SPEAKING</span>
       <h2 id="loginHeading" class="modal-title">Student Check-In</h2>
-      <p class="modal-sub">Enter your details to plan your holiday speech, practice speaking, and save your score.</p>
+      <p class="modal-sub">Enter your details to plan your holiday answers, respond to partner questions, and save your score.</p>
 
       <form id="loginForm" novalidate>
         <div class="form-group">
@@ -675,7 +700,7 @@
 
       <div class="breakdown-box">
         <div class="breakdown-row">
-          <span>Spoken (<span id="resSpokenCount">0</span>/5 × 2 pts)</span>
+          <span>Answered (<span id="resSpokenCount">0</span>/5 × 2 pts)</span>
           <strong id="resRawPts">0</strong>
         </div>
         <div class="breakdown-row" style="color:#b45309;">
@@ -691,7 +716,7 @@
       <div id="saveStatus" class="save-status">⏳ Saving score to Google Sheets...</div>
 
       <div class="modal-actions">
-        <button id="btnReviewSpeech" class="btn-3d lg royal" type="button">Review Speech</button>
+        <button id="btnReviewSpeech" class="btn-3d lg royal" type="button">Review Q&amp;A</button>
         <button id="btnPlayAgain" class="btn-3d lg gold" type="button" disabled>Play Again</button>
       </div>
     </div>
@@ -699,7 +724,7 @@
 
   <script>
     /* =====================================================================
-       1. CONFIG, MIND MAP PLAN OPTIONS & HINTS (5 LINES × 2 PTS = 10 PTS)
+       1. CONFIG, MIND MAP OPTIONS, REQUIRED KEY WORDS & HINTS (10 PTS)
        ===================================================================== */
     const LESSON_NAME = 'ม.1 Unit 10 See you Speaking';
     const STORAGE_KEY = 'kruyanisa_student_profile';
@@ -709,61 +734,61 @@
 
     const PLAN_QUESTIONS = [
       {
-        id: 'q1', num: 1, title: 'Where are you?', mindMap: 'Holiday destinations',
+        id: 'q1', num: 1, title: 'Where are you?', spokenQ: 'Where are you?', mindMap: 'Holiday destinations',
         hint: 'โครงสร้าง: I am + in/by + สถานที่ — เช่น "I am by the sea." (คำอ่าน: ไอ แอม บาย เดอะ ซี)',
         options: [
-          { val: 'city', em: '🏙️', lbl: 'city', th: 'ในเมืองใหญ่', phrase: 'in a big city' },
-          { val: 'mountains', em: '⛰️', lbl: 'mountains', th: 'บนภูเขา', phrase: 'in the mountains' },
-          { val: 'sea', em: '🏖️', lbl: 'sea', th: 'ริมทะเล', phrase: 'by the sea' },
-          { val: 'italy', em: '🇮🇹', lbl: 'Italy', th: 'ประเทศอิตาลี', phrase: 'in Italy' }
+          { val: 'city', em: '🏙️', lbl: 'city', th: 'ในเมืองใหญ่', phrase: 'in a big city', keys: ['city'] },
+          { val: 'mountains', em: '⛰️', lbl: 'mountains', th: 'บนภูเขา', phrase: 'in the mountains', keys: ['mountains'] },
+          { val: 'sea', em: '🏖️', lbl: 'sea', th: 'ริมทะเล', phrase: 'by the sea', keys: ['sea'] },
+          { val: 'italy', em: '🇮🇹', lbl: 'Italy', th: 'ประเทศอิตาลี', phrase: 'in Italy', keys: ['italy'] }
         ]
       },
       {
-        id: 'q2', num: 2, title: 'Who with?', mindMap: 'Companion',
+        id: 'q2', num: 2, title: 'Who with?', spokenQ: 'Who are you with?', mindMap: 'Companion',
         hint: 'โครงสร้าง: I am here with my ___ — เช่น "with my family" (ออกเสียง family ว่า แฟม-มิ-ลี)',
         options: [
-          { val: 'family', em: '👨‍👩‍👧‍👦', lbl: 'my family', th: 'ครอบครัว', phrase: 'with my family' },
-          { val: 'friends', em: '🧑‍🤝‍🧑', lbl: 'my friends', th: 'เพื่อนๆ', phrase: 'with my friends' },
-          { val: 'parents', em: '👫', lbl: 'my parents', th: 'คุณพ่อคุณแม่', phrase: 'with my parents' },
-          { val: 'sister', em: '👧', lbl: 'sister & parents', th: 'พี่/น้องสาวและพ่อแม่', phrase: 'with my sister and parents' }
+          { val: 'family', em: '👨‍👩‍👧‍👦', lbl: 'my family', th: 'ครอบครัว', phrase: 'with my family', keys: ['family'] },
+          { val: 'friends', em: '🧑‍🤝‍🧑', lbl: 'my friends', th: 'เพื่อนๆ', phrase: 'with my friends', keys: ['friends'] },
+          { val: 'parents', em: '👫', lbl: 'my parents', th: 'คุณพ่อคุณแม่', phrase: 'with my parents', keys: ['parents'] },
+          { val: 'sister', em: '👧', lbl: 'sister & parents', th: 'พี่/น้องสาวและพ่อแม่', phrase: 'with my sister and parents', keys: ['sister', 'parents'] }
         ]
       },
       {
-        id: 'q3', num: 3, title: 'How long are you going to stay there?', mindMap: 'Duration',
+        id: 'q3', num: 3, title: 'How long are you going to stay there?', spokenQ: 'How long are you going to stay there?', mindMap: 'Duration',
         hint: 'โครงสร้าง: We are going to stay here for ___ — เน้นเสียงคำว่า going to และจำนวนเวลา',
         options: [
-          { val: '5d', em: '5️⃣', lbl: 'five days', th: '5 วัน', phrase: 'for five days' },
-          { val: '1w', em: '📅', lbl: 'one week', th: '1 สัปดาห์', phrase: 'for one week' },
-          { val: '2w', em: '🗓️', lbl: 'two weeks', th: '2 สัปดาห์', phrase: 'for two weeks' },
-          { val: '3w', em: '✨', lbl: 'three weeks', th: '3 สัปดาห์', phrase: 'for three weeks' }
+          { val: '5d', em: '5️⃣', lbl: 'five days', th: '5 วัน', phrase: 'for five days', keys: ['five', 'days'] },
+          { val: '1w', em: '📅', lbl: 'one week', th: '1 สัปดาห์', phrase: 'for one week', keys: ['one', 'week'] },
+          { val: '2w', em: '🗓️', lbl: 'two weeks', th: '2 สัปดาห์', phrase: 'for two weeks', keys: ['two', 'weeks'] },
+          { val: '3w', em: '✨', lbl: 'three weeks', th: '3 สัปดาห์', phrase: 'for three weeks', keys: ['three', 'weeks'] }
         ]
       },
       {
-        id: 'q4', num: 4, title: 'Where are you going to stay?', mindMap: 'Accommodation',
+        id: 'q4', num: 4, title: 'Where are you going to stay?', spokenQ: 'Where are you going to stay?', mindMap: 'Accommodation',
         hint: 'โครงสร้าง: We are going to stay in a ___ — ระวังคำว่า cottage (คอท-ทิจ) และ hostel (ฮอส-เทิล)',
         options: [
-          { val: 'hotel', em: '🏨', lbl: 'hotel', th: 'โรงแรมดีๆ', phrase: 'in a nice hotel' },
-          { val: 'cottage', em: '🏡', lbl: 'cottage', th: 'บ้านพักตากอากาศ', phrase: 'in a cozy cottage' },
-          { val: 'hostel', em: '🛏️', lbl: 'hostel', th: 'โฮสเทลเล็กๆ', phrase: 'in a small hostel' },
-          { val: 'diff', em: '🧳', lbl: 'different hotels', th: 'หลายโรงแรม', phrase: 'in different hotels' }
+          { val: 'hotel', em: '🏨', lbl: 'hotel', th: 'โรงแรมดีๆ', phrase: 'in a nice hotel', keys: ['hotel'] },
+          { val: 'cottage', em: '🏡', lbl: 'cottage', th: 'บ้านพักตากอากาศ', phrase: 'in a cozy cottage', keys: ['cottage'] },
+          { val: 'hostel', em: '🛏️', lbl: 'hostel', th: 'โฮสเทลเล็กๆ', phrase: 'in a small hostel', keys: ['hostel'] },
+          { val: 'diff', em: '🧳', lbl: 'different hotels', th: 'หลายโรงแรม', phrase: 'in different hotels', keys: ['different', 'hotels'] }
         ]
       }
     ];
 
     const Q5_META = {
-      id: 'q5', num: 5, title: 'What are you / your family going to do?', mindMap: 'Activities',
-      hint: 'โครงสร้าง: I am going to [กริยาช่อง 1], and we are also going to [กริยาช่อง 1] — เลือกทั้งของคุณและกลุ่มให้ครบ 2 ช่องครับ',
+      id: 'q5', num: 5, title: 'What are you / your family going to do?', spokenQ: 'What are you and your family going to do?', mindMap: 'Activities',
+      hint: 'โครงสร้าง: I am going to [กริยาช่อง 1], and we are also going to [กริยาช่อง 1] — พูดให้ครบทั้ง 2 กิจกรรมครับ',
       myOptions: [
-        { val: 'sunbathe', em: '☀️', lbl: 'sunbathe', th: 'อาบแดดทุกวัน', phrase: 'sunbathe every day' },
-        { val: 'swim', em: '🏊', lbl: 'swim', th: 'ว่ายน้ำทุกวัน', phrase: 'go swimming every day' },
-        { val: 'sight', em: '📸', lbl: 'sightseeing', th: 'เที่ยวชมเมือง', phrase: 'do lots of sightseeing' },
-        { val: 'food', em: '🍽️', lbl: 'local food', th: 'ชิมอาหารท้องถิ่น', phrase: 'try local food' }
+        { val: 'sunbathe', em: '☀️', lbl: 'sunbathe', th: 'อาบแดดทุกวัน', phrase: 'sunbathe every day', keys: ['sunbathe'] },
+        { val: 'swim', em: '🏊', lbl: 'swim', th: 'ว่ายน้ำทุกวัน', phrase: 'go swimming every day', keys: ['swimming'] },
+        { val: 'sight', em: '📸', lbl: 'sightseeing', th: 'เที่ยวชมเมือง', phrase: 'do lots of sightseeing', keys: ['sightseeing'] },
+        { val: 'food', em: '🍽️', lbl: 'local food', th: 'ชิมอาหารท้องถิ่น', phrase: 'try local food', keys: ['food'] }
       ],
       groupOptions: [
-        { val: 'shop', em: '🛍️', lbl: 'shopping', th: 'ช็อปปิ้งเต็มที่', phrase: 'do lots of shopping' },
-        { val: 'souvenir', em: '🎁', lbl: 'souvenirs', th: 'ซื้อของฝาก', phrase: 'buy lots of souvenirs' },
-        { val: 'boat', em: '🚣', lbl: 'boat ride', th: 'ล่องเรือ', phrase: 'take a boat ride' },
-        { val: 'places', em: '🏛️', lbl: 'famous places', th: 'เที่ยวที่ดังๆ', phrase: 'visit famous places' }
+        { val: 'shop', em: '🛍️', lbl: 'shopping', th: 'ช็อปปิ้งเต็มที่', phrase: 'do lots of shopping', keys: ['shopping'] },
+        { val: 'souvenir', em: '🎁', lbl: 'souvenirs', th: 'ซื้อของฝาก', phrase: 'buy lots of souvenirs', keys: ['souvenirs'] },
+        { val: 'boat', em: '🚣', lbl: 'boat ride', th: 'ล่องเรือ', phrase: 'take a boat ride', keys: ['boat'] },
+        { val: 'places', em: '🏛️', lbl: 'famous places', th: 'เที่ยวที่ดังๆ', phrase: 'visit famous places', keys: ['places'] }
       ]
     };
     const MAX_SCORE = 5 * POINTS_PER_ITEM; // 10
@@ -819,18 +844,9 @@
     function playPunchThud(delay = 0, vol = 0.28) {
       playSynth(165, 0.14, 'sine', delay, vol, 52);
     }
-
-    const sfxPop = () => {
-      playPunchThud(0, 0.16);
-      playSynth(540, 0.09, 'triangle', 0, 0.18, 720);
-    };
-    const sfxMicOn = () => {
-      playSynth(440, 0.11, 'triangle', 0, 0.2);
-      playSynth(660, 0.16, 'triangle', 0.08, 0.22);
-    };
-    const sfxMicOff = () => {
-      playSynth(520, 0.11, 'sine', 0, 0.16, 360);
-    };
+    const sfxPop = () => { playPunchThud(0, 0.16); playSynth(540, 0.09, 'triangle', 0, 0.18, 720); };
+    const sfxMicOn = () => { playSynth(440, 0.11, 'triangle', 0, 0.2); playSynth(660, 0.16, 'triangle', 0.08, 0.22); };
+    const sfxMicOff = () => { playSynth(520, 0.11, 'sine', 0, 0.16, 360); };
     const sfxPassStamp = () => {
       playPunchThud(0, 0.3);
       playSynth(523.25, 0.16, 'triangle', 0.02, 0.22);
@@ -838,13 +854,10 @@
       playSynth(783.99, 0.26, 'sawtooth', 0.16, 0.12);
       playSynth(1046.5, 0.32, 'triangle', 0.16, 0.22);
     };
-    const sfxRetry = () => {
-      playSynth(290, 0.15, 'triangle', 0, 0.2, 240);
-      playSynth(220, 0.22, 'triangle', 0.14, 0.2, 180);
-    };
+    const sfxRetry = () => { playSynth(290, 0.15, 'triangle', 0, 0.2, 240); playSynth(220, 0.22, 'triangle', 0.14, 0.2, 180); };
     const sfxFanfare = () => {
       playPunchThud(0, 0.32);
-      playSynth(130.81, 0.65, 'triangle', 0, 0.22); // warm bass C3
+      playSynth(130.81, 0.65, 'triangle', 0, 0.22);
       [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
         playSynth(f, 0.28 + (i === 3 ? 0.35 : 0), 'triangle', i * 0.09, 0.24);
         playSynth(f, 0.22 + (i === 3 ? 0.35 : 0), 'sawtooth', i * 0.09, 0.07);
@@ -854,18 +867,20 @@
     };
 
     /* =====================================================================
-       3. POWERFUL VOICE STUDIO (BEST VOICE AUTO-RANKING + TONE PRESETS)
+       3. POWERFUL VOICE STUDIO
        ===================================================================== */
     const voiceSelect = document.getElementById('voiceSelect');
     const eqBars = document.getElementById('eqBars');
     let availableVoices = [];
     const TONES = {
-      bold: { rate: 0.94, pitch: 0.93, label: 'Bold' },   // Fuller, deeper, confident projection
-      clear: { rate: 0.85, pitch: 1.0, label: 'Clear' },  // Balanced classroom clarity
-      slow: { rate: 0.72, pitch: 1.0, label: 'Slow' }     // Easy shadowing speed
+      bold: { rate: 0.94, pitch: 0.93 },
+      clear: { rate: 0.85, pitch: 1.0 },
+      slow: { rate: 0.72, pitch: 1.0 }
     };
     let activeTone = 'bold';
     let speechSeqTimer = null;
+    let autoMicTimer = null;
+    let pendingAutoMicId = null;
 
     function scoreVoice(v) {
       const n = v.name.toLowerCase();
@@ -878,7 +893,7 @@
       if (/natural|neural|online/.test(n)) s += 50;
       if (/google/.test(n)) s += 35;
       if (/ryan|libby|sonia|daniel|george|guy|aria|jenny|brian|oliver|serena|enhanced|premium/.test(n)) s += 22;
-      if (/male/.test(n) && /google uk/.test(n)) s += 10; // rich warm projection
+      if (/male/.test(n) && /google uk/.test(n)) s += 10;
       if (/espeak|festival/.test(n)) s -= 30;
       return s;
     }
@@ -917,20 +932,21 @@
     }
 
     function getSelectedVoice() {
-      const name = voiceSelect.value;
-      return availableVoices.find((v) => v.name === name) || availableVoices[0] || null;
+      return availableVoices.find((v) => v.name === voiceSelect.value) || availableVoices[0] || null;
     }
 
     function stopAllSpeech() {
       clearTimeout(speechSeqTimer);
+      clearTimeout(autoMicTimer);
+      pendingAutoMicId = null;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      document.querySelectorAll('.speak-card').forEach((c) => c.classList.remove('reading'));
+      document.querySelectorAll('.speak-card').forEach((c) => c.classList.remove('reading', 'asking'));
       if (!activeRec) eqBars.className = 'eq-bars';
     }
 
-    function speakPowerful(text, onEnd = null) {
+    function speakPowerful(text, onEnd = null, pitchOffset = 0) {
       if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
-      stopMic();
+      stopMic(true);
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       const voice = getSelectedVoice();
@@ -938,18 +954,19 @@
       else u.lang = 'en-GB';
       const tone = TONES[activeTone];
       u.rate = tone.rate;
-      u.pitch = tone.pitch;
+      u.pitch = Math.max(0.7, Math.min(1.3, tone.pitch + pitchOffset));
       u.volume = 1.0;
 
       eqBars.className = 'eq-bars playing';
-      u.onend = () => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
         if (!activeRec) eqBars.className = 'eq-bars';
         if (onEnd) onEnd();
       };
-      u.onerror = () => {
-        if (!activeRec) eqBars.className = 'eq-bars';
-        if (onEnd) onEnd();
-      };
+      u.onend = finish;
+      u.onerror = finish;
       window.speechSynthesis.speak(u);
     }
 
@@ -962,8 +979,9 @@
     });
 
     document.getElementById('btnTestVoice').addEventListener('click', () => {
+      stopAllSpeech();
       sfxPop();
-      speakPowerful("Hello! I am ready to talk about my summer holiday plans!");
+      speakPowerful('Hello! Let us practice your summer holiday interview together.');
     });
 
     /* =====================================================================
@@ -1004,7 +1022,7 @@
     }
 
     /* =====================================================================
-       5. STATE, PLAN BUILDER & SPEAK CHECK (WEB SPEECH RECOGNITION)
+       5. STATE, BUILDER & Q&A SPEAK CHECK (NO PREMATURE CUTOFF + STRICT MATCH)
        ===================================================================== */
     let currentStudent = null;
     let isSubmittingScore = false;
@@ -1015,11 +1033,18 @@
     const plan = { q1: null, q2: null, q3: null, q4: null, q5a: null, q5b: null };
     const listenedIds = new Set();
     const spokenIds = new Set();
-    const hintedIds = new Set(); // Retained across Reset
-    const speechResults = {}; // { q1: { html, msg, ok } }
+    const hintedIds = new Set();
+    const speechResults = {};
     let activeHintStep = 'q1';
+
     let activeRec = null;
     let activeRecId = null;
+    let recAborted = false;
+    let recFinalized = false;
+    let recLatestText = '';
+    let recInitialTimer = null;
+    let recSilenceTimer = null;
+    let recMaxTimer = null;
 
     const feedbackBar = document.getElementById('feedbackBar');
     const hintBox = document.getElementById('hintBox');
@@ -1052,11 +1077,11 @@
       const q5b = Q5_META.groupOptions.find((o) => o.val === plan.q5b);
 
       return [
-        { id: 'q1', num: 1, tag: 'Where', text: `I am ${q1.phrase}.` },
-        { id: 'q2', num: 2, tag: 'Who with', text: `I am here ${q2.phrase}.` },
-        { id: 'q3', num: 3, tag: 'How long', text: `We are going to stay here ${q3.phrase}.` },
-        { id: 'q4', num: 4, tag: 'Where to stay', text: `We are going to stay ${q4.phrase}.` },
-        { id: 'q5', num: 5, tag: 'Activities', text: `I am going to ${q5a.phrase}, and we are also going to ${q5b.phrase}.` }
+        { id: 'q1', num: 1, tag: 'Where', question: PLAN_QUESTIONS[0].title, spokenQ: PLAN_QUESTIONS[0].spokenQ, text: `I am ${q1.phrase}.`, keys: q1.keys },
+        { id: 'q2', num: 2, tag: 'Who with', question: PLAN_QUESTIONS[1].title, spokenQ: PLAN_QUESTIONS[1].spokenQ, text: `I am here ${q2.phrase}.`, keys: q2.keys },
+        { id: 'q3', num: 3, tag: 'How long', question: PLAN_QUESTIONS[2].title, spokenQ: PLAN_QUESTIONS[2].spokenQ, text: `We are going to stay here ${q3.phrase}.`, keys: q3.keys },
+        { id: 'q4', num: 4, tag: 'Where to stay', question: PLAN_QUESTIONS[3].title, spokenQ: PLAN_QUESTIONS[3].spokenQ, text: `We are going to stay ${q4.phrase}.`, keys: q4.keys },
+        { id: 'q5', num: 5, tag: 'Activities', question: Q5_META.title, spokenQ: Q5_META.spokenQ, text: `I am going to ${q5a.phrase}, and we are also going to ${q5b.phrase}.`, keys: [...q5a.keys, ...q5b.keys] }
       ];
     }
 
@@ -1068,7 +1093,7 @@
 
       document.getElementById('builtCountPill').textContent = activeTab === 'build'
         ? `Planned: ${planned} / 5`
-        : `Spoken: ${passed} / 5`;
+        : `Answered: ${passed} / 5`;
       document.getElementById('liveScorePill').textContent = `Score: ${net} / ${MAX_SCORE}`;
       document.getElementById('livePenaltyPill').textContent = `Hint: -${pen}`;
       document.getElementById('progressFill').style.width = `${((activeTab === 'build' ? planned : passed) / 5) * 100}%`;
@@ -1079,7 +1104,7 @@
         btnSubmit.textContent = scoreSubmitted ? '📊 View Score Summary' : `🏆 Submit Speaking Score (${net}/${MAX_SCORE})`;
       } else {
         btnSubmit.disabled = true;
-        btnSubmit.textContent = `✅ Speak All 5 Lines to Submit (${passed}/5)`;
+        btnSubmit.textContent = `✅ Answer All 5 Questions to Submit (${passed}/5)`;
       }
     }
 
@@ -1118,7 +1143,7 @@
             activeHintStep = q.id;
             renderBuilder();
             updateStatusUI();
-            if (isPlanComplete()) setFeedback('All 5 choices ready! Tap "Continue to Speak Check →" to start speaking!', 'ok');
+            if (isPlanComplete()) setFeedback('All 5 answers ready! Tap "Continue to Q&A Speak Check →".', 'ok');
           });
           chips.appendChild(b);
         });
@@ -1126,7 +1151,6 @@
         grid.appendChild(card);
       });
 
-      // Question 5 (Two simple parts: You + We)
       const q5Done = !!(plan.q5a && plan.q5b);
       const q5Card = document.createElement('div');
       q5Card.className = 'q-card' + (q5Done ? ' done' : '');
@@ -1160,7 +1184,7 @@
           activeHintStep = 'q5';
           renderBuilder();
           updateStatusUI();
-          if (isPlanComplete()) setFeedback('All 5 choices ready! Tap "Continue to Speak Check →" to start speaking!', 'ok');
+          if (isPlanComplete()) setFeedback('All 5 answers ready! Tap "Continue to Q&A Speak Check →".', 'ok');
         });
         gA.appendChild(b);
       });
@@ -1190,7 +1214,7 @@
           activeHintStep = 'q5';
           renderBuilder();
           updateStatusUI();
-          if (isPlanComplete()) setFeedback('All 5 choices ready! Tap "Continue to Speak Check →" to start speaking!', 'ok');
+          if (isPlanComplete()) setFeedback('All 5 answers ready! Tap "Continue to Q&A Speak Check →".', 'ok');
         });
         gB.appendChild(b);
       });
@@ -1198,141 +1222,339 @@
       grid.appendChild(q5Card);
     }
 
-    /* Speech matching normalization */
-    const HOMOPHONES = {
-      see: 'sea', four: 'for', too: 'two', to: 'two', won: 'one',
-      sunbath: 'sunbathe', souvenir: 'souvenirs', hostels: 'hostel',
-      cottages: 'cottage', hotels: 'hotel', gonna: 'going', im: 'i', were: 'we'
+    /* =====================================================================
+       6. STRICT 2-PASS MULTISET SPEECH EVALUATOR (NO DOUBLE COUNTING)
+       ===================================================================== */
+    const PASS_ALIASES = {
+      sea: ['see'],
+      one: ['1', 'won'],
+      two: ['2', 'to', 'too'],
+      three: ['3'],
+      five: ['5'],
+      for: ['4', 'four'],
+      days: ['day'],
+      weeks: ['week'],
+      hotels: ['hotel'],
+      mountains: ['mountain'],
+      friends: ['friend'],
+      parents: ['parent'],
+      souvenirs: ['souvenir'],
+      places: ['place'],
+      swimming: ['swim'],
+      sunbathe: ['sunbath']
     };
 
-    function tokenizeClean(str) {
+    function normalizeForSpeech(str) {
       return str
         .toLowerCase()
         .replace(/[’`]/g, "'")
         .replace(/\bi'm\b/g, 'i am')
         .replace(/\bwe're\b/g, 'we are')
-        .replace(/\bgoing to\b/g, 'going to')
         .replace(/\bgonna\b/g, 'going to')
+        .replace(/\b(sight|site|sign)[\s-]*seeing\b/g, 'sightseeing')
+        .replace(/\bsun[\s-]*bath(?:e|ing)?\b/g, 'sunbathe')
         .replace(/[^a-z0-9\s]/g, ' ')
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean);
+        .trim();
     }
 
-    function evaluateSpeech(targetText, spokenText) {
-      const targetRaw = targetText.split(/\s+/);
-      const heardTokens = new Set(tokenizeClean(spokenText).map((w) => HOMOPHONES[w] || w));
-      let matched = 0;
-      let total = 0;
+    function tokenizeClean(str) {
+      const norm = normalizeForSpeech(str);
+      return norm ? norm.split(/\s+/).filter(Boolean) : [];
+    }
 
-      const html = targetRaw.map((orig) => {
-        const clean = tokenizeClean(orig);
-        if (clean.length === 0) return orig;
-        total += clean.length;
-        const okAll = clean.every((t) => {
-          const norm = HOMOPHONES[t] || t;
-          const hit = heardTokens.has(t) || heardTokens.has(norm) ||
-            (t === 'sea' && heardTokens.has('see')) ||
-            (t === 'two' && (heardTokens.has('2') || heardTokens.has('to') || heardTokens.has('too'))) ||
-            (t === 'one' && heardTokens.has('1')) ||
-            (t === 'three' && heardTokens.has('3')) ||
-            (t === 'five' && heardTokens.has('5'));
-          if (hit) matched++;
-          return hit;
+    function evaluateSpeech(targetText, spokenText, requiredKeys = []) {
+      const targetRaw = targetText.split(/\s+/);
+      const heardList = tokenizeClean(spokenText);
+
+      // Build frequency map (NOT a Set — prevents 1 spoken phrase matching 2 clauses!)
+      const heardCounts = new Map();
+      heardList.forEach((w) => heardCounts.set(w, (heardCounts.get(w) || 0) + 1));
+
+      // Flatten target tokens while keeping index back to display word
+      const flat = [];
+      const wordOk = targetRaw.map((orig) => {
+        const toks = tokenizeClean(orig);
+        const idxs = toks.map((tok) => {
+          const i = flat.length;
+          flat.push({ tok, matched: false });
+          return i;
         });
+        return { orig, idxs };
+      });
+
+      // Pass 1: exact token consumption
+      flat.forEach((entry) => {
+        const c = heardCounts.get(entry.tok) || 0;
+        if (c > 0) {
+          heardCounts.set(entry.tok, c - 1);
+          entry.matched = true;
+        }
+      });
+
+      // Pass 2: alias fallback only for remaining unmatched target words
+      flat.forEach((entry) => {
+        if (entry.matched) return;
+        const alts = PASS_ALIASES[entry.tok] || [];
+        for (const alt of alts) {
+          const c = heardCounts.get(alt) || 0;
+          if (c > 0) {
+            heardCounts.set(alt, c - 1);
+            entry.matched = true;
+            break;
+          }
+        }
+      });
+
+      const matched = flat.filter((f) => f.matched).length;
+      const total = flat.length;
+      const pct = total > 0 ? Math.round((matched / total) * 100) : 0;
+
+      // Verify required Mind Map key words were actually spoken
+      const keySet = new Set(requiredKeys.map((k) => k.toLowerCase()));
+      const missingKeys = [];
+      keySet.forEach((reqKey) => {
+        const hit = flat.some((f) => f.tok === reqKey && f.matched);
+        if (!hit) missingKeys.push(reqKey);
+      });
+
+      const html = wordOk.map(({ orig, idxs }) => {
+        const okAll = idxs.length === 0 || idxs.every((i) => flat[i].matched);
         return `<span class="${okAll ? 'w-hit' : 'w-miss'}">${orig}</span>`;
       }).join(' ');
 
-      const pct = total > 0 ? Math.round((matched / total) * 100) : 0;
-      return { html, pct, ok: pct >= 60 };
+      const ok = pct >= 70 && missingKeys.length === 0;
+      return { html, pct, missingKeys, ok };
     }
 
+    /* =====================================================================
+       7. CONTINUOUS MIC WITH PATIENCE TIMER + SYSTEM Q → STUDENT A FLOW
+       ===================================================================== */
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    function stopMic() {
-      if (activeRec) {
-        try { activeRec.abort(); } catch (_) {}
-        activeRec = null;
-        activeRecId = null;
-      }
-      if ('speechSynthesis' in window && !window.speechSynthesis.speaking) eqBars.className = 'eq-bars';
-      document.querySelectorAll('.speak-card').forEach((c) => c.classList.remove('listening'));
+    function clearRecTimers() {
+      clearTimeout(recInitialTimer);
+      clearTimeout(recSilenceTimer);
+      clearTimeout(recMaxTimer);
     }
 
-    function startMicCheck(item) {
-      stopAllSpeech();
-      if (activeRecId === item.id) {
-        stopMic();
-        sfxMicOff();
+    function stopMic(abort = true) {
+      clearRecTimers();
+      recAborted = abort;
+      if (activeRec) {
+        try {
+          if (abort) activeRec.abort();
+          else activeRec.stop();
+        } catch (_) {}
+      }
+      if (abort) {
+        activeRec = null;
+        activeRecId = null;
+        if ('speechSynthesis' in window && !window.speechSynthesis.speaking) eqBars.className = 'eq-bars';
+        document.querySelectorAll('.speak-card').forEach((c) => c.classList.remove('listening'));
+      }
+    }
+
+    function updateLiveBox(id, text, note) {
+      const box = document.getElementById(`live-${id}`);
+      if (!box) return;
+      box.classList.add('show');
+      const txtEl = box.querySelector('.live-txt');
+      const metaEl = box.querySelector('.sc-live-meta');
+      if (txtEl) txtEl.textContent = text ? `Hearing: "${text}"` : 'Listening... speak your answer now!';
+      if (metaEl) metaEl.textContent = note;
+    }
+
+    function finalizeRecognition(item, transcript) {
+      if (recFinalized) return;
+      recFinalized = true;
+      clearRecTimers();
+      activeRec = null;
+      activeRecId = null;
+      eqBars.className = 'eq-bars';
+
+      const clean = (transcript || '').trim();
+      if (!clean) {
+        listenedIds.add(item.id);
+        sfxRetry();
+        speechResults[item.id] = {
+          html: item.text,
+          msg: 'No speech detected — tap Ask & Answer and speak closer to the mic.',
+          ok: false
+        };
+        setFeedback('No voice caught yet. Try again or tap "I Practiced Aloud ✓".', 'warn');
+        renderSpeakCards();
+        updateStatusUI();
         return;
       }
-      stopMic();
-      activeHintStep = item.id;
 
+      const res = evaluateSpeech(item.text, clean, item.keys);
+      if (res.ok) {
+        spokenIds.add(item.id);
+        speechResults[item.id] = {
+          html: res.html,
+          msg: `You said: "${clean}" (${res.pct}% match — Passed!)`,
+          ok: true
+        };
+        sfxPassStamp();
+        setFeedback(`✅ Question ${item.num} passed! (${res.pct}% match • +2 pts)`, 'ok');
+        renderSpeakCards();
+        updateStatusUI();
+        if (spokenIds.size === 5 && !scoreSubmitted) {
+          setTimeout(() => submitAndShowScore(), 950);
+        }
+      } else {
+        const missNote = res.missingKeys.length > 0
+          ? ` — missing key word(s): ${res.missingKeys.join(', ')}`
+          : '';
+        speechResults[item.id] = {
+          html: res.html,
+          msg: `Heard: "${clean}" (${res.pct}%${missNote})`,
+          ok: false
+        };
+        sfxRetry();
+        setFeedback(`Almost there! (${res.pct}%)${missNote}. Try answering the full sentence.`, 'warn');
+        renderSpeakCards();
+        updateStatusUI();
+      }
+    }
+
+    function openMicForItem(item) {
       if (!SpeechRec) {
         listenedIds.add(item.id);
-        renderSpeakCards();
-        setFeedback('Microphone recognition is not available in this browser — listen, read aloud, then tap "I Practiced Aloud ✓".', 'warn');
         sfxRetry();
+        setFeedback('Microphone recognition is not available in this browser — listen, answer aloud, then tap "I Practiced Aloud ✓".', 'warn');
+        renderSpeakCards();
         return;
       }
+
+      recAborted = false;
+      recFinalized = false;
+      recLatestText = '';
 
       const rec = new SpeechRec();
       rec.lang = 'en-GB';
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
+      rec.continuous = true;      // Allows brief thinking pauses without cutting off!
+      rec.interimResults = true;  // Shows live text as student speaks
+
       activeRec = rec;
       activeRecId = item.id;
 
       const card = document.getElementById(`sc-${item.id}`);
-      if (card) card.classList.add('listening');
+      if (card) { card.classList.remove('asking', 'reading'); card.classList.add('listening'); }
+      const silenceMs = item.id === 'q5' ? 5000 : 3800;
+      const maxMs = item.id === 'q5' ? 28000 : 20000;
+      const secLabel = (silenceMs / 1000).toFixed(1).replace(/\.0$/, '');
+
       eqBars.className = 'eq-bars recording';
       sfxMicOn();
-      setFeedback(`🎙️ Listening for Line ${item.num}... speak clearly now!`, 'live');
+      setFeedback(`🎙️ Listening for Q${item.num} answer... pause ok (${secLabel}s wait), or tap "Stop & Check" when done.`, 'live');
+      renderSpeakCards();
+      updateLiveBox(item.id, '', `You can pause to think (auto-checks after ${secLabel}s silence, or tap Stop & Check).`);
+
+      recInitialTimer = setTimeout(() => {
+        if (!recFinalized && !recLatestText) {
+          stopMic(false);
+        }
+      }, 8000);
+
+      recMaxTimer = setTimeout(() => {
+        if (!recFinalized) stopMic(false);
+      }, maxMs);
 
       rec.onresult = (ev) => {
-        const transcript = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '';
-        const res = evaluateSpeech(item.text, transcript);
-        if (res.ok) {
-          spokenIds.add(item.id);
-          speechResults[item.id] = { html: res.html, msg: `You said: "${transcript}" (${res.pct}% match — Passed!)`, ok: true };
-          sfxPassStamp();
-          setFeedback(`✅ Line ${item.num} passed! (${res.pct}% match • +2 pts)`, 'ok');
-          if (spokenIds.size === 5 && !scoreSubmitted) {
-            setTimeout(() => submitAndShowScore(), 950);
-          }
-        } else {
-          speechResults[item.id] = { html: res.html, msg: `Heard: "${transcript}" (${res.pct}% — try speaking louder & clearer!)`, ok: false };
-          sfxRetry();
-          setFeedback(`Almost there! (${res.pct}%) — Listen once more and tap Speak again.`, 'warn');
+        if (recAborted || recFinalized) return;
+        let finalStr = '';
+        let interimStr = '';
+        for (let i = 0; i < ev.results.length; i++) {
+          const piece = (ev.results[i][0] && ev.results[i][0].transcript) || '';
+          if (ev.results[i].isFinal) finalStr += `${piece} `;
+          else interimStr += `${piece} `;
         }
+        recLatestText = `${finalStr}${interimStr}`.replace(/\s+/g, ' ').trim();
+        clearTimeout(recInitialTimer);
+        clearTimeout(recSilenceTimer);
+
+        updateLiveBox(item.id, recLatestText, `Keep going! Auto-checks ${secLabel}s after you finish speaking.`);
+
+        recSilenceTimer = setTimeout(() => {
+          if (!recFinalized && !recAborted) stopMic(false);
+        }, silenceMs);
       };
 
       rec.onerror = (err) => {
+        if (recAborted || err.error === 'aborted') return;
+        clearRecTimers();
         listenedIds.add(item.id);
-        sfxRetry();
-        const msg = err.error === 'not-allowed'
-          ? 'Mic blocked — click Listen, read aloud, then use "I Practiced Aloud ✓".'
-          : 'Could not catch your voice — try again or use "I Practiced Aloud ✓".';
-        setFeedback(msg, 'warn');
+        if (err.error === 'not-allowed') {
+          recFinalized = true;
+          activeRec = null;
+          activeRecId = null;
+          eqBars.className = 'eq-bars';
+          sfxRetry();
+          setFeedback('Mic blocked — tap Answer to listen, say it aloud, then use "I Practiced Aloud ✓".', 'warn');
+          renderSpeakCards();
+        }
       };
 
       rec.onend = () => {
-        activeRec = null;
-        activeRecId = null;
-        eqBars.className = 'eq-bars';
-        renderSpeakCards();
-        updateStatusUI();
+        if (recAborted) {
+          clearRecTimers();
+          activeRec = null;
+          activeRecId = null;
+          if (!('speechSynthesis' in window) || !window.speechSynthesis.speaking) eqBars.className = 'eq-bars';
+          renderSpeakCards();
+          return;
+        }
+        finalizeRecognition(item, recLatestText);
       };
 
       try {
         rec.start();
       } catch (_) {
+        recFinalized = true;
         activeRec = null;
         activeRecId = null;
         listenedIds.add(item.id);
         renderSpeakCards();
       }
+    }
+
+    function startAskAndAnswer(item) {
+      // If currently asking this item -> cancel
+      if (pendingAutoMicId === item.id) {
+        stopAllSpeech();
+        sfxMicOff();
+        renderSpeakCards();
+        return;
+      }
+      // If currently listening on this item -> stop & check immediately!
+      if (activeRecId === item.id) {
+        sfxMicOff();
+        stopMic(false);
+        return;
+      }
+
+      stopAllSpeech();
+      stopMic(true);
+      activeHintStep = item.id;
+      listenedIds.add(item.id);
+      pendingAutoMicId = item.id;
+
+      renderSpeakCards();
+      const card = document.getElementById(`sc-${item.id}`);
+      if (card) {
+        card.classList.add('asking');
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      setFeedback(`🗣️ Partner is asking Q${item.num}... get ready to answer after the chime!`, 'live');
+
+      speakPowerful(item.spokenQ, () => {
+        if (pendingAutoMicId !== item.id) return;
+        pendingAutoMicId = null;
+        if (card) card.classList.remove('asking');
+        // Small gap so mic doesn't capture speaker echo tail
+        autoMicTimer = setTimeout(() => openMicForItem(item), 240);
+      }, 0.05);
     }
 
     function renderSpeakCards() {
@@ -1343,44 +1565,100 @@
 
       sentences.forEach((item) => {
         const isPassed = spokenIds.has(item.id);
+        const isAsking = pendingAutoMicId === item.id;
+        const isListening = activeRecId === item.id;
         const result = speechResults[item.id];
+
         const card = document.createElement('div');
-        card.className = 'speak-card' + (isPassed ? ' passed' : '') + (activeRecId === item.id ? ' listening' : '');
+        card.className = 'speak-card' +
+          (isPassed ? ' passed' : '') +
+          (isAsking ? ' asking' : '') +
+          (isListening ? ' listening' : '');
         card.id = `sc-${item.id}`;
 
+        // Top meta row
         const top = document.createElement('div');
         top.className = 'sc-top';
         top.innerHTML = `
-          <div class="sc-meta">
-            <span class="sc-badge">${isPassed ? '✓' : item.num} ${item.tag}</span>
-          </div>
-          <span class="sc-status">${isPassed ? 'Passed (+2 pts)' : 'Ready to speak'}</span>
+          <span class="sc-badge">${isPassed ? '✓' : item.num} ${item.tag}</span>
+          <span class="sc-status">${isListening ? '🎙️ Listening...' : isAsking ? '🗣️ Asking...' : isPassed ? 'Passed (+2 pts)' : 'Ready'}</span>
         `;
         card.appendChild(top);
 
-        const sent = document.createElement('div');
-        sent.className = 'sc-sentence';
-        sent.innerHTML = result ? result.html : item.text;
-        card.appendChild(sent);
+        // Partner Question Bubble
+        const pBox = document.createElement('div');
+        pBox.className = 'qa-partner';
+        pBox.innerHTML = `
+          <div class="qa-p-text">
+            <span class="qa-role">Partner asks</span>
+            <div class="qa-q">"${item.question}"</div>
+          </div>
+        `;
+        const btnReplayQ = document.createElement('button');
+        btnReplayQ.type = 'button';
+        btnReplayQ.className = 'btn-q-replay';
+        btnReplayQ.textContent = '🔊 Ask';
+        btnReplayQ.addEventListener('click', () => {
+          stopAllSpeech();
+          stopMic(true);
+          activeHintStep = item.id;
+          card.classList.add('asking');
+          speakPowerful(item.spokenQ, () => card.classList.remove('asking'), 0.05);
+        });
+        pBox.appendChild(btnReplayQ);
+        card.appendChild(pBox);
 
-        if (result) {
+        // Student Target Answer Bubble
+        const sBox = document.createElement('div');
+        sBox.className = 'qa-student';
+        sBox.innerHTML = `
+          <span class="qa-role you">Your answer</span>
+          <div class="sc-sentence">${result ? result.html : item.text}</div>
+        `;
+        card.appendChild(sBox);
+
+        // Live hearing box (shown while recording)
+        const liveBox = document.createElement('div');
+        liveBox.className = 'sc-live-box' + (isListening ? ' show' : '');
+        liveBox.id = `live-${item.id}`;
+        liveBox.innerHTML = `<div class="live-txt">${recLatestText ? `Hearing: "${recLatestText}"` : 'Listening... speak your answer now!'}</div><div class="sc-live-meta"></div>`;
+        card.appendChild(liveBox);
+
+        // Evaluated result message
+        if (result && !isListening) {
           const tr = document.createElement('div');
           tr.className = `sc-transcript show ${result.ok ? 'ok' : 'retry'}`;
           tr.textContent = result.msg;
           card.appendChild(tr);
         }
 
+        // Actions Row
         const actions = document.createElement('div');
         actions.className = 'sc-actions';
 
-        const btnListen = document.createElement('button');
-        btnListen.type = 'button';
-        btnListen.className = 'btn-3d royal';
-        btnListen.textContent = '🔊 Listen';
-        btnListen.addEventListener('click', () => {
+        const btnMain = document.createElement('button');
+        btnMain.type = 'button';
+        if (isListening) {
+          btnMain.className = 'btn-3d crimson pulse-rec';
+          btnMain.textContent = '⏹ Stop & Check';
+        } else if (isAsking) {
+          btnMain.className = 'btn-3d muted';
+          btnMain.textContent = '⏹ Cancel';
+        } else {
+          btnMain.className = 'btn-3d terra';
+          btnMain.textContent = isPassed ? '🎙️ Ask & Answer Again' : '🎙️ Ask & Answer';
+        }
+        btnMain.addEventListener('click', () => startAskAndAnswer(item));
+
+        const btnAns = document.createElement('button');
+        btnAns.type = 'button';
+        btnAns.className = 'btn-3d royal';
+        btnAns.textContent = '🔊 Answer';
+        btnAns.addEventListener('click', () => {
+          stopAllSpeech();
+          stopMic(true);
           activeHintStep = item.id;
           listenedIds.add(item.id);
-          document.querySelectorAll('.speak-card').forEach((c) => c.classList.remove('reading'));
           card.classList.add('reading');
           speakPowerful(item.text, () => {
             card.classList.remove('reading');
@@ -1388,16 +1666,10 @@
           });
         });
 
-        const btnMic = document.createElement('button');
-        btnMic.type = 'button';
-        btnMic.className = activeRecId === item.id ? 'btn-3d crimson' : 'btn-3d terra';
-        btnMic.textContent = activeRecId === item.id ? '⏹ Listening...' : (isPassed ? '🎤 Speak Again' : '🎤 Speak');
-        btnMic.addEventListener('click', () => startMicCheck(item));
+        actions.appendChild(btnMain);
+        actions.appendChild(btnAns);
 
-        actions.appendChild(btnListen);
-        actions.appendChild(btnMic);
-
-        if (!isPassed && listenedIds.has(item.id)) {
+        if (!isPassed && !isListening && listenedIds.has(item.id)) {
           const btnAlt = document.createElement('button');
           btnAlt.type = 'button';
           btnAlt.className = 'btn-link-subtle';
@@ -1406,7 +1678,7 @@
             spokenIds.add(item.id);
             speechResults[item.id] = { html: item.text, msg: 'Self-checked aloud practice ✓', ok: true };
             sfxPassStamp();
-            setFeedback(`✅ Line ${item.num} marked practiced (+2 pts)!`, 'ok');
+            setFeedback(`✅ Question ${item.num} marked practiced (+2 pts)!`, 'ok');
             renderSpeakCards();
             updateStatusUI();
             if (spokenIds.size === 5 && !scoreSubmitted) {
@@ -1421,52 +1693,60 @@
       });
     }
 
-    /* Play all 5 lines sequentially with card glow */
+    /* Full Q&A Playback (Partner Q → Model A × 5) */
     document.getElementById('btnSpeakAll').addEventListener('click', () => {
       if (!isPlanComplete()) return;
       stopAllSpeech();
-      stopMic();
+      stopMic(true);
       const lines = buildSentences();
       let idx = 0;
-      const playNext = () => {
+
+      const playStep = () => {
         if (idx >= lines.length) { renderSpeakCards(); return; }
         const cur = lines[idx++];
         listenedIds.add(cur.id);
-        document.querySelectorAll('.speak-card').forEach((c) => c.classList.remove('reading'));
+        document.querySelectorAll('.speak-card').forEach((c) => c.classList.remove('asking', 'reading'));
         const el = document.getElementById(`sc-${cur.id}`);
-        if (el) { el.classList.add('reading'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-        speakPowerful(cur.text, () => {
-          if (el) el.classList.remove('reading');
-          speechSeqTimer = setTimeout(playNext, 260);
-        });
+        if (el) { el.classList.add('asking'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+
+        speakPowerful(cur.spokenQ, () => {
+          if (el) { el.classList.remove('asking'); el.classList.add('reading'); }
+          speechSeqTimer = setTimeout(() => {
+            speakPowerful(cur.text, () => {
+              if (el) el.classList.remove('reading');
+              speechSeqTimer = setTimeout(playStep, 320);
+            });
+          }, 300);
+        }, 0.05);
       };
-      playNext();
+      playStep();
     });
 
     document.getElementById('btnStopAudio').addEventListener('click', () => {
       stopAllSpeech();
-      stopMic();
+      stopMic(true);
       sfxPop();
+      renderSpeakCards();
     });
 
     /* Tabs */
     function switchTab(name) {
       if (name === 'speak' && !isPlanComplete()) {
         sfxRetry();
-        setFeedback('Please choose all 5 holiday plan answers first before speaking!', 'warn');
+        setFeedback('Please choose all 5 holiday plan answers first before Q&A!', 'warn');
         const firstMissing = ['q1', 'q2', 'q3', 'q4'].find((k) => !plan[k]) || 'q5';
         const el = document.getElementById(`card-${firstMissing}`);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
       stopAllSpeech();
-      stopMic();
+      stopMic(true);
       activeTab = name;
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
       document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${name}`));
       if (name === 'speak') {
         renderSpeakCards();
-        setFeedback('Tap Listen to hear each bold studio sentence, then tap Speak!', 'live');
+        setFeedback('Tap "Ask & Answer" — your partner asks aloud, then speak your full answer!', 'live');
       }
       hintBox.classList.remove('show');
       updateStatusUI();
@@ -1475,13 +1755,12 @@
     document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
     document.getElementById('btnGoSpeak').addEventListener('click', () => switchTab('speak'));
 
-    /* Hint Button (-1 pt unique per step) */
+    /* Hint Button */
     document.getElementById('btnHint').addEventListener('click', () => {
       if (isAlertOpen) return;
       let targetId = activeHintStep;
       if (activeTab === 'build') {
-        const missing = ['q1', 'q2', 'q3', 'q4'].find((k) => !plan[k]) || (!(plan.q5a && plan.q5b) ? 'q5' : targetId);
-        targetId = missing;
+        targetId = ['q1', 'q2', 'q3', 'q4'].find((k) => !plan[k]) || (!(plan.q5a && plan.q5b) ? 'q5' : targetId);
       } else {
         targetId = ['q1', 'q2', 'q3', 'q4', 'q5'].find((k) => !spokenIds.has(k)) || targetId;
       }
@@ -1514,7 +1793,7 @@
     /* Reset / Play Again */
     function resetActivity(keepPenalty = false) {
       stopAllSpeech();
-      stopMic();
+      stopMic(true);
       plan.q1 = null; plan.q2 = null; plan.q3 = null; plan.q4 = null; plan.q5a = null; plan.q5b = null;
       listenedIds.clear();
       spokenIds.clear();
@@ -1528,7 +1807,7 @@
       renderBuilder();
       switchTab('build');
       updateStatusUI();
-      setFeedback('Pick one option for each of the 5 questions to generate your holiday speech!');
+      setFeedback('Pick one option for each of the 5 questions to build your holiday answers!');
     }
 
     document.getElementById('btnReset').addEventListener('click', async () => {
@@ -1557,7 +1836,7 @@
     document.getElementById('btnPlayAgain').addEventListener('click', () => resetActivity(false));
 
     /* =====================================================================
-       6. GOOGLE SHEETS SCORE SUBMISSION
+       8. GOOGLE SHEETS SCORE SUBMISSION
        ===================================================================== */
     function resolveScriptEndpoint() {
       try { if (typeof QUIZ_CONFIG !== 'undefined' && QUIZ_CONFIG) return QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.GAS_URL || QUIZ_CONFIG.WEB_APP_URL || QUIZ_CONFIG.API_URL || QUIZ_CONFIG.url || ''; } catch (_) {}
@@ -1571,7 +1850,7 @@
 
     async function submitAndShowScore() {
       stopAllSpeech();
-      stopMic();
+      stopMic(true);
       const spokenCount = spokenIds.size;
       const rawPts = spokenCount * POINTS_PER_ITEM;
       const pen = hintedIds.size;
@@ -1640,7 +1919,7 @@
     }
 
     /* =====================================================================
-       7. ENGLISH-ONLY LOGIN & ACCOUNT SWITCHING
+       9. ENGLISH-ONLY LOGIN & ACCOUNT SWITCHING
        ===================================================================== */
     const loginModal = document.getElementById('loginModal');
     const loginForm = document.getElementById('loginForm');
@@ -1718,7 +1997,7 @@
       isAlertOpen = false;
       if (ok) {
         stopAllSpeech();
-        stopMic();
+        stopMic(true);
         localStorage.removeItem(STORAGE_KEY);
         currentStudent = null;
         isSubmittingScore = false;
