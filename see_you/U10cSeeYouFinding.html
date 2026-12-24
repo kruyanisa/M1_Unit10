@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.1 Unit 10c: See you! – Finding Informal Language</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+  <style>
+    :root {
+      --terra: #c2410c;
+      --terra-dark: #9a3412;
+      --crimson: #dc2626;
+      --crimson-dark: #991b1b;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --royal: #1d4ed8;
+      --royal-deep: #1e3a8a;
+      --paper: #fffdf5;
+      --paper-line: rgba(59, 130, 246, 0.14);
+      --ink: #1e293b;
+      --muted: #475569;
+
+      /* Highlighter pen colors (matching textbook Learning to learn box) */
+      --pen-c: #16a34a;
+      --pen-c-dark: #15803d;
+      --pen-c-bg: #bbf7d0;
+      --pen-c-text: #14532d;
+
+      --pen-e: #2563eb;
+      --pen-e-dark: #1d4ed8;
+      --pen-e-bg: #dbeafe;
+      --pen-e-text: #1e3a8a;
+
+      --shadow-card: 0 14px 32px rgba(154, 52, 18, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      color: var(--ink);
+      background-color: #fff7ed;
+      background-image:
+        radial-gradient(circle at 8% 8%, rgba(245, 158, 11, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 92% 10%, rgba(194, 65, 12, 0.13) 0%, transparent 40%),
+        radial-gradient(circle at 50% 96%, rgba(29, 78, 216, 0.09) 0%, transparent 45%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 56px;
+    }
+
+    /* Sticky Student Profile Bar */
+    .profile-bar {
+      position: sticky; top: 0; z-index: 60;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 253, 245, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(194, 65, 12, 0.18);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .profile-bar.visible { display: flex; }
+    .student-badge { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .student-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--terra), var(--gold));
+      color: #fff; display: grid; place-items: center;
+      font-family: 'Fredoka', sans-serif; font-weight: 700; flex-shrink: 0;
+    }
+    .student-meta { font-size: 0.85rem; line-height: 1.25; overflow: hidden; }
+    .student-meta strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .student-meta span { color: var(--muted); font-size: 0.78rem; }
+    .btn-switch {
+      border: none; background: #fee2e2; color: var(--crimson-dark);
+      font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+
+    .app-wrap { max-width: 860px; margin: 0 auto; padding: 18px 14px 32px; }
+
+    /* Hero */
+    .hero { text-align: center; margin-bottom: 14px; }
+    .unit-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--royal-deep); color: #fef08a;
+      font-family: 'Fredoka', sans-serif; font-size: 0.78rem;
+      letter-spacing: 0.5px; padding: 5px 15px; border-radius: 999px;
+      border: 2px solid var(--gold); margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.6rem, 4.8vw, 2.25rem);
+      color: var(--terra-dark); line-height: 1.15; margin-bottom: 4px;
+    }
+    .hero h1 span { color: var(--royal); }
+    .hero p { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+
+    /* Compact Learning-to-Learn Strip */
+    .guide-strip {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 8px 16px;
+      background: #ffffff;
+      border: 1.5px solid #fed7aa;
+      border-radius: 14px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      font-size: 0.83rem;
+      box-shadow: 0 4px 12px rgba(154, 52, 18, 0.05);
+    }
+    .guide-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot-swatch {
+      width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0;
+    }
+    .dot-swatch.c { background: var(--pen-c); }
+    .dot-swatch.e { background: var(--pen-e); }
+    .guide-item strong.c { color: var(--pen-c-dark); }
+    .guide-item strong.e { color: var(--pen-e-dark); }
+
+    /* Highlighter Toolbar */
+    .toolbar-card {
+      background: #ffffff;
+      border: 2px solid #fed7aa;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(154, 52, 18, 0.07);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .toolbar-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .pen-group {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      width: 100%;
+    }
+    .pen-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 9px 12px; border-radius: 13px;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.9rem; font-weight: 600;
+      border: 2px solid #cbd5e1; background: #f8fafc; color: var(--muted);
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .pen-btn.c.active {
+      background: #dcfce7; border-color: var(--pen-c); color: var(--pen-c-text);
+      box-shadow: 0 4px 0 var(--pen-c-dark);
+    }
+    .pen-btn.e.active {
+      background: #dbeafe; border-color: var(--pen-e); color: var(--pen-e-text);
+      box-shadow: 0 4px 0 var(--pen-e-dark);
+    }
+    .pen-btn:active { transform: translateY(2px); }
+
+    .pen-count {
+      font-size: 0.78rem; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85); color: var(--ink);
+    }
+
+    .status-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .pill-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stat-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px;
+      background: #f1f5f9; color: var(--ink);
+    }
+    .stat-pill.score { background: #dcfce7; color: var(--pen-c-text); }
+    .stat-pill.penalty { background: var(--gold-soft); color: var(--gold-dark); }
+
+    .progress-track {
+      width: 100%; height: 8px; background: #e2e8f0;
+      border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--pen-c), var(--pen-e), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    /* 3D Buttons */
+    .btn-3d {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-weight: 600; font-size: 0.82rem;
+      padding: 7px 12px; border-radius: 11px; border: none; cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d.gold { background: var(--gold); color: #451a03; box-shadow: 0 3px 0 var(--gold-dark); }
+    .btn-3d.gold:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--gold-dark); }
+    .btn-3d.terra { background: var(--terra); color: #fff; box-shadow: 0 4px 0 var(--terra-dark); }
+    .btn-3d.terra:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--terra-dark); }
+    .btn-3d.ghost-red { background: #fee2e2; color: var(--crimson-dark); box-shadow: 0 3px 0 #fca5a5; }
+    .btn-3d:disabled { background: #cbd5e1 !important; color: #64748b !important; box-shadow: 0 3px 0 #94a3b8 !important; cursor: not-allowed; }
+
+    /* Feedback Banner & Hint Box */
+    .feedback-bar {
+      min-height: 28px; display: flex; align-items: center; justify-content: center;
+      text-align: center; font-size: 0.88rem; font-weight: 600;
+      border-radius: 10px; padding: 4px 10px;
+      transition: all 0.2s ease;
+    }
+    .feedback-bar.ok-c { background: #dcfce7; color: var(--pen-c-text); }
+    .feedback-bar.ok-e { background: #dbeafe; color: var(--pen-e-text); }
+    .feedback-bar.nudge { background: #fef3c7; color: #92400e; }
+    .feedback-bar.miss { background: #fee2e2; color: var(--crimson-dark); }
+
+    .hint-box {
+      display: none;
+      background: #fffbeb; border: 1.5px dashed var(--gold-dark);
+      border-radius: 12px; padding: 8px 12px;
+      font-size: 0.85rem; color: #92400e; line-height: 1.45;
+      text-align: center;
+    }
+    .hint-box.show { display: block; animation: fadeIn 0.2s ease; }
+
+    /* Signature Airmail Letter Paper (clean — no distracting vocab underlines) */
+    .letter-paper {
+      position: relative;
+      background-color: var(--paper);
+      background-image:
+        repeating-linear-gradient(135deg, #dc2626 0 12px, #ffffff 12px 20px, #1d4ed8 20px 32px, #ffffff 32px 40px),
+        repeating-linear-gradient(0deg, transparent, transparent 33px, var(--paper-line) 33px, var(--paper-line) 34px);
+      background-size: 100% 8px, 100% 34px;
+      background-position: top left, 0 30px;
+      background-repeat: no-repeat, repeat;
+      border: 1.5px solid #e7d8c3;
+      border-radius: 18px;
+      padding: 30px 26px 26px;
+      box-shadow: var(--shadow-card);
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      font-size: 1.12rem;
+      line-height: 2.125rem;
+      color: var(--ink);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .letter-paper.mode-c { border-color: #86efac; }
+    .letter-paper.mode-e { border-color: #93c5fd; }
+
+    /* Attached Madrid Photo (1:1 Palacio Real, Polaroid taped style) */
+    .attached-photo {
+      float: right;
+      width: 188px;
+      margin: 2px 0 14px 20px;
+      background: #ffffff;
+      padding: 8px 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #e2d9c8;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+      transform: rotate(2.4deg);
+      position: relative;
+      user-select: none;
+    }
+    .attached-photo::before {
+      content: '';
+      position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+      width: 58px; height: 18px;
+      background: rgba(254, 240, 138, 0.78);
+      border: 1px solid rgba(180, 83, 9, 0.2);
+      border-radius: 3px;
+    }
+    .photo-frame {
+      width: 100%; aspect-ratio: 1 / 1;
+      background: #f1f5f9; border-radius: 6px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .photo-frame img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
+    .photo-fallback {
+      width: 100%; height: 100%; display: none;
+      flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, #dbeafe, #fef3c7);
+      color: var(--terra-dark); font-family: 'Fredoka', sans-serif; font-size: 0.78rem;
+      text-align: center; padding: 6px;
+    }
+    .photo-caption {
+      text-align: center; font-family: 'Fredoka', sans-serif;
+      font-size: 0.76rem; color: var(--terra-dark); margin-top: 6px; line-height: 1.2;
+    }
+
+    .letter-salutation {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 1.18rem; font-weight: 600; color: var(--royal-deep);
+      margin-bottom: 8px;
+    }
+    .letter-para {
+      margin-bottom: 14px;
+      border-left: 3px solid transparent;
+      padding-left: 0;
+      transition: border-color 0.2s ease, padding-left 0.2s ease, background-color 0.2s ease;
+    }
+    .letter-para.hint-para {
+      border-left-color: var(--gold);
+      padding-left: 10px;
+      background: rgba(254, 243, 199, 0.35);
+      border-radius: 4px;
+    }
+    .letter-para:last-child { margin-bottom: 0; }
+    .letter-signoff {
+      margin-top: 10px; font-weight: 600; color: var(--terra-dark);
+    }
+
+    /* Clean Interactive Words */
+    .lw {
+      display: inline;
+      padding: 2px 2px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+      user-select: none;
+    }
+    .letter-paper.mode-c .lw:hover:not(.hl-c) { background: rgba(22, 163, 74, 0.12); }
+    .letter-paper.mode-e .lw:hover:not(.hl-e) { background: rgba(37, 99, 235, 0.12); }
+
+    .lw.hl-c {
+      background: var(--pen-c-bg);
+      color: var(--pen-c-text);
+      font-weight: 700;
+      border-bottom: 2.5px solid var(--pen-c);
+    }
+    .lw.hl-e {
+      background: var(--pen-e-bg);
+      color: var(--pen-e-text);
+      font-weight: 600;
+      border-bottom: 2.5px solid var(--pen-e);
+    }
+    /* Word that belongs to BOTH Everyday sentence + Contraction ("that's") */
+    .lw.hl-c.hl-e {
+      background: var(--pen-e-bg);
+      color: var(--pen-c-text);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 2px var(--pen-c);
+      border-bottom: 2.5px solid var(--pen-e);
+    }
+    .lw.shake {
+      background: #fecaca !important;
+      color: #991b1b !important;
+      animation: popShake 0.3s ease;
+    }
+    .lw.just-found { animation: popIn 0.28s ease; }
+
+    @keyframes popShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      75% { transform: translateX(2px); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Clean Found Checklist below the letter */
+    .checklist-card {
+      background: #ffffff;
+      border: 2px solid #fed7aa;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(154, 52, 18, 0.06);
+    }
+    .checklist-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    @media (max-width: 620px) { .checklist-grid { grid-template-columns: 1fr; } }
+
+    .check-col h3 {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.96rem;
+      margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+    }
+    .check-col.c h3 { color: var(--pen-c-dark); }
+    .check-col.e h3 { color: var(--pen-e-dark); }
+
+    .slot-list { display: flex; flex-direction: column; gap: 7px; list-style: none; }
+    .slot-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 11px; padding: 8px 11px;
+      background: #f8fafc; font-size: 0.87rem; color: #94a3b8;
+      min-height: 40px;
+      transition: all 0.2s ease;
+    }
+    .slot-item.found-c {
+      border-style: solid; border-color: #86efac; background: #f0fdf4; color: var(--pen-c-text);
+    }
+    .slot-item.found-e {
+      border-style: solid; border-color: #93c5fd; background: #eff6ff; color: var(--pen-e-text);
+    }
+    .slot-main { min-width: 0; }
+    .slot-en { font-weight: 700; display: block; line-height: 1.3; }
+    .slot-note { font-size: 0.76rem; color: var(--muted); display: block; line-height: 1.3; margin-top: 1px; }
+    .btn-mini-spk {
+      border: none; background: rgba(255, 255, 255, 0.9); color: var(--ink);
+      width: 28px; height: 28px; border-radius: 8px; cursor: pointer; flex-shrink: 0;
+      font-size: 0.85rem; box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 10000; background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    .modal-card {
+      width: 100%; max-width: 430px; background: #fff; border-radius: 22px;
+      padding: 26px 22px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.3);
+      border: 2px solid #fed7aa;
+    }
+    .modal-tag { display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.78rem; background: #ffedd5; color: var(--terra-dark); padding: 5px 12px; border-radius: 999px; margin-bottom: 8px; }
+    .modal-title { font-family: 'Fredoka', sans-serif; font-size: 1.55rem; color: var(--ink); margin-bottom: 6px; }
+    .modal-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input {
+      width: 100%; padding: 11px 14px; border-radius: 13px; border: 2px solid #cbd5e1;
+      font-family: 'Prompt', sans-serif; font-size: 0.95rem; outline: none;
+    }
+    .form-group input:focus { border-color: var(--terra); box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.14); }
+    .form-error { color: var(--crimson-dark); font-size: 0.84rem; font-weight: 500; min-height: 20px; margin-bottom: 10px; }
+
+    .score-circle {
+      width: 116px; height: 116px; margin: 8px auto 16px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pen-c), var(--pen-e)); color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.28);
+    }
+    .score-circle .big { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; line-height: 1; }
+    .score-circle .small { font-size: 0.82rem; opacity: 0.94; }
+
+    .breakdown-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem; }
+    .breakdown-row { display: flex; justify-content: space-between; padding: 4px 0; }
+    .breakdown-row.total { border-top: 1.5px dashed #cbd5e1; margin-top: 6px; padding-top: 8px; font-weight: 700; color: var(--terra-dark); font-size: 1rem; }
+
+    .save-status { text-align: center; font-size: 0.86rem; font-weight: 600; padding: 9px; border-radius: 11px; margin-bottom: 14px; background: var(--gold-soft); color: #92400e; }
+    .save-status.success { background: #dcfce7; color: #166534; }
+    .save-status.error { background: #fee2e2; color: #991b1b; }
+
+    @media (max-width: 560px) {
+      .letter-paper { padding: 26px 16px 20px; font-size: 1.02rem; line-height: 2rem; }
+      .attached-photo { float: none; width: min(195px, 72%); margin: 0 auto 14px; transform: rotate(1deg); }
+      .pen-btn { font-size: 0.82rem; padding: 8px 8px; gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Student Profile Bar -->
+  <header id="profileBar" class="profile-bar">
+    <div class="student-badge">
+      <div id="studentAvatar" class="student-avatar">S</div>
+      <div class="student-meta">
+        <strong id="displayStudentName">Student Name</strong>
+        <span id="displayStudentInfo">Room • ID</span>
+      </div>
+    </div>
+    <button id="btnSwitchAccount" class="btn-switch" type="button">Switch Account</button>
+  </header>
+
+  <main class="app-wrap">
+    <section class="hero">
+      <div class="unit-pill">🔍 M.1 UNIT 10c • SEE YOU! (FINDING)</div>
+      <h1>Find <span>Informal Language</span></h1>
+      <p>Pick a highlighter pen and tap <strong>4 contractions</strong> and <strong>4 everyday phrases</strong> right on Mary's letter!</p>
+    </section>
+
+    <!-- Compact Learning-to-Learn Guide -->
+    <div class="guide-strip">
+      <span class="guide-item"><span class="dot-swatch c"></span><strong class="c">Contractions:</strong> short forms with <code>'</code> (e.g. <em>he's, can't</em>)</span>
+      <span class="guide-item"><span class="dot-swatch e"></span><strong class="e">Everyday language:</strong> friendly chat phrases (e.g. <em>Hi! How are you?</em>)</span>
+    </div>
+
+    <!-- Highlighter Pen & Status Toolbar -->
+    <section class="toolbar-card" aria-label="Highlighter controls">
+      <div class="pen-group">
+        <button id="btnPenC" class="pen-btn c active" type="button" aria-pressed="true">
+          <span>🟢 Contractions</span>
+          <span id="countC" class="pen-count">0/4</span>
+        </button>
+        <button id="btnPenE" class="pen-btn e" type="button" aria-pressed="false">
+          <span>🔵 Everyday Language</span>
+          <span id="countE" class="pen-count">0/4</span>
+        </button>
+      </div>
+
+      <div class="status-row">
+        <div class="pill-group">
+          <span id="liveScorePill" class="stat-pill score">Score: 0 / 16</span>
+          <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
+        </div>
+        <div class="pill-group">
+          <button id="btnHint" class="btn-3d gold" type="button">💡 Hint (-1 pt)</button>
+          <button id="btnRestart" class="btn-3d ghost-red" type="button">🔄 Restart</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div id="feedbackBar" class="feedback-bar">Tap any word on the letter using the selected highlighter pen.</div>
+      <div id="hintBox" class="hint-box"></div>
+    </section>
+
+    <!-- Clean Airmail Letter Paper -->
+    <article id="letterPaper" class="letter-paper mode-c" aria-label="Mary's letter from Madrid">
+      <figure class="attached-photo">
+        <div class="photo-frame">
+          <img id="letterPhotoImg" src="madrid.jpg" alt="Palacio Real in Madrid, Spain" />
+          <div id="letterPhotoFallback" class="photo-fallback">
+            <div style="font-size:1.7rem;">🏛️🇪🇸</div>
+            <div>Madrid, Spain</div>
+          </div>
+        </div>
+        <figcaption class="photo-caption">Madrid, Spain 🇪🇸</figcaption>
+      </figure>
+
+      <div class="letter-salutation">Dear Sue,</div>
+      <div id="letterHost"></div>
+      <div class="letter-signoff">Love,<br />Mary.</div>
+    </article>
+
+    <!-- Found Items Checklist (2 Clean Columns) -->
+    <section class="checklist-card" aria-label="Found informal language list">
+      <div class="checklist-grid">
+        <div class="check-col c">
+          <h3>🟢 Contractions (4)</h3>
+          <ul id="listC" class="slot-list"></ul>
+        </div>
+        <div class="check-col e">
+          <h3>🔵 Everyday Language (4)</h3>
+          <ul id="listE" class="slot-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ENGLISH-ONLY LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+    <div class="modal-card">
+      <span class="modal-tag">M.1 • UNIT 10c FINDING</span>
+      <h2 id="loginHeading" class="modal-title">Student Check-In</h2>
+      <p class="modal-sub">Enter your details to find informal language in Mary's letter and save your score.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="inputFullName">Full Name</label>
+          <input id="inputFullName" type="text" placeholder="e.g. Somchai Jaidee" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="inputRoom">Class / Room</label>
+          <input id="inputRoom" type="text" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="inputStudentId">Student ID (5 digits)</label>
+          <input id="inputStudentId" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div id="loginError" class="form-error"></div>
+        <button type="submit" class="btn-3d terra" style="width:100%;">Start Lesson →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCORE MODAL -->
+  <div id="scoreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoreHeading">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag">FINDING COMPLETED</span>
+      <h2 id="scoreHeading" class="modal-title">Great Detective! 🎉</h2>
+
+      <div class="score-circle">
+        <div id="finalNetScore" class="big">0</div>
+        <div class="small">out of 16</div>
+      </div>
+
+      <div class="breakdown-box">
+        <div class="breakdown-row">
+          <span>Found (<span id="resFoundCount">0</span>/8 × 2 pts)</span>
+          <strong id="resRawPts">0</strong>
+        </div>
+        <div class="breakdown-row" style="color:#b45309;">
+          <span>Hint Penalty (<span id="resHintCount">0</span> × -1 pt)</span>
+          <strong id="resHintPts">-0</strong>
+        </div>
+        <div class="breakdown-row total">
+          <span>Final Score</span>
+          <span id="resFinalText">0 / 16</span>
+        </div>
+      </div>
+
+      <div id="saveStatus" class="save-status">⏳ Saving score to Google Sheets...</div>
+
+      <button id="btnPlayAgain" class="btn-3d gold" type="button" style="width:100%;" disabled>Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CONFIG, 8 TARGETS (4 CONTRACTIONS + 4 EVERYDAY) & CLEAN LETTER DATA
+       ===================================================================== */
+    const LESSON_NAME = 'ม.1 Unit 10 See you Finding';
+    const STORAGE_KEY = 'kruyanisa_student_profile';
+    const POINTS_PER_ITEM = 2;
+
+    const TARGETS = {
+      // 4 Contractions (Green)
+      c1: { id: 'c1', type: 'c', p: 1, label: "we're", note: 'we are (ย่อหน้า 2 • we\'re going to do)', hint: 'ย่อหน้า 2 ประโยคแรก — คำย่อของ "we are" (ใช้คู่กับ going to do)' },
+      c2: { id: 'c2', type: 'c', p: 1, label: "We're", note: 'We are (ย่อหน้า 2 • We\'re going to visit)', hint: 'ย่อหน้า 2 ประโยคที่ 2 — คำย่อของ "We are" (หน้าคำว่า going to visit)' },
+      c3: { id: 'c3', type: 'c', p: 1, label: "I'm", note: 'I am (ย่อหน้า 2 • I\'m going to try)', hint: 'ย่อหน้า 2 หลังคำว่า "As for me," — คำย่อของ "I am"' },
+      c4: { id: 'c4', type: 'c', p: 2, label: "that's", note: 'that is (ย่อหน้า 3 • that\'s all from me)', hint: 'ย่อหน้า 3 ประโยคแรก — คำย่อของ "that is"' },
+
+      // 4 Everyday Language expressions (Blue — mirrors textbook's 4 everyday items)
+      e1: { id: 'e1', type: 'e', p: 0, label: 'Hello! How are things with you?', note: 'คำทักทายถามไถ่แบบเป็นกันเอง', hint: 'ย่อหน้า 1 — ประโยคทักทายและถามสารทุกข์สุกดิบตอนต้นจดหมาย' },
+      e2: { id: 'e2', type: 'e', p: 0, label: 'This city is amazing and there is so much to see and do.', note: 'สำนวนชมและบอกเล่าความตื่นเต้นแบบภาษาพูด', hint: 'ย่อหน้า 1 ประโยคสุดท้าย — บอกว่าเมืองนี้สุดยอดและมีอะไรให้ทำเยอะมาก' },
+      e3: { id: 'e3', type: 'e', p: 2, label: "Anyway, that's all from me for now.", note: 'สำนวนปิดเรื่องเล่าแบบสบายๆ (เหมือน Well, that\'s all my news.)', hint: 'ย่อหน้า 3 ประโยคแรก — สำนวนบอกว่า "เอาเป็นว่าเรื่องที่เล่ามีเท่านี้ก่อนนะ"' },
+      e4: { id: 'e4', type: 'e', p: 2, label: 'See you in two weeks.', note: 'คำลาแบบเป็นกันเองกับเพื่อน', hint: 'ย่อหน้า 3 ประโยคสุดท้าย — คำกล่าวลาว่าจะเจอกันในอีกสองสัปดาห์' }
+    };
+
+    const C_IDS = ['c1', 'c2', 'c3', 'c4'];
+    const E_IDS = ['e1', 'e2', 'e3', 'e4'];
+    const ALL_IDS = [...C_IDS, ...E_IDS];
+    const MAX_SCORE = ALL_IDS.length * POINTS_PER_ITEM; // 16
+
+    // Exact text of Mary's letter from our Reading lesson
+    const PARAGRAPHS = [
+      // Paragraph 0
+      [
+        { t: 'Hello!', e: 'e1' }, { t: 'How', e: 'e1' }, { t: 'are', e: 'e1' }, { t: 'things', e: 'e1' }, { t: 'with', e: 'e1' }, { t: 'you?', e: 'e1' },
+        { t: 'We' }, { t: 'just' }, { t: 'got' }, { t: 'to' }, { t: 'Madrid' }, { t: 'and' }, { t: 'we' }, { t: 'are' }, { t: 'so' }, { t: 'excited' }, { t: 'to' }, { t: 'be' }, { t: 'here.' },
+        { t: 'This', e: 'e2' }, { t: 'city', e: 'e2' }, { t: 'is', e: 'e2' }, { t: 'amazing', e: 'e2' }, { t: 'and', e: 'e2' }, { t: 'there', e: 'e2' }, { t: 'is', e: 'e2' }, { t: 'so', e: 'e2' }, { t: 'much', e: 'e2' }, { t: 'to', e: 'e2' }, { t: 'see', e: 'e2' }, { t: 'and', e: 'e2' }, { t: 'do.', e: 'e2' }
+      ],
+      // Paragraph 1
+      [
+        { t: 'To' }, { t: 'start' }, { t: 'with,' }, { t: "we're", c: 'c1' }, { t: 'going' }, { t: 'to' }, { t: 'do' }, { t: 'lots' }, { t: 'of' }, { t: 'sightseeing.' },
+        { t: "We're", c: 'c2' }, { t: 'going' }, { t: 'to' }, { t: 'visit' }, { t: 'the' }, { t: 'Palacio' }, { t: 'Real,' }, { t: 'the' }, { t: 'Opera' }, { t: 'House,' }, { t: 'the' }, { t: 'Plaza' }, { t: 'de' }, { t: 'España' }, { t: 'and' }, { t: 'the' }, { t: 'Botanic' }, { t: 'Gardens.' },
+        { t: 'Dad' }, { t: 'is' }, { t: 'also' }, { t: 'going' }, { t: 'to' }, { t: 'take' }, { t: 'us' }, { t: 'to' }, { t: 'the' }, { t: 'Prado' }, { t: 'Museum.' },
+        { t: 'Mum' }, { t: 'is' }, { t: 'really' }, { t: 'excited' }, { t: 'to' }, { t: 'go' }, { t: 'shopping' }, { t: 'because' }, { t: 'there' }, { t: 'are' }, { t: 'wonderful' }, { t: 'shops' }, { t: 'everywhere.' },
+        { t: 'As' }, { t: 'for' }, { t: 'me,' }, { t: "I'm", c: 'c3' }, { t: 'going' }, { t: 'to' }, { t: 'try' }, { t: 'as' }, { t: 'many' }, { t: 'local' }, { t: 'dishes' }, { t: 'as' }, { t: 'possible.' },
+        { t: 'Spanish' }, { t: 'food' }, { t: 'tastes' }, { t: 'so' }, { t: 'good.' },
+        { t: 'I' }, { t: 'just' }, { t: 'hope' }, { t: 'my' }, { t: 'clothes' }, { t: 'still' }, { t: 'fit' }, { t: 'when' }, { t: 'we' }, { t: 'get' }, { t: 'home.' }
+      ],
+      // Paragraph 2
+      [
+        { t: 'Anyway,', e: 'e3' }, { t: "that's", c: 'c4', e: 'e3' }, { t: 'all', e: 'e3' }, { t: 'from', e: 'e3' }, { t: 'me', e: 'e3' }, { t: 'for', e: 'e3' }, { t: 'now.', e: 'e3' },
+        { t: 'See', e: 'e4' }, { t: 'you', e: 'e4' }, { t: 'in', e: 'e4' }, { t: 'two', e: 'e4' }, { t: 'weeks.', e: 'e4' }
+      ]
+    ];
+
+    /* Image fallback */
+    const letterPhotoImg = document.getElementById('letterPhotoImg');
+    letterPhotoImg.addEventListener('error', () => {
+      letterPhotoImg.style.display = 'none';
+      document.getElementById('letterPhotoFallback').style.display = 'flex';
+    });
+
+    /* =====================================================================
+       2. SFX & SPEECH SYNTHESIS
+       ===================================================================== */
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let sfxCtx = null;
+    function playTone(freq, dur, type = 'triangle', delay = 0, vol = 0.13) {
+      try {
+        if (!sfxCtx) sfxCtx = new AudioCtx();
+        if (sfxCtx.state === 'suspended') sfxCtx.resume();
+        const osc = sfxCtx.createOscillator();
+        const g = sfxCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, sfxCtx.currentTime + delay);
+        g.gain.setValueAtTime(vol, sfxCtx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + delay + dur);
+        osc.connect(g); g.connect(sfxCtx.destination);
+        osc.start(sfxCtx.currentTime + delay);
+        osc.stop(sfxCtx.currentTime + delay + dur);
+      } catch (_) {}
+    }
+    const playFound = () => { playTone(523.25, 0.11, 'triangle', 0); playTone(659.25, 0.15, 'triangle', 0.08); };
+    const playWrong = () => playTone(230, 0.15, 'sawtooth', 0, 0.08);
+    const playNudge = () => playTone(380, 0.1, 'sine', 0, 0.09);
+    const playFanfare = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', i * 0.09));
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* =====================================================================
+       3. FINDING GAME STATE & RENDERING
+       ===================================================================== */
+    let currentStudent = null;
+    let isSubmittingScore = false;
+    let activePen = 'c'; // 'c' = Contractions, 'e' = Everyday Language
+    let foundIds = new Set();
+    let hintedIds = new Set();
+    let activeHintTargetId = null;
+    let finished = false;
+    let finishTimer = null;
+
+    const wordEls = []; // { el, tok }
+    const paraEls = [];
+
+    const letterPaper = document.getElementById('letterPaper');
+    const feedbackBar = document.getElementById('feedbackBar');
+    const hintBox = document.getElementById('hintBox');
+
+    function setFeedback(text, kind = '') {
+      feedbackBar.className = 'feedback-bar' + (kind ? ` ${kind}` : '');
+      feedbackBar.textContent = text;
+    }
+
+    function setPen(pen) {
+      activePen = pen;
+      document.getElementById('btnPenC').classList.toggle('active', pen === 'c');
+      document.getElementById('btnPenC').setAttribute('aria-pressed', String(pen === 'c'));
+      document.getElementById('btnPenE').classList.toggle('active', pen === 'e');
+      document.getElementById('btnPenE').setAttribute('aria-pressed', String(pen === 'e'));
+      letterPaper.classList.toggle('mode-c', pen === 'c');
+      letterPaper.classList.toggle('mode-e', pen === 'e');
+      clearParaHintGlow();
+      hintBox.classList.remove('show');
+    }
+
+    function clearParaHintGlow() {
+      paraEls.forEach((p) => p.classList.remove('hint-para'));
+    }
+
+    function updateStatsUI() {
+      const cDone = C_IDS.filter((id) => foundIds.has(id)).length;
+      const eDone = E_IDS.filter((id) => foundIds.has(id)).length;
+      const totalDone = cDone + eDone;
+      const raw = totalDone * POINTS_PER_ITEM;
+      const pen = hintedIds.size;
+      const net = Math.max(0, raw - pen);
+
+      document.getElementById('countC').textContent = `${cDone}/4`;
+      document.getElementById('countE').textContent = `${eDone}/4`;
+      document.getElementById('liveScorePill').textContent = `Score: ${net} / ${MAX_SCORE}`;
+      document.getElementById('livePenaltyPill').textContent = `Hint: -${pen}`;
+      document.getElementById('progressFill').style.width = `${(totalDone / ALL_IDS.length) * 100}%`;
+    }
+
+    function renderChecklist() {
+      const renderCol = (elId, ids, kind) => {
+        const ul = document.getElementById(elId);
+        ul.innerHTML = '';
+        ids.forEach((id, i) => {
+          const item = TARGETS[id];
+          const isFound = foundIds.has(id);
+          const li = document.createElement('li');
+          li.className = 'slot-item' + (isFound ? ` found-${kind}` : '');
+
+          const main = document.createElement('div');
+          main.className = 'slot-main';
+          if (isFound) {
+            main.innerHTML = `<span class="slot-en">✅ ${item.label}</span><span class="slot-note">${item.note}</span>`;
+          } else {
+            main.innerHTML = `<span class="slot-en">${i + 1}. ________________</span>`;
+          }
+          li.appendChild(main);
+
+          if (isFound) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn-mini-spk';
+            btn.textContent = '🔊';
+            btn.setAttribute('aria-label', `Listen to ${item.label}`);
+            btn.addEventListener('click', () => speakText(item.label));
+            li.appendChild(btn);
+          }
+          ul.appendChild(li);
+        });
+      };
+      renderCol('listC', C_IDS, 'c');
+      renderCol('listE', E_IDS, 'e');
+    }
+
+    function highlightTarget(targetId) {
+      const kind = TARGETS[targetId].type;
+      const cls = kind === 'c' ? 'hl-c' : 'hl-e';
+      wordEls.forEach(({ el, tok }) => {
+        if ((kind === 'c' && tok.c === targetId) || (kind === 'e' && tok.e === targetId)) {
+          el.classList.add(cls, 'just-found');
+          setTimeout(() => el.classList.remove('just-found'), 320);
+        }
+      });
+    }
+
+    function handleWordTap(el, tok) {
+      if (finished) return;
+
+      if (activePen === 'c') {
+        if (tok.c) {
+          if (foundIds.has(tok.c)) {
+            setFeedback(`Already found "${TARGETS[tok.c].label}"! Look for another contraction.`, 'nudge');
+            playNudge();
+            return;
+          }
+          foundIds.add(tok.c);
+          highlightTarget(tok.c);
+          if (activeHintTargetId === tok.c) {
+            activeHintTargetId = null;
+            hintBox.classList.remove('show');
+            clearParaHintGlow();
+          }
+          playFound();
+          setFeedback(`✅ Contraction found: "${TARGETS[tok.c].label}" (+2 pts)`, 'ok-c');
+          afterFoundCheck('c');
+        } else if (tok.e && !foundIds.has(tok.e)) {
+          playNudge();
+          setFeedback('That looks like everyday language! Switch to the 🔵 Blue pen.', 'nudge');
+        } else {
+          flashWrong(el);
+          setFeedback("Not a contraction — look for short forms with an apostrophe (').", 'miss');
+        }
+      } else {
+        if (tok.e) {
+          if (foundIds.has(tok.e)) {
+            setFeedback('Already found that everyday phrase! Keep scanning the letter.', 'nudge');
+            playNudge();
+            return;
+          }
+          foundIds.add(tok.e);
+          highlightTarget(tok.e);
+          if (activeHintTargetId === tok.e) {
+            activeHintTargetId = null;
+            hintBox.classList.remove('show');
+            clearParaHintGlow();
+          }
+          playFound();
+          setFeedback(`✅ Everyday language found! (+2 pts)`, 'ok-e');
+          afterFoundCheck('e');
+        } else if (tok.c && !foundIds.has(tok.c)) {
+          playNudge();
+          setFeedback("That's a contraction! Switch to the 🟢 Green pen.", 'nudge');
+        } else {
+          flashWrong(el);
+          setFeedback('Not an everyday chat expression — try greetings, exclamations, or sign-off lines.', 'miss');
+        }
+      }
+    }
+
+    function flashWrong(el) {
+      playWrong();
+      el.classList.remove('shake');
+      void el.offsetWidth;
+      el.classList.add('shake');
+      setTimeout(() => el.classList.remove('shake'), 360);
+    }
+
+    function afterFoundCheck(lastKind) {
+      updateStatsUI();
+      renderChecklist();
+
+      if (foundIds.size === ALL_IDS.length) {
+        finished = true;
+        document.getElementById('btnHint').disabled = true;
+        setFeedback('🎉 Amazing! You found all 8 informal language items!', lastKind === 'c' ? 'ok-c' : 'ok-e');
+        finishTimer = setTimeout(finishActivity, 950);
+        return;
+      }
+
+      // Smart auto-switch when one category is completely found
+      const cDone = C_IDS.every((id) => foundIds.has(id));
+      const eDone = E_IDS.every((id) => foundIds.has(id));
+      if (lastKind === 'c' && cDone && !eDone) {
+        setTimeout(() => {
+          setPen('e');
+          setFeedback('✅ All 4 contractions found! Switched to 🔵 Everyday Language.', 'ok-e');
+        }, 420);
+      } else if (lastKind === 'e' && eDone && !cDone) {
+        setTimeout(() => {
+          setPen('c');
+          setFeedback('✅ All 4 everyday phrases found! Switched to 🟢 Contractions.', 'ok-c');
+        }, 420);
+      }
+    }
+
+    function renderLetter() {
+      const host = document.getElementById('letterHost');
+      host.innerHTML = '';
+      wordEls.length = 0;
+      paraEls.length = 0;
+
+      PARAGRAPHS.forEach((tokens) => {
+        const p = document.createElement('div');
+        p.className = 'letter-para';
+        tokens.forEach((tok, idx) => {
+          const sp = document.createElement('span');
+          sp.className = 'lw';
+          sp.textContent = tok.t;
+          sp.addEventListener('click', () => handleWordTap(sp, tok));
+          p.appendChild(sp);
+          if (idx < tokens.length - 1) p.appendChild(document.createTextNode(' '));
+          wordEls.push({ el: sp, tok });
+        });
+        host.appendChild(p);
+        paraEls.push(p);
+      });
+    }
+
+    function resetGame() {
+      clearTimeout(finishTimer);
+      foundIds = new Set();
+      hintedIds = new Set();
+      activeHintTargetId = null;
+      finished = false;
+      document.getElementById('btnHint').disabled = false;
+      document.getElementById('scoreModal').classList.remove('open');
+      hintBox.classList.remove('show');
+      hintBox.innerHTML = '';
+      renderLetter();
+      setPen('c');
+      updateStatsUI();
+      renderChecklist();
+      setFeedback('Tap any word on the letter using the selected highlighter pen.');
+    }
+
+    /* Hint Button: deducts -1 pt per unique target item; guides to unfound item in active pen */
+    document.getElementById('btnHint').addEventListener('click', () => {
+      if (finished) return;
+      let pool = activePen === 'c' ? C_IDS : E_IDS;
+      let targetId = pool.find((id) => !foundIds.has(id));
+      if (!targetId) {
+        const nextPen = activePen === 'c' ? 'e' : 'c';
+        pool = nextPen === 'c' ? C_IDS : E_IDS;
+        targetId = pool.find((id) => !foundIds.has(id));
+        if (!targetId) return;
+        setPen(nextPen);
+      }
+
+      if (!hintedIds.has(targetId)) {
+        hintedIds.add(targetId);
+        updateStatsUI();
+      }
+      activeHintTargetId = targetId;
+      const t = TARGETS[targetId];
+      clearParaHintGlow();
+      if (paraEls[t.p]) paraEls[t.p].classList.add('hint-para');
+      hintBox.innerHTML = `💡 <strong>Hint (${t.type === 'c' ? 'Contraction' : 'Everyday Language'}):</strong> ${t.hint}`;
+      hintBox.classList.add('show');
+    });
+
+    document.getElementById('btnPenC').addEventListener('click', () => setPen('c'));
+    document.getElementById('btnPenE').addEventListener('click', () => setPen('e'));
+
+    document.getElementById('btnRestart').addEventListener('click', async () => {
+      if (isSubmittingScore) return;
+      if (foundIds.size === 0 && hintedIds.size === 0) { resetGame(); return; }
+      const r = await Swal.fire({
+        title: 'Restart Activity?',
+        text: 'Clear all highlighted answers and start again?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#dc2626',
+        cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Restart',
+        cancelButtonText: 'Cancel'
+      });
+      if (r.isConfirmed) resetGame();
+    });
+
+    /* =====================================================================
+       4. GOOGLE SHEETS SCORE SUBMISSION
+       ===================================================================== */
+    function resolveScriptEndpoint() {
+      try { if (typeof QUIZ_CONFIG !== 'undefined' && QUIZ_CONFIG) return QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.GAS_URL || QUIZ_CONFIG.WEB_APP_URL || QUIZ_CONFIG.API_URL || QUIZ_CONFIG.url || ''; } catch (_) {}
+      try { if (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) return GOOGLE_SCRIPT_URL; } catch (_) {}
+      try { if (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) return SCRIPT_URL; } catch (_) {}
+      try { if (typeof WEB_APP_URL !== 'undefined' && WEB_APP_URL) return WEB_APP_URL; } catch (_) {}
+      try { if (typeof API_URL !== 'undefined' && API_URL) return API_URL; } catch (_) {}
+      return (window.QUIZ_CONFIG && (window.QUIZ_CONFIG.SCRIPT_URL || window.QUIZ_CONFIG.GAS_URL || window.QUIZ_CONFIG.WEB_APP_URL || window.QUIZ_CONFIG.API_URL || window.QUIZ_CONFIG.url)) ||
+        window.GOOGLE_SCRIPT_URL || window.SCRIPT_URL || window.WEB_APP_URL || window.API_URL || '';
+    }
+
+    async function finishActivity() {
+      playFanfare();
+      const rawPts = foundIds.size * POINTS_PER_ITEM;
+      const pen = hintedIds.size;
+      const netScore = Math.max(0, rawPts - pen);
+
+      document.getElementById('finalNetScore').textContent = netScore;
+      document.getElementById('resFoundCount').textContent = foundIds.size;
+      document.getElementById('resRawPts').textContent = rawPts;
+      document.getElementById('resHintCount').textContent = pen;
+      document.getElementById('resHintPts').textContent = `-${pen}`;
+      document.getElementById('resFinalText').textContent = `${netScore} / ${MAX_SCORE}`;
+
+      const btnAgain = document.getElementById('btnPlayAgain');
+      btnAgain.disabled = true;
+
+      const status = document.getElementById('saveStatus');
+      status.className = 'save-status';
+      status.textContent = '⏳ Saving score to Google Sheets...';
+      document.getElementById('scoreModal').classList.add('open');
+
+      if (isSubmittingScore) return;
+      isSubmittingScore = true;
+      const payload = {
+        name: currentStudent ? currentStudent.name : 'Guest',
+        room: currentStudent ? currentStudent.room : '-',
+        studentId: currentStudent ? currentStudent.studentId : '00000',
+        lesson: LESSON_NAME,
+        score: netScore,
+        maxScore: MAX_SCORE
+      };
+
+      try {
+        if (typeof window.submitQuizScore === 'function') {
+          await window.submitQuizScore(payload);
+        } else {
+          const endpoint = resolveScriptEndpoint();
+          if (!endpoint) throw new Error('Endpoint not found in quiz-config.js');
+          await fetch(endpoint, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        }
+        status.className = 'save-status success';
+        status.textContent = '✅ Score saved successfully!';
+      } catch (err) {
+        console.error(err);
+        status.className = 'save-status error';
+        status.textContent = '⚠️ Could not save score. Please check connection.';
+      } finally {
+        isSubmittingScore = false;
+        btnAgain.disabled = false;
+      }
+    }
+
+    document.getElementById('btnPlayAgain').addEventListener('click', resetGame);
+
+    /* =====================================================================
+       5. ENGLISH-ONLY LOGIN & ACCOUNT SWITCHING
+       ===================================================================== */
+    const loginModal = document.getElementById('loginModal');
+    const loginForm = document.getElementById('loginForm');
+    const inputFullName = document.getElementById('inputFullName');
+    const inputRoom = document.getElementById('inputRoom');
+    const inputStudentId = document.getElementById('inputStudentId');
+    const loginError = document.getElementById('loginError');
+    const profileBar = document.getElementById('profileBar');
+
+    function formatThaiRoom(raw) {
+      const val = raw.trim().replace(/\s+/g, '');
+      if (!val) return '';
+      if (/^ม\.\d+\/\d+$/.test(val)) return val;
+      if (/^ม\d+\/\d+$/.test(val)) return 'ม.' + val.slice(1);
+      if (/^\d+\/\d+$/.test(val)) return 'ม.' + val;
+      return val;
+    }
+    inputRoom.addEventListener('blur', () => { if (inputRoom.value.trim()) inputRoom.value = formatThaiRoom(inputRoom.value); });
+
+    function renderProfileBar() {
+      if (!currentStudent) { profileBar.classList.remove('visible'); return; }
+      document.getElementById('studentAvatar').textContent = currentStudent.name.charAt(0).toUpperCase();
+      document.getElementById('displayStudentName').textContent = currentStudent.name;
+      document.getElementById('displayStudentInfo').textContent = `${currentStudent.room} • ID: ${currentStudent.studentId}`;
+      profileBar.classList.add('visible');
+    }
+
+    function openLoginModal() {
+      loginError.textContent = '';
+      loginModal.classList.add('open');
+      setTimeout(() => inputFullName.focus(), 100);
+    }
+
+    function loadSavedStudent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.studentId) {
+          currentStudent = saved; renderProfileBar(); return;
+        }
+      } catch (_) {}
+      openLoginModal();
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inputFullName.value.trim();
+      const room = formatThaiRoom(inputRoom.value);
+      const studentId = inputStudentId.value.trim();
+
+      if (!name) { loginError.textContent = 'Please enter your full name.'; inputFullName.focus(); return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room.'; inputRoom.focus(); return; }
+      if (!/^\d{5}$/.test(studentId)) { loginError.textContent = 'Please enter a valid 5-digit student ID.'; inputStudentId.focus(); return; }
+
+      inputRoom.value = room;
+      currentStudent = { name, room, studentId };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentStudent));
+      loginError.textContent = '';
+      loginModal.classList.remove('open');
+      renderProfileBar();
+    });
+
+    document.getElementById('btnSwitchAccount').addEventListener('click', async () => {
+      const r = await Swal.fire({
+        title: 'Switch Account?',
+        text: 'Sign out current student and open check-in for a new student?',
+        icon: 'question', showCancelButton: true,
+        confirmButtonColor: '#c2410c', cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Yes, Switch', cancelButtonText: 'Cancel'
+      });
+      if (r.isConfirmed) {
+        clearTimeout(finishTimer);
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        localStorage.removeItem(STORAGE_KEY);
+        currentStudent = null;
+        isSubmittingScore = false;
+        profileBar.classList.remove('visible');
+        inputFullName.value = ''; inputRoom.value = ''; inputStudentId.value = '';
+        resetGame();
+        openLoginModal();
+      }
+    });
+
+    /* Init */
+    resetGame();
+    loadSavedStudent();
+  </script>
+</body>
+</html>
