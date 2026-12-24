@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
 
   <style>
@@ -190,12 +189,21 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       font-family: 'Fredoka', 'Prompt', sans-serif; font-weight: 600; font-size: 0.82rem;
       padding: 7px 12px; border-radius: 11px; border: none; cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
     }
-    .btn-3d.gold { background: var(--gold); color: #451a03; box-shadow: 0 3px 0 var(--gold-dark); }
-    .btn-3d.gold:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--gold-dark); }
+    .btn-3d.lg { font-size: 0.95rem; padding: 11px 18px; border-radius: 14px; }
+    .btn-3d:focus-visible { outline: 3px solid rgba(29, 78, 216, 0.35); outline-offset: 2px; }
+    .btn-3d:hover:not(:disabled) { filter: brightness(1.03); }
+    .btn-3d.gold { background: var(--gold); color: #451a03; box-shadow: 0 4px 0 var(--gold-dark); }
+    .btn-3d.gold:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--gold-dark); }
     .btn-3d.terra { background: var(--terra); color: #fff; box-shadow: 0 4px 0 var(--terra-dark); }
     .btn-3d.terra:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--terra-dark); }
+    .btn-3d.crimson { background: var(--crimson); color: #fff; box-shadow: 0 4px 0 var(--crimson-dark); }
+    .btn-3d.crimson:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--crimson-dark); }
+    .btn-3d.royal { background: var(--royal); color: #fff; box-shadow: 0 4px 0 var(--royal-deep); }
+    .btn-3d.royal:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--royal-deep); }
+    .btn-3d.muted { background: #e2e8f0; color: #334155; box-shadow: 0 4px 0 #cbd5e1; }
+    .btn-3d.muted:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
     .btn-3d.ghost-red { background: #fee2e2; color: var(--crimson-dark); box-shadow: 0 3px 0 #fca5a5; }
     .btn-3d:disabled { background: #cbd5e1 !important; color: #64748b !important; box-shadow: 0 3px 0 #94a3b8 !important; cursor: not-allowed; }
 
@@ -329,7 +337,6 @@
       font-weight: 600;
       border-bottom: 2.5px solid var(--pen-e);
     }
-    /* Overlapping chunk: contraction + everyday sentence */
     .chunk.hl-c.hl-e {
       background: var(--pen-e-bg);
       color: var(--pen-c-text);
@@ -348,9 +355,13 @@
       0% { filter: brightness(1.08); }
       100% { filter: brightness(1); }
     }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-    /* Found Checklist (2 Clean Columns) */
+    /* Found Checklist */
     .checklist-card {
       background: #ffffff;
       border: 2px solid #fed7aa;
@@ -387,17 +398,98 @@
       font-size: 0.85rem; box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
     }
 
-    /* Modals */
+    /* Unified Airmail Modals (Login, Score & Custom Alert/Confirm Dialogs) */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 10000; background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
-    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
-    .modal-card {
-      width: 100%; max-width: 430px; background: #fff; border-radius: 22px;
-      padding: 26px 22px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.3);
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.16s ease; }
+    .modal-backdrop.top-layer { z-index: 11000; }
+
+    .modal-card, .dialog-card {
+      position: relative;
+      width: 100%; max-width: 420px;
+      background: var(--paper);
+      border-radius: 24px;
+      padding: 32px 24px 24px;
       border: 2px solid #fed7aa;
+      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.34);
+      overflow: hidden;
+      animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .modal-card::before, .dialog-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 8px;
+      background: repeating-linear-gradient(
+        135deg,
+        #dc2626 0 12px, #ffffff 12px 20px,
+        #1d4ed8 20px 32px, #ffffff 32px 40px
+      );
+    }
+
+    /* Alert Dialog Variant Accents */
+    .dialog-card { max-width: 396px; text-align: center; padding: 34px 24px 24px; }
+    .dialog-card.v-warn { border-color: #fcd34d; }
+    .dialog-card.v-danger { border-color: #fca5a5; }
+    .dialog-card.v-confirm { border-color: #93c5fd; }
+
+    .dlg-icon-wrap {
+      width: 72px; height: 72px; margin: 0 auto 14px;
+      border-radius: 50%; display: grid; place-items: center;
+      position: relative;
+    }
+    .v-warn .dlg-icon-wrap {
+      background: linear-gradient(145deg, #fef3c7, #fde68a);
+      box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.14), 0 8px 18px rgba(180, 83, 9, 0.18);
+    }
+    .v-danger .dlg-icon-wrap {
+      background: linear-gradient(145deg, #fee2e2, #fecaca);
+      box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.12), 0 8px 18px rgba(153, 27, 27, 0.18);
+    }
+    .v-confirm .dlg-icon-wrap {
+      background: linear-gradient(145deg, #dbeafe, #bfdbfe);
+      box-shadow: 0 0 0 8px rgba(29, 78, 216, 0.12), 0 8px 18px rgba(30, 58, 138, 0.16);
+    }
+
+    .dlg-tag {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif; font-size: 0.72rem;
+      letter-spacing: 0.6px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; font-weight: 600;
+    }
+    .v-warn .dlg-tag { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .v-danger .dlg-tag { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .v-confirm .dlg-tag { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+
+    .dlg-title {
+      font-family: 'Fredoka', sans-serif; font-size: 1.65rem;
+      line-height: 1.15; margin-bottom: 10px;
+    }
+    .v-warn .dlg-title { color: #78350f; }
+    .v-danger .dlg-title { color: #991b1b; }
+    .v-confirm .dlg-title { color: var(--royal-deep); }
+
+    .dlg-reason {
+      font-size: 0.88rem; color: var(--muted); line-height: 1.48;
+      background: #ffffff; border: 1px solid #e7d8c3;
+      border-radius: 12px; padding: 9px 12px; margin-bottom: 12px;
+    }
+
+    .dlg-callout {
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 20px;
+      text-align: center; line-height: 1.48; border-left: 4px solid;
+    }
+    .v-warn .dlg-callout { background: #fffbeb; border-color: var(--gold); color: #78350f; }
+    .v-danger .dlg-callout { background: #fef2f2; border-color: var(--crimson); color: #7f1d1d; }
+    .v-confirm .dlg-callout { background: #eff6ff; border-color: var(--royal); color: #1e3a8a; }
+    .dlg-main-msg { font-weight: 700; font-size: 0.98rem; margin-bottom: 2px; }
+    .dlg-sub-msg { font-size: 0.84rem; opacity: 0.9; }
+
+    .dlg-actions { display: flex; gap: 10px; justify-content: center; }
+    .dlg-actions .btn-3d { flex: 1; min-width: 0; }
+
     .modal-tag { display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.78rem; background: #ffedd5; color: var(--terra-dark); padding: 5px 12px; border-radius: 999px; margin-bottom: 8px; }
     .modal-title { font-family: 'Fredoka', sans-serif; font-size: 1.55rem; color: var(--ink); margin-bottom: 6px; }
     .modal-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
@@ -406,7 +498,7 @@
     .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
     .form-group input {
       width: 100%; padding: 11px 14px; border-radius: 13px; border: 2px solid #cbd5e1;
-      font-family: 'Prompt', sans-serif; font-size: 0.95rem; outline: none;
+      background: #fff; font-family: 'Prompt', sans-serif; font-size: 0.95rem; outline: none;
     }
     .form-group input:focus { border-color: var(--terra); box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.14); }
     .form-error { color: var(--crimson-dark); font-size: 0.84rem; font-weight: 500; min-height: 20px; margin-bottom: 10px; }
@@ -420,7 +512,7 @@
     .score-circle .big { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; line-height: 1; }
     .score-circle .small { font-size: 0.82rem; opacity: 0.94; }
 
-    .breakdown-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem; }
+    .breakdown-box { background: #fff; border: 1.5px solid #e7d8c3; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem; }
     .breakdown-row { display: flex; justify-content: space-between; padding: 4px 0; }
     .breakdown-row.total { border-top: 1.5px dashed #cbd5e1; margin-top: 6px; padding-top: 8px; font-weight: 700; color: var(--terra-dark); font-size: 1rem; }
 
@@ -432,6 +524,7 @@
       .letter-paper { padding: 26px 16px 20px; font-size: 1.02rem; line-height: 2rem; }
       .attached-photo { float: none; width: min(195px, 72%); margin: 0 auto 14px; transform: rotate(1deg); }
       .pen-btn { font-size: 0.82rem; padding: 8px 8px; gap: 5px; }
+      .dialog-card { padding: 30px 18px 20px; }
     }
   </style>
 </head>
@@ -527,6 +620,24 @@
     </section>
   </main>
 
+  <!-- CUSTOM THEMED ALERT / CONFIRM DIALOG -->
+  <div id="appDialog" class="modal-backdrop top-layer" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div id="dlgCard" class="dialog-card v-warn">
+      <div id="dlgIconWrap" class="dlg-icon-wrap" aria-hidden="true"></div>
+      <span id="dlgTag" class="dlg-tag"></span>
+      <h2 id="dlgTitle" class="dlg-title"></h2>
+      <div id="dlgReason" class="dlg-reason"></div>
+      <div class="dlg-callout">
+        <div id="dlgMainMsg" class="dlg-main-msg"></div>
+        <div id="dlgSubMsg" class="dlg-sub-msg"></div>
+      </div>
+      <div class="dlg-actions">
+        <button id="dlgCancel" class="btn-3d lg muted" type="button">Cancel</button>
+        <button id="dlgConfirm" class="btn-3d lg gold" type="button">OK, Got It</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ENGLISH-ONLY LOGIN MODAL -->
   <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
     <div class="modal-card">
@@ -548,7 +659,7 @@
           <input id="inputStudentId" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
         </div>
         <div id="loginError" class="form-error"></div>
-        <button type="submit" class="btn-3d terra" style="width:100%;">Start Lesson →</button>
+        <button type="submit" class="btn-3d lg terra" style="width:100%;">Start Lesson →</button>
       </form>
     </div>
   </div>
@@ -581,7 +692,7 @@
 
       <div id="saveStatus" class="save-status">⏳ Saving score to Google Sheets...</div>
 
-      <button id="btnPlayAgain" class="btn-3d gold" type="button" style="width:100%;" disabled>Play Again</button>
+      <button id="btnPlayAgain" class="btn-3d lg gold" type="button" style="width:100%;" disabled>Play Again</button>
     </div>
   </div>
 
@@ -655,6 +766,62 @@
         { t: 'See you in two weeks.', e: 'e4' }
       ]
     ];
+
+    /* Inline SVG icons for custom Airmail dialogs */
+    const DIALOG_ICONS = {
+      warn: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      danger: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+      confirm: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>`
+    };
+
+    function showAppDialog({ variant = 'warn', tag = '', title = '', reason = '', mainMsg = '', subMsg = '', confirmText = 'OK', cancelText = '' }) {
+      return new Promise((resolve) => {
+        const dlg = document.getElementById('appDialog');
+        const card = document.getElementById('dlgCard');
+        card.className = `dialog-card v-${variant}`;
+
+        document.getElementById('dlgIconWrap').innerHTML = DIALOG_ICONS[variant] || DIALOG_ICONS.warn;
+
+        const tagEl = document.getElementById('dlgTag');
+        tagEl.textContent = tag;
+        tagEl.style.display = tag ? 'inline-block' : 'none';
+
+        document.getElementById('dlgTitle').textContent = title;
+
+        const reasonEl = document.getElementById('dlgReason');
+        reasonEl.textContent = reason;
+        reasonEl.style.display = reason ? 'block' : 'none';
+
+        document.getElementById('dlgMainMsg').textContent = mainMsg;
+
+        const subEl = document.getElementById('dlgSubMsg');
+        subEl.textContent = subMsg;
+        subEl.style.display = subMsg ? 'block' : 'none';
+
+        const btnOk = document.getElementById('dlgConfirm');
+        const btnCancel = document.getElementById('dlgCancel');
+        btnOk.textContent = confirmText;
+        btnOk.className = `btn-3d lg ${variant === 'danger' ? 'crimson' : variant === 'confirm' ? 'royal' : 'gold'}`;
+
+        if (cancelText) {
+          btnCancel.textContent = cancelText;
+          btnCancel.style.display = 'inline-flex';
+        } else {
+          btnCancel.style.display = 'none';
+        }
+
+        const close = (val) => {
+          dlg.classList.remove('open');
+          btnOk.onclick = null;
+          btnCancel.onclick = null;
+          resolve(val);
+        };
+        btnOk.onclick = () => close(true);
+        btnCancel.onclick = () => close(false);
+        dlg.classList.add('open');
+        setTimeout(() => btnOk.focus(), 40);
+      });
+    }
 
     /* Image fallback */
     const letterPhotoImg = document.getElementById('letterPhotoImg');
@@ -748,7 +915,7 @@
         livesPill.textContent = `${hearts} ${mistakes}/${MAX_MISTAKES}`;
         livesPill.className = 'stat-pill lives' + (mistakes === 2 ? ' warn' : '');
       } else {
-        livesPill.textContent = `⚠️ 1 Left! (${MAX_MISTAKES}/${MAX_MISTAKES})`;
+        livesPill.textContent = `1 Left! (${MAX_MISTAKES}/${MAX_MISTAKES})`;
         livesPill.className = 'stat-pill lives danger';
       }
     }
@@ -820,7 +987,6 @@
       setTimeout(() => el.classList.remove('wrong-flash'), 440);
     }
 
-    /* Handles wrong taps: 1-2 warn gently, 3 shows Last Chance alert, 4 resets letter */
     async function registerMistake(el, reason) {
       mistakes++;
       flashWrong(el);
@@ -830,13 +996,14 @@
       if (mistakes > MAX_MISTAKES) {
         playResetSfx();
         isAlertOpen = true;
-        await Swal.fire({
-          icon: 'error',
-          title: 'Starting Over! 🔄',
-          html: 'You tapped wrong <strong>4 times</strong>.<br>ระบบเริ่มหาใหม่ทั้งหมด — อ่านให้ดีก่อนแตะนะครับ',
-          confirmButtonColor: '#dc2626',
-          confirmButtonText: 'Try Again',
-          allowOutsideClick: false
+        await showAppDialog({
+          variant: 'danger',
+          tag: 'ATTEMPTS USED • 4 / 4',
+          title: 'Starting Over!',
+          reason: 'You tapped wrong 4 times.',
+          mainMsg: 'ระบบเริ่มหาใหม่ทั้งหมดแล้ว',
+          subMsg: 'อ่านจดหมายให้ดีก่อนแตะรอบใหม่ (คะแนน Hint เดิมยังอยู่)',
+          confirmText: 'Try Again'
         });
         isAlertOpen = false;
         resetGame(true);
@@ -844,18 +1011,19 @@
         return;
       }
 
-      // 3rd mistake -> explicit Last Chance warning
+      // 3rd mistake -> Final Warning custom Airmail dialog
       if (mistakes === MAX_MISTAKES) {
         playWarn();
-        setFeedback('⚠️ Last chance! 1 more wrong tap will start over (เหลืออีก 1 ครั้งระบบจะเริ่มใหม่)', 'final');
+        setFeedback('Last chance! 1 more wrong tap will start over.', 'final');
         isAlertOpen = true;
-        await Swal.fire({
-          icon: 'warning',
-          title: 'Last Chance! ⚠️',
-          html: `${reason}<br><br><strong>คุณเหลือเพียง 1 ครั้ง!</strong><br>หากกดผิดอีกครั้ง ระบบจะล้างคำตอบและเริ่มหาใหม่ทั้งหมด`,
-          confirmButtonColor: '#f59e0b',
-          confirmButtonText: 'OK, Got It',
-          allowOutsideClick: false
+        await showAppDialog({
+          variant: 'warn',
+          tag: 'FINAL WARNING • 3 / 3',
+          title: 'Last Chance!',
+          reason,
+          mainMsg: 'เหลือโอกาสอีกเพียง 1 ครั้ง!',
+          subMsg: 'หากกดผิดอีกครั้ง ระบบจะล้างคำตอบและเริ่มหาใหม่ทั้งหมด',
+          confirmText: 'OK, Got It'
         });
         isAlertOpen = false;
         return;
@@ -888,7 +1056,7 @@
           setFeedback(`✅ Contraction found: "${TARGETS[chunk.c].label}" (+2 pts)`, 'ok-c');
           afterFoundCheck('c');
         } else if (chunk.e && !foundIds.has(chunk.e)) {
-          registerMistake(el, 'Wrong pen! Switch to the 🔵 Blue pen for everyday phrases.');
+          registerMistake(el, 'Wrong pen! Switch to the Blue pen for everyday phrases.');
         } else {
           registerMistake(el, chunk.missC || "Not a contraction — look for short forms with an apostrophe (').");
         }
@@ -910,7 +1078,7 @@
           setFeedback('✅ Everyday language found! (+2 pts)', 'ok-e');
           afterFoundCheck('e');
         } else if (chunk.c && !foundIds.has(chunk.c)) {
-          registerMistake(el, "Wrong pen! Switch to the 🟢 Green pen for contractions.");
+          registerMistake(el, 'Wrong pen! Switch to the Green pen for contractions.');
         } else {
           registerMistake(el, 'Not an everyday chat expression — try greetings, exclamations, or closing lines.');
         }
@@ -934,12 +1102,12 @@
       if (lastKind === 'c' && cDone && !eDone) {
         setTimeout(() => {
           setPen('e');
-          setFeedback('✅ All 4 contractions found! Switched to 🔵 Everyday Language.', 'ok-e');
+          setFeedback('✅ All 4 contractions found! Switched to Everyday Language.', 'ok-e');
         }, 420);
       } else if (lastKind === 'e' && eDone && !cDone) {
         setTimeout(() => {
           setPen('c');
-          setFeedback('✅ All 4 everyday phrases found! Switched to 🟢 Contractions.', 'ok-c');
+          setFeedback('✅ All 4 everyday phrases found! Switched to Contractions.', 'ok-c');
         }, 420);
       }
     }
@@ -1016,15 +1184,17 @@
       if (isSubmittingScore || isAlertOpen) return;
       if (foundIds.size === 0 && mistakes === 0) { resetGame(true); return; }
       isAlertOpen = true;
-      const r = await Swal.fire({
+      const ok = await showAppDialog({
+        variant: 'danger',
+        tag: 'CONFIRM RESET',
         title: 'Restart Activity?',
-        text: 'Clear all highlighted answers and start again? (Hint penalty stays)',
-        icon: 'question', showCancelButton: true,
-        confirmButtonColor: '#dc2626', cancelButtonColor: '#94a3b8',
-        confirmButtonText: 'Yes, Restart', cancelButtonText: 'Cancel'
+        mainMsg: 'Clear all highlighted answers?',
+        subMsg: 'Your hint penalty will remain active.',
+        confirmText: 'Yes, Restart',
+        cancelText: 'Cancel'
       });
       isAlertOpen = false;
-      if (r.isConfirmed) resetGame(true);
+      if (ok) resetGame(true);
     });
 
     /* =====================================================================
@@ -1164,15 +1334,17 @@
     document.getElementById('btnSwitchAccount').addEventListener('click', async () => {
       if (isAlertOpen) return;
       isAlertOpen = true;
-      const r = await Swal.fire({
+      const ok = await showAppDialog({
+        variant: 'confirm',
+        tag: 'ACCOUNT',
         title: 'Switch Account?',
-        text: 'Sign out current student and open check-in for a new student?',
-        icon: 'question', showCancelButton: true,
-        confirmButtonColor: '#c2410c', cancelButtonColor: '#94a3b8',
-        confirmButtonText: 'Yes, Switch', cancelButtonText: 'Cancel'
+        mainMsg: 'Sign out current student?',
+        subMsg: 'Open Student Check-In for a new student.',
+        confirmText: 'Yes, Switch',
+        cancelText: 'Cancel'
       });
       isAlertOpen = false;
-      if (r.isConfirmed) {
+      if (ok) {
         clearTimeout(finishTimer);
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         localStorage.removeItem(STORAGE_KEY);
