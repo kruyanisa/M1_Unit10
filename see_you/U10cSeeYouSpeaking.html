@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M.1 Unit 10c: See you! – Speaking Studio</title>
+  <title>M.1 Unit 10c: See you! – Speaking</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,7 +45,7 @@
         radial-gradient(circle at 50% 96%, rgba(194, 65, 12, 0.11) 0%, transparent 45%);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 56px;
+      padding-bottom: 52px;
     }
 
     /* Sticky Student Profile Bar */
@@ -75,7 +75,7 @@
       padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
     }
 
-    .app-wrap { max-width: 880px; margin: 0 auto; padding: 18px 14px 36px; }
+    .app-wrap { max-width: 820px; margin: 0 auto; padding: 18px 14px 32px; }
 
     /* Hero */
     .hero { text-align: center; margin-bottom: 14px; }
@@ -88,151 +88,65 @@
     }
     .hero h1 {
       font-family: 'Fredoka', sans-serif;
-      font-size: clamp(1.6rem, 4.8vw, 2.3rem);
+      font-size: clamp(1.6rem, 4.8vw, 2.25rem);
       color: var(--terra-dark); line-height: 1.15; margin-bottom: 4px;
     }
     .hero h1 span { color: var(--royal); }
     .hero p { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
 
-    /* Mode Tabs */
-    .mode-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-      max-width: 540px; margin: 0 auto 14px;
-    }
-    .tab-btn {
-      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.95rem; font-weight: 600;
-      padding: 12px 14px; border-radius: 15px; border: 2px solid #fed7aa;
-      background: #fff; color: var(--terra-dark); cursor: pointer;
-      box-shadow: 0 4px 0 #fed7aa; transition: all 0.14s ease;
-    }
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--terra), var(--terra-dark));
-      border-color: #7c2d12; color: #fff;
-      box-shadow: 0 4px 0 #7c2d12;
-    }
-    .tab-btn:active { transform: translateY(2px); }
-
-    /* Status Toolbar */
-    .toolbar-card {
-      background: #ffffff;
-      border: 2px solid #fed7aa;
-      border-radius: 18px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(154, 52, 18, 0.07);
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .status-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; flex-wrap: wrap;
-    }
-    .pill-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .stat-pill {
-      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
-      padding: 5px 11px; border-radius: 999px;
-      background: #eff6ff; color: var(--royal-deep);
-    }
-    .stat-pill.score { background: var(--green-bg); color: #14532d; }
-    .stat-pill.penalty { background: var(--gold-soft); color: var(--gold-dark); }
-
-    .progress-track { width: 100%; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-    .progress-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--terra), var(--gold), var(--green));
-      transition: width 0.3s ease;
-    }
-
-    .feedback-bar {
-      min-height: 28px; display: flex; align-items: center; justify-content: center;
-      text-align: center; font-size: 0.87rem; font-weight: 600;
-      border-radius: 10px; padding: 5px 10px;
-      background: #f8fafc; color: var(--muted);
-    }
-    .feedback-bar.ok { background: var(--green-bg); color: #14532d; }
-    .feedback-bar.warn { background: var(--gold-soft); color: #92400e; }
-    .feedback-bar.err { background: #fee2e2; color: var(--crimson-dark); }
-    .feedback-bar.live { background: #dbeafe; color: var(--royal-deep); }
-
-    .hint-box {
-      display: none;
-      background: #fffbeb; border: 1.5px dashed var(--gold-dark);
-      border-radius: 12px; padding: 9px 12px;
-      font-size: 0.86rem; color: #92400e; line-height: 1.48; text-align: center;
-    }
-    .hint-box.show { display: block; animation: fadeIn 0.2s ease; }
-
-    /* Powerful Voice Studio Bar */
+    /* Compact Voice Studio Bar */
     .studio-bar {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; flex-wrap: wrap;
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #7c2d12 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      border: 2px solid var(--gold);
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
+      color: #fff; border-radius: 16px; padding: 10px 14px;
+      margin-bottom: 14px; border: 2px solid var(--gold);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2);
     }
-    .studio-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; flex-wrap: wrap; }
+    .studio-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; flex-wrap: wrap; }
     .studio-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-family: 'Fredoka', sans-serif; font-size: 0.78rem;
-      color: #fef08a; white-space: nowrap; letter-spacing: 0.3px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.76rem;
+      color: #fef08a; white-space: nowrap;
     }
-
-    .eq-bars {
-      display: inline-flex; align-items: flex-end; gap: 3px;
-      height: 20px; width: 28px; flex-shrink: 0;
-    }
-    .eq-bars span {
-      display: block; width: 4px; height: 5px;
-      border-radius: 99px; background: #94a3b8;
-      transition: height 0.15s ease, background-color 0.2s ease;
-    }
-    .eq-bars.playing span {
-      background: #fde047;
-      animation: eqBounce 0.55s ease-in-out infinite alternate;
-    }
-    .eq-bars.recording span {
-      background: #fb7185;
-      animation: eqBounce 0.38s ease-in-out infinite alternate;
-    }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; width: 26px; flex-shrink: 0; }
+    .eq-bars span { display: block; width: 4px; height: 5px; border-radius: 99px; background: #94a3b8; transition: height 0.15s ease; }
+    .eq-bars.playing span { background: #fde047; animation: eqBounce 0.5s ease-in-out infinite alternate; }
+    .eq-bars.recording span { background: #fb7185; animation: eqBounce 0.35s ease-in-out infinite alternate; }
     .eq-bars span:nth-child(2) { animation-delay: 0.12s; }
     .eq-bars span:nth-child(3) { animation-delay: 0.24s; }
     .eq-bars span:nth-child(4) { animation-delay: 0.08s; }
     .eq-bars span:nth-child(5) { animation-delay: 0.2s; }
-    @keyframes eqBounce { 0% { height: 4px; } 100% { height: 20px; } }
+    @keyframes eqBounce { 0% { height: 4px; } 100% { height: 18px; } }
 
     .voice-select {
-      max-width: 220px; min-width: 150px; flex: 1;
-      font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 500;
+      max-width: 210px; min-width: 140px; flex: 1;
+      font-family: 'Prompt', sans-serif; font-size: 0.78rem; font-weight: 500;
       color: #0f172a; background: #fffdf5;
-      border: 1.5px solid #fde68a; border-radius: 10px;
-      padding: 6px 10px; outline: none; cursor: pointer;
+      border: 1.5px solid #fde68a; border-radius: 9px;
+      padding: 5px 9px; outline: none; cursor: pointer;
     }
-    .tone-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .tone-group { display: flex; align-items: center; gap: 5px; }
     .tone-btn {
-      font-family: 'Fredoka', sans-serif; font-size: 0.76rem; font-weight: 600;
-      padding: 6px 10px; border-radius: 9px; border: 1.5px solid rgba(255, 255, 255, 0.28);
+      font-family: 'Fredoka', sans-serif; font-size: 0.74rem; font-weight: 600;
+      padding: 5px 9px; border-radius: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.12); color: #f8fafc; cursor: pointer;
-      transition: all 0.14s ease;
     }
     .tone-btn.active {
       background: var(--gold); border-color: #fef08a; color: #451a03;
-      box-shadow: 0 3px 0 var(--gold-dark);
+      box-shadow: 0 2px 0 var(--gold-dark);
     }
 
     /* 3D Buttons */
     .btn-3d {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      font-family: 'Fredoka', 'Prompt', sans-serif; font-weight: 600; font-size: 0.84rem;
-      padding: 8px 13px; border-radius: 11px; border: none; cursor: pointer;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-weight: 600; font-size: 0.85rem;
+      padding: 8px 14px; border-radius: 11px; border: none; cursor: pointer;
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
       white-space: nowrap;
     }
-    .btn-3d.lg { font-size: 0.96rem; padding: 12px 20px; border-radius: 14px; }
+    .btn-3d.lg { font-size: 1rem; padding: 12px 24px; border-radius: 14px; }
     .btn-3d:hover:not(:disabled) { filter: brightness(1.04); }
-    .btn-3d:focus-visible { outline: 3px solid rgba(29, 78, 216, 0.35); outline-offset: 2px; }
     .btn-3d.gold { background: var(--gold); color: #451a03; box-shadow: 0 4px 0 var(--gold-dark); }
     .btn-3d.gold:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--gold-dark); }
     .btn-3d.terra { background: var(--terra); color: #fff; box-shadow: 0 4px 0 var(--terra-dark); }
@@ -253,65 +167,8 @@
     }
     .btn-3d:disabled { background: #cbd5e1 !important; color: #64748b !important; box-shadow: 0 3px 0 #94a3b8 !important; cursor: not-allowed; }
 
-    .panel { display: none; }
-    .panel.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* TAB 1: Mind Map Plan Builder Cards */
-    .builder-grid { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
-    .q-card {
-      position: relative; background: var(--paper);
-      border: 2px solid var(--border); border-radius: 20px;
-      padding: 18px 18px 16px;
-      box-shadow: 0 8px 20px rgba(154, 52, 18, 0.07);
-      overflow: hidden; transition: border-color 0.2s ease;
-    }
-    .q-card.done { border-color: #86efac; }
-    .q-card.is-hinted { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2); }
-    .q-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-    .q-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .q-num {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: var(--royal-deep); color: #fef08a;
-      font-family: 'Fredoka', sans-serif; font-size: 0.85rem; font-weight: 700;
-      display: grid; place-items: center; flex-shrink: 0;
-    }
-    .q-card.done .q-num { background: var(--green); color: #fff; }
-    .q-title { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.08rem; color: var(--ink); }
-    .mm-tag {
-      font-family: 'Fredoka', sans-serif; font-size: 0.68rem; font-weight: 600;
-      padding: 3px 9px; border-radius: 999px;
-      background: #ecfccb; color: #3f6212; border: 1px solid #bef264;
-      text-transform: uppercase; letter-spacing: 0.4px;
-    }
-    .q-sub-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin: 8px 0 6px; }
-
-    .chip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    @media (max-width: 720px) { .chip-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 420px) { .chip-grid { grid-template-columns: 1fr; } }
-
-    .opt-chip {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; text-align: center; padding: 11px 10px; border-radius: 14px;
-      border: 2px solid #cbd5e1; background: #ffffff; color: var(--ink);
-      cursor: pointer; font-family: 'Prompt', sans-serif;
-      box-shadow: 0 3px 0 #cbd5e1; transition: all 0.13s ease;
-    }
-    .opt-chip:hover { border-color: var(--royal); background: #eff6ff; }
-    .opt-chip:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
-    .opt-chip.selected {
-      background: linear-gradient(155deg, var(--royal), var(--royal-deep));
-      border-color: #172554; color: #ffffff; box-shadow: 0 4px 0 #172554;
-    }
-    .opt-chip .em { font-size: 1.55rem; line-height: 1.1; }
-    .opt-chip .lbl { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.92rem; font-weight: 600; line-height: 1.2; }
-    .opt-chip .th { font-size: 0.72rem; color: var(--muted); line-height: 1.2; }
-    .opt-chip.selected .th { color: #bfdbfe; }
-
-    .cta-row { text-align: center; margin-top: 8px; }
-
-    /* TAB 2: Airmail Postcard Q&A Speak Check */
-    .speech-paper {
+    /* Airmail Main Stage Card */
+    .airmail-card {
       position: relative;
       background-color: var(--paper);
       background-image:
@@ -322,110 +179,182 @@
       background-repeat: no-repeat, repeat;
       border: 2px solid var(--border);
       border-radius: 22px;
-      padding: 28px 18px 20px;
+      padding: 28px 20px 22px;
       box-shadow: var(--shadow-card);
-      margin-bottom: 16px;
+      overflow: hidden;
     }
-    .speech-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .speech-head h2 { font-family: 'Fredoka', sans-serif; font-size: 1.22rem; color: var(--terra-dark); }
 
-    .speak-list { display: flex; flex-direction: column; gap: 13px; }
-    .speak-card {
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* VIEW 1: QUICK SETUP + START */
+    .setup-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .setup-head h2 { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; color: var(--terra-dark); }
+    .setup-sub { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+    .plan-rows { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .plan-row {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #fed7aa;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .pr-label {
+      display: flex; align-items: center; gap: 7px;
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.88rem;
+      color: var(--royal-deep); margin-bottom: 7px;
+    }
+    .pr-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--royal-deep); color: #fef08a;
+      font-size: 0.74rem; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .pr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pr-chip {
+      font-family: 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+      cursor: pointer; transition: all 0.13s ease;
+    }
+    .pr-chip:hover { border-color: var(--royal); background: #eff6ff; }
+    .pr-chip.selected {
+      background: var(--royal); border-color: var(--royal-deep); color: #fff;
+      box-shadow: 0 3px 0 var(--royal-deep);
+    }
+    .pr-sub-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .pr-mini-lbl { font-size: 0.74rem; font-weight: 600; color: var(--muted); min-width: 68px; }
+
+    .start-cta-wrap { text-align: center; }
+
+    /* VIEW 2: ACTIVE Q&A INTERVIEW (1 QUESTION AT A TIME) */
+    .qa-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .pill-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stat-pill {
+      font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px;
+      background: #dbeafe; color: var(--royal-deep);
+    }
+    .stat-pill.score { background: var(--green-bg); color: #14532d; }
+    .stat-pill.penalty { background: var(--gold-soft); color: var(--gold-dark); }
+
+    .progress-track { width: 100%; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--terra), var(--gold), var(--green));
+      transition: width 0.3s ease;
+    }
+
+    .stage-box {
       background: #ffffff;
       border: 2px solid #cbd5e1;
       border-radius: 18px;
-      padding: 14px 15px;
-      display: flex; flex-direction: column; gap: 10px;
-      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
-    .speak-card.asking { border-color: var(--royal); background: #eff6ff; box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14); }
-    .speak-card.reading { border-color: var(--gold); background: #fffbeb; }
-    .speak-card.listening { border-color: var(--crimson); background: #fff1f2; box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.14); }
-    .speak-card.passed { border-color: var(--green); background: #f0fdf4; }
-
-    .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .sc-badge {
-      font-family: 'Fredoka', sans-serif; font-size: 0.72rem; font-weight: 600;
-      padding: 3px 10px; border-radius: 999px;
-      background: #dbeafe; color: var(--royal-deep);
-    }
-    .speak-card.passed .sc-badge { background: var(--green); color: #fff; }
-    .sc-status { font-family: 'Fredoka', sans-serif; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
-    .speak-card.passed .sc-status { color: var(--green-dark); }
+    .stage-box.asking { border-color: var(--royal); box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14); }
+    .stage-box.listening { border-color: var(--crimson); box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.14); }
+    .stage-box.passed { border-color: var(--green); background: #f0fdf4; }
 
     /* Partner Question Bubble */
-    .qa-partner {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    .bubble {
+      border-radius: 14px; padding: 12px 14px;
+      border: 1.5px solid #cbd5e1; border-left: 5px solid var(--royal);
       background: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      border-left: 4px solid var(--royal);
-      border-radius: 12px;
-      padding: 9px 12px;
     }
-    .speak-card.asking .qa-partner { background: #dbeafe; border-color: var(--royal); }
-    .qa-p-text { min-width: 0; }
-    .qa-role {
-      display: block; font-family: 'Fredoka', sans-serif; font-size: 0.68rem;
+    .bubble.answer {
+      border-color: #fed7aa; border-left-color: var(--terra);
+      background: #fffbeb;
+    }
+    .stage-box.passed .bubble.answer {
+      border-color: #86efac; border-left-color: var(--green);
+      background: #ffffff;
+    }
+    .bubble-role {
+      display: block; font-family: 'Fredoka', sans-serif; font-size: 0.72rem;
       letter-spacing: 0.5px; text-transform: uppercase;
-      color: var(--royal); margin-bottom: 1px;
+      color: var(--royal); margin-bottom: 4px;
     }
-    .qa-q {
+    .bubble.answer .bubble-role { color: var(--terra-dark); }
+    .stage-box.passed .bubble.answer .bubble-role { color: var(--green-dark); }
+
+    .sentence-text {
       font-family: 'Prompt', 'Sarabun', sans-serif;
-      font-size: 0.96rem; font-weight: 700; color: var(--royal-deep); line-height: 1.35;
+      font-size: clamp(1.06rem, 3.3vw, 1.28rem);
+      font-weight: 600; color: var(--ink); line-height: 1.65;
     }
-    .btn-q-replay {
-      border: none; background: #ffffff; color: var(--royal-deep);
-      font-family: 'Fredoka', sans-serif; font-size: 0.76rem; font-weight: 600;
-      padding: 5px 10px; border-radius: 999px; cursor: pointer;
-      border: 1.5px solid #93c5fd; white-space: nowrap; flex-shrink: 0;
-    }
-    .btn-q-replay:hover { background: #dbeafe; }
+    .bubble.question .sentence-text { color: var(--royal-deep); }
 
-    /* Student Answer Area */
-    .qa-student {
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-left: 4px solid var(--terra);
-      border-radius: 12px;
-      padding: 10px 12px;
+    /* Inline Speaker Icon at the End of Sentence */
+    .inline-spk {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; margin-left: 6px;
+      border-radius: 50%; border: 1.5px solid #93c5fd;
+      background: #ffffff; color: var(--royal-deep);
+      cursor: pointer; vertical-align: middle;
+      font-size: 0.95rem; line-height: 1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+      transition: transform 0.12s ease, background-color 0.14s ease;
     }
-    .speak-card.passed .qa-student { background: #ffffff; border-color: #bbf7d0; border-left-color: var(--green); }
-    .qa-role.you { color: var(--terra-dark); }
-    .speak-card.passed .qa-role.you { color: var(--green-dark); }
+    .bubble.answer .inline-spk { border-color: #fdba74; color: var(--terra-dark); }
+    .inline-spk:hover { transform: scale(1.08); background: #fef3c7; }
+    .inline-spk:active { transform: scale(0.95); }
 
-    .sc-sentence {
-      font-family: 'Prompt', 'Sarabun', sans-serif;
-      font-size: 1.07rem; font-weight: 600; color: var(--ink); line-height: 1.55;
+    .w-hit { background: #bbf7d0; color: #14532d; padding: 0 3px; border-radius: 5px; transition: background-color 0.1s ease; }
+    .w-miss { background: #fef3c7; color: #92400e; padding: 0 3px; border-radius: 5px; border-bottom: 2px dotted #b45309; }
+
+    /* Live Status Banner */
+    .status-banner {
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      gap: 3px; text-align: center; min-height: 46px;
+      border-radius: 12px; padding: 8px 12px;
+      font-size: 0.9rem; font-weight: 600;
+      background: #f8fafc; color: var(--muted);
     }
-    .w-hit { background: #bbf7d0; color: #14532d; padding: 0 3px; border-radius: 4px; }
-    .w-miss { background: #fef3c7; color: #92400e; padding: 0 3px; border-radius: 4px; border-bottom: 1.5px dotted #b45309; }
+    .status-banner.asking { background: #dbeafe; color: var(--royal-deep); }
+    .status-banner.listening { background: #fff1f2; color: #9f1239; border: 1.5px dashed #fb7185; }
+    .status-banner.passed { background: var(--green-bg); color: #14532d; }
+    .status-banner.retry { background: var(--gold-soft); color: #92400e; }
+    .status-heard { font-size: 0.82rem; font-weight: 500; opacity: 0.92; }
 
-    /* Live Interim Hearing Box */
-    .sc-live-box {
-      display: none;
-      font-size: 0.84rem; color: #9f1239;
-      background: #fff1f2; border: 1.5px dashed #fb7185;
-      border-radius: 10px; padding: 7px 10px; line-height: 1.45;
+    .hint-box {
+      display: none; background: #fffbeb; border: 1.5px dashed var(--gold-dark);
+      border-radius: 12px; padding: 9px 12px;
+      font-size: 0.86rem; color: #92400e; line-height: 1.48; text-align: center;
     }
-    .sc-live-box.show { display: block; }
-    .sc-live-meta { font-size: 0.74rem; color: #be123c; margin-top: 2px; }
+    .hint-box.show { display: block; animation: fadeIn 0.2s ease; }
 
-    .sc-transcript {
-      font-size: 0.81rem; color: var(--muted);
-      background: #f8fafc; border-radius: 8px; padding: 6px 10px;
-      border-left: 3px solid #cbd5e1; display: none; line-height: 1.45;
+    .qa-actions {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; flex-wrap: wrap;
     }
-    .sc-transcript.show { display: block; }
-    .sc-transcript.ok { border-left-color: var(--green); color: #166534; background: #dcfce7; }
-    .sc-transcript.retry { border-left-color: var(--gold); color: #92400e; background: #fef3c7; }
-
-    .sc-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .btn-link-subtle {
       border: none; background: transparent; color: var(--royal);
-      font-family: 'Prompt', sans-serif; font-size: 0.78rem; font-weight: 600;
+      font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 600;
       text-decoration: underline; cursor: pointer; padding: 4px 6px;
     }
-    .btn-link-subtle:hover { color: var(--terra-dark); }
+
+    /* Step Dots */
+    .step-dots {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 4px;
+    }
+    .step-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid #cbd5e1; background: #fff; color: var(--muted);
+      font-family: 'Fredoka', sans-serif; font-size: 0.78rem; font-weight: 700;
+      display: grid; place-items: center;
+    }
+    .step-dot.current { border-color: var(--terra); background: #ffedd5; color: var(--terra-dark); transform: scale(1.1); }
+    .step-dot.done { border-color: var(--green); background: var(--green); color: #fff; }
 
     /* Unified Airmail Modals */
     .modal-backdrop {
@@ -438,7 +367,7 @@
     .modal-backdrop.top-layer { z-index: 11000; }
 
     .modal-card, .dialog-card {
-      position: relative; width: 100%; max-width: 440px;
+      position: relative; width: 100%; max-width: 430px;
       background: var(--paper); border-radius: 24px;
       padding: 32px 24px 24px; border: 2px solid #fed7aa;
       box-shadow: 0 24px 56px rgba(15, 23, 42, 0.34);
@@ -455,8 +384,7 @@
     .dialog-card { max-width: 396px; text-align: center; padding: 34px 24px 24px; }
     .dialog-card.v-danger { border-color: #fca5a5; }
     .dialog-card.v-confirm { border-color: #93c5fd; }
-
-    .dlg-icon-wrap { width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; }
+    .dlg-icon-wrap { width: 66px; height: 66px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; }
     .v-danger .dlg-icon-wrap { background: linear-gradient(145deg, #fee2e2, #fecaca); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.12); }
     .v-confirm .dlg-icon-wrap { background: linear-gradient(145deg, #dbeafe, #bfdbfe); box-shadow: 0 0 0 8px rgba(29, 78, 216, 0.12); }
     .dlg-tag {
@@ -474,22 +402,12 @@
     .v-confirm .dlg-callout { background: #eff6ff; border-color: var(--royal); color: #1e3a8a; }
     .dlg-main-msg { font-weight: 700; font-size: 0.96rem; margin-bottom: 2px; }
     .dlg-sub-msg { font-size: 0.84rem; opacity: 0.9; }
-    .dlg-actions { display: flex; gap: 10px; }
-    .dlg-actions .btn-3d { flex: 1; }
+    .dlg-actions, .modal-actions { display: flex; gap: 10px; }
+    .dlg-actions .btn-3d, .modal-actions .btn-3d { flex: 1; }
 
     .modal-tag { display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.76rem; background: #ffedd5; color: var(--terra-dark); padding: 5px 12px; border-radius: 999px; margin-bottom: 8px; }
     .modal-title { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; color: var(--ink); margin-bottom: 6px; }
     .modal-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; line-height: 1.48; }
-
-    .model-box {
-      background: #ffffff; border: 1.5px solid #cbd5e1; border-left: 4px solid var(--terra);
-      border-radius: 12px; padding: 13px 14px; font-size: 0.96rem; line-height: 1.65;
-      color: var(--ink); margin-bottom: 14px;
-    }
-    .model-th {
-      font-size: 0.83rem; color: var(--muted); background: #fffbeb;
-      border-radius: 10px; padding: 9px 12px; margin-bottom: 16px; line-height: 1.5;
-    }
 
     .form-group { margin-bottom: 13px; }
     .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
@@ -517,20 +435,16 @@
     .save-status.success { background: var(--green-bg); color: #166534; }
     .save-status.error { background: #fee2e2; color: #991b1b; }
 
-    .modal-actions { display: flex; gap: 10px; }
-    .modal-actions .btn-3d { flex: 1; }
-
     @keyframes modalPop {
       0% { opacity: 0; transform: translateY(14px) scale(0.95); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @media (max-width: 600px) {
       .studio-bar { flex-direction: column; align-items: stretch; }
-      .studio-left { justify-content: space-between; }
       .voice-select { max-width: none; width: 100%; }
       .tone-group { justify-content: space-between; }
       .tone-btn { flex: 1; text-align: center; }
-      .qa-partner { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .airmail-card { padding: 24px 14px 18px; }
     }
   </style>
 </head>
@@ -550,99 +464,99 @@
   <main class="app-wrap">
     <section class="hero">
       <div class="unit-pill">🎤 M.1 UNIT 10c • SEE YOU! (SPEAKING EX. 5)</div>
-      <h1>Holiday Plan <span>Speaking Studio</span></h1>
-      <p>Build your holiday plan, then let the partner ask you each question aloud and <strong>answer clearly with the mic</strong>!</p>
+      <h1>Holiday Plan <span>Speaking</span></h1>
+      <p>Pick your summer holiday plan, press <strong>Start</strong>, and answer all <strong>5 partner questions</strong> aloud!</p>
     </section>
 
-    <nav class="mode-tabs" role="tablist">
-      <button class="tab-btn active" type="button" data-tab="build">🗺️ 1. Build Plan</button>
-      <button class="tab-btn" type="button" data-tab="speak">🎤 2. Speak Q&amp;A (10 pts)</button>
-    </nav>
-
-    <!-- Powerful Voice Studio Bar -->
-    <section class="studio-bar" aria-label="Voice Studio Controls">
+    <!-- Compact Voice Studio Bar -->
+    <section class="studio-bar" aria-label="Voice Studio">
       <div class="studio-left">
         <div id="eqBars" class="eq-bars" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span>
         </div>
-        <span class="studio-badge">🎙️ VOICE STUDIO</span>
+        <span class="studio-badge">🎙️ VOICE</span>
         <select id="voiceSelect" class="voice-select" aria-label="Choose speaker voice">
           <option value="">Loading voices...</option>
         </select>
       </div>
       <div class="tone-group">
-        <button id="presetBold" class="tone-btn active" type="button" data-tone="bold">Bold</button>
-        <button id="presetClear" class="tone-btn" type="button" data-tone="clear">Clear</button>
-        <button id="presetSlow" class="tone-btn" type="button" data-tone="slow">Slow</button>
-        <button id="btnTestVoice" class="btn-3d gold" type="button" style="padding:5px 10px; font-size:0.76rem;">🔊 Test</button>
+        <button class="tone-btn active" type="button" data-tone="bold">Bold</button>
+        <button class="tone-btn" type="button" data-tone="clear">Clear</button>
+        <button class="tone-btn" type="button" data-tone="slow">Slow</button>
       </div>
     </section>
 
-    <!-- Status & Hint Toolbar -->
-    <section class="toolbar-card" aria-label="Activity progress">
-      <div class="status-row">
-        <div class="pill-group">
-          <span id="builtCountPill" class="stat-pill">Planned: 0 / 5</span>
-          <span id="liveScorePill" class="stat-pill score">Score: 0 / 10</span>
-          <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
+    <!-- Main Single-Flow Airmail Card -->
+    <section class="airmail-card">
+      <!-- VIEW 1: QUICK PLAN PICKER + START -->
+      <div id="viewSetup" class="view active">
+        <div class="setup-head">
+          <div>
+            <h2>🗺️ Choose Your Holiday Plan</h2>
+            <div class="setup-sub">Customize any choice below or press <strong>Start</strong> right away!</div>
+          </div>
+          <button id="btnRandomPlan" class="btn-3d gold" type="button">🎲 Random</button>
         </div>
-        <div class="pill-group">
-          <button id="btnModel" class="btn-3d royal" type="button">📄 Model: Italy</button>
-          <button id="btnHint" class="btn-3d gold" type="button">💡 Hint (-1 pt)</button>
-          <button id="btnReset" class="btn-3d ghost-red" type="button">🔄 Reset</button>
+
+        <div id="planRows" class="plan-rows"></div>
+
+        <div class="start-cta-wrap">
+          <button id="btnStartInterview" class="btn-3d lg terra" type="button">▶️ Start Speaking (10 pts)</button>
         </div>
       </div>
-      <div class="progress-track">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
-      <div id="feedbackBar" class="feedback-bar">Pick one option for each of the 5 questions to build your holiday answers!</div>
-      <div id="hintBox" class="hint-box"></div>
-    </section>
 
-    <!-- TAB 1: BUILD YOUR HOLIDAY PLAN -->
-    <section id="panel-build" class="panel active">
-      <div id="builderGrid" class="builder-grid"></div>
-      <div class="cta-row">
-        <button id="btnGoSpeak" class="btn-3d lg terra" type="button">Continue to Q&amp;A Speak Check →</button>
-      </div>
-    </section>
-
-    <!-- TAB 2: Q&A SPEAK CHECK (SYSTEM ASKS → STUDENT ANSWERS, 10 PTS) -->
-    <section id="panel-speak" class="panel">
-      <article class="speech-paper">
-        <div class="speech-head">
-          <h2>🗣️ Partner Q&amp;A Practice</h2>
+      <!-- VIEW 2: LIVE 1-BY-1 Q&A INTERVIEW -->
+      <div id="viewInterview" class="view">
+        <div class="qa-topbar">
           <div class="pill-group">
-            <button id="btnSpeakAll" class="btn-3d royal" type="button">▶️ Full Q&amp;A</button>
-            <button id="btnStopAudio" class="btn-3d muted" type="button">⏹ Stop</button>
+            <span id="qCounterPill" class="stat-pill">Question 1 / 5</span>
+            <span id="liveScorePill" class="stat-pill score">Score: 0 / 10</span>
+            <span id="livePenaltyPill" class="stat-pill penalty">Hint: -0</span>
+          </div>
+          <div class="pill-group">
+            <button id="btnHint" class="btn-3d gold" type="button">💡 Hint (-1 pt)</button>
+            <button id="btnRestart" class="btn-3d ghost-red" type="button">🔄 Restart</button>
           </div>
         </div>
-        <div id="speakCardsHost" class="speak-list"></div>
-      </article>
 
-      <div id="submitWrap" class="cta-row">
-        <button id="btnSubmitScore" class="btn-3d lg green" type="button" disabled>✅ Answer All 5 Questions to Submit</button>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div id="stageBox" class="stage-box">
+          <!-- Partner Question -->
+          <div class="bubble question">
+            <span class="bubble-role">Partner asks</span>
+            <div class="sentence-text">
+              <span id="qTextDisplay"></span><button id="btnSpeakQ" class="inline-spk" type="button" title="Listen to question" aria-label="Listen to question">🔊</button>
+            </div>
+          </div>
+
+          <!-- Student Target Answer with Inline Speaker at End -->
+          <div class="bubble answer">
+            <span class="bubble-role">Your answer</span>
+            <div class="sentence-text">
+              <span id="aTextDisplay"></span><button id="btnSpeakA" class="inline-spk" type="button" title="Listen to answer" aria-label="Listen to answer">🔊</button>
+            </div>
+          </div>
+
+          <!-- Live Mic / Result Status -->
+          <div id="statusBanner" class="status-banner">
+            <div id="statusMain">Ready</div>
+            <div id="statusHeard" class="status-heard"></div>
+          </div>
+
+          <!-- Hint Box -->
+          <div id="hintBox" class="hint-box"></div>
+
+          <!-- Dynamic Action Controls -->
+          <div id="qaActions" class="qa-actions"></div>
+        </div>
+
+        <div id="stepDots" class="step-dots" aria-label="Question progress"></div>
       </div>
     </section>
   </main>
-
-  <!-- MODEL ANSWER MODAL (ITALY) -->
-  <div id="modelModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modelHeading">
-    <div class="modal-card">
-      <span class="modal-tag">TEXTBOOK EXAMPLE • ITALY</span>
-      <h2 id="modelHeading" class="modal-title">Model Holiday Speech 🇮🇹</h2>
-      <div class="model-box">
-        I am in Italy with my family. We are going to stay here for three weeks. We are going to visit many places and stay in different hotels. I am going to go swimming every day. My sister is going to buy lots of souvenirs and my mother is going to do lots of shopping. My father is going to take us on a boat ride on a gondola in Venice!
-      </div>
-      <div class="model-th">
-        ฉันอยู่ที่ประเทศอิตาลีกับครอบครัว พวกเราจะพักที่นี่สามสัปดาห์ พวกเราจะไปเที่ยวหลายแห่งและพักในโรงแรมต่างกัน ฉันจะไปว่ายน้ำทุกวัน พี่สาวของฉันจะซื้อของฝากเยอะแยะ ส่วนคุณแม่จะไปช็อปปิ้งเต็มที่ และคุณพ่อจะพาพวกเราไปนั่งเรือกอนโดลาที่เวนิส!
-      </div>
-      <div class="modal-actions">
-        <button id="btnPlayModel" class="btn-3d lg royal" type="button">🔊 Listen</button>
-        <button id="btnCloseModel" class="btn-3d lg muted" type="button">Close</button>
-      </div>
-    </div>
-  </div>
 
   <!-- CUSTOM THEMED DIALOG -->
   <div id="appDialog" class="modal-backdrop top-layer" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle">
@@ -666,7 +580,7 @@
     <div class="modal-card">
       <span class="modal-tag">M.1 • UNIT 10c SPEAKING</span>
       <h2 id="loginHeading" class="modal-title">Student Check-In</h2>
-      <p class="modal-sub">Enter your details to plan your holiday answers, respond to partner questions, and save your score.</p>
+      <p class="modal-sub">Enter your details to start the summer holiday speaking Q&amp;A and save your score.</p>
 
       <form id="loginForm" novalidate>
         <div class="form-group">
@@ -691,7 +605,7 @@
   <div id="scoreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoreHeading">
     <div class="modal-card" style="text-align:center;">
       <span class="modal-tag">SPEAKING COMPLETED</span>
-      <h2 id="scoreHeading" class="modal-title">Bravissimo! 🎤</h2>
+      <h2 id="scoreHeading" class="modal-title">Great Speaking! 🎤</h2>
 
       <div class="score-circle">
         <div id="finalNetScore" class="big">0</div>
@@ -716,7 +630,6 @@
       <div id="saveStatus" class="save-status">⏳ Saving score to Google Sheets...</div>
 
       <div class="modal-actions">
-        <button id="btnReviewSpeech" class="btn-3d lg royal" type="button">Review Q&amp;A</button>
         <button id="btnPlayAgain" class="btn-3d lg gold" type="button" disabled>Play Again</button>
       </div>
     </div>
@@ -724,77 +637,78 @@
 
   <script>
     /* =====================================================================
-       1. CONFIG, MIND MAP OPTIONS, REQUIRED KEY WORDS & HINTS (10 PTS)
+       1. CONFIG & MIND MAP PLAN DATA (5 QUESTIONS × 2 PTS = 10 PTS)
        ===================================================================== */
     const LESSON_NAME = 'ม.1 Unit 10 See you Speaking';
     const STORAGE_KEY = 'kruyanisa_student_profile';
     const POINTS_PER_ITEM = 2;
-    const MODEL_TEXT =
-      'I am in Italy with my family. We are going to stay here for three weeks. We are going to visit many places and stay in different hotels. I am going to go swimming every day. My sister is going to buy lots of souvenirs and my mother is going to do lots of shopping. My father is going to take us on a boat ride on a gondola in Venice!';
+    const MAX_SCORE = 5 * POINTS_PER_ITEM;
 
-    const PLAN_QUESTIONS = [
+    const Q_DATA = [
       {
-        id: 'q1', num: 1, title: 'Where are you?', spokenQ: 'Where are you?', mindMap: 'Holiday destinations',
-        hint: 'โครงสร้าง: I am + in/by + สถานที่ — เช่น "I am by the sea." (คำอ่าน: ไอ แอม บาย เดอะ ซี)',
+        id: 'q1', num: 1, title: 'Where are you?', spokenQ: 'Where are you?',
+        hint: 'พูดว่า I am + สถานที่ — เช่น "I am in Italy." หรือ "I am by the sea." (กด 🔊 ท้ายประโยคฟังตัวอย่างได้)',
         options: [
-          { val: 'city', em: '🏙️', lbl: 'city', th: 'ในเมืองใหญ่', phrase: 'in a big city', keys: ['city'] },
-          { val: 'mountains', em: '⛰️', lbl: 'mountains', th: 'บนภูเขา', phrase: 'in the mountains', keys: ['mountains'] },
-          { val: 'sea', em: '🏖️', lbl: 'sea', th: 'ริมทะเล', phrase: 'by the sea', keys: ['sea'] },
-          { val: 'italy', em: '🇮🇹', lbl: 'Italy', th: 'ประเทศอิตาลี', phrase: 'in Italy', keys: ['italy'] }
+          { val: 'italy', lbl: '🇮🇹 Italy', phrase: 'in Italy', keys: ['italy'] },
+          { val: 'sea', lbl: '🏖️ sea', phrase: 'by the sea', keys: ['sea'] },
+          { val: 'city', lbl: '🏙️ city', phrase: 'in a big city', keys: ['city'] },
+          { val: 'mountains', lbl: '⛰️ mountains', phrase: 'in the mountains', keys: ['mountains'] }
         ]
       },
       {
-        id: 'q2', num: 2, title: 'Who with?', spokenQ: 'Who are you with?', mindMap: 'Companion',
-        hint: 'โครงสร้าง: I am here with my ___ — เช่น "with my family" (ออกเสียง family ว่า แฟม-มิ-ลี)',
+        id: 'q2', num: 2, title: 'Who with?', spokenQ: 'Who are you with?',
+        hint: 'พูดว่า I am here with my ___ — ออกเสียง family ว่า "แฟม-มิ-ลี"',
         options: [
-          { val: 'family', em: '👨‍👩‍👧‍👦', lbl: 'my family', th: 'ครอบครัว', phrase: 'with my family', keys: ['family'] },
-          { val: 'friends', em: '🧑‍🤝‍🧑', lbl: 'my friends', th: 'เพื่อนๆ', phrase: 'with my friends', keys: ['friends'] },
-          { val: 'parents', em: '👫', lbl: 'my parents', th: 'คุณพ่อคุณแม่', phrase: 'with my parents', keys: ['parents'] },
-          { val: 'sister', em: '👧', lbl: 'sister & parents', th: 'พี่/น้องสาวและพ่อแม่', phrase: 'with my sister and parents', keys: ['sister', 'parents'] }
+          { val: 'family', lbl: '👨‍👩‍👧‍👦 my family', phrase: 'with my family', keys: ['family'] },
+          { val: 'friends', lbl: '🧑‍🤝‍🧑 my friends', phrase: 'with my friends', keys: ['friends'] },
+          { val: 'parents', lbl: '👫 my parents', phrase: 'with my parents', keys: ['parents'] },
+          { val: 'sister', lbl: '👧 sister & parents', phrase: 'with my sister and parents', keys: ['sister', 'parents'] }
         ]
       },
       {
-        id: 'q3', num: 3, title: 'How long are you going to stay there?', spokenQ: 'How long are you going to stay there?', mindMap: 'Duration',
-        hint: 'โครงสร้าง: We are going to stay here for ___ — เน้นเสียงคำว่า going to และจำนวนเวลา',
+        id: 'q3', num: 3, title: 'How long are you going to stay there?', spokenQ: 'How long are you going to stay there?',
+        hint: 'พูดว่า We are going to stay here for ___ — เน้นจำนวนเวลาให้ชัด',
         options: [
-          { val: '5d', em: '5️⃣', lbl: 'five days', th: '5 วัน', phrase: 'for five days', keys: ['five', 'days'] },
-          { val: '1w', em: '📅', lbl: 'one week', th: '1 สัปดาห์', phrase: 'for one week', keys: ['one', 'week'] },
-          { val: '2w', em: '🗓️', lbl: 'two weeks', th: '2 สัปดาห์', phrase: 'for two weeks', keys: ['two', 'weeks'] },
-          { val: '3w', em: '✨', lbl: 'three weeks', th: '3 สัปดาห์', phrase: 'for three weeks', keys: ['three', 'weeks'] }
+          { val: '5d', lbl: '5️⃣ five days', phrase: 'for five days', keys: ['five', 'days'] },
+          { val: '1w', lbl: '📅 one week', phrase: 'for one week', keys: ['one', 'week'] },
+          { val: '2w', lbl: '🗓️ two weeks', phrase: 'for two weeks', keys: ['two', 'weeks'] },
+          { val: '3w', lbl: '✨ three weeks', phrase: 'for three weeks', keys: ['three', 'weeks'] }
         ]
       },
       {
-        id: 'q4', num: 4, title: 'Where are you going to stay?', spokenQ: 'Where are you going to stay?', mindMap: 'Accommodation',
-        hint: 'โครงสร้าง: We are going to stay in a ___ — ระวังคำว่า cottage (คอท-ทิจ) และ hostel (ฮอส-เทิล)',
+        id: 'q4', num: 4, title: 'Where are you going to stay?', spokenQ: 'Where are you going to stay?',
+        hint: 'ระวังการออกเสียง cottage (คอท-ทิจ) และ hostel (ฮอส-เทิล) ให้ชัดครับ',
         options: [
-          { val: 'hotel', em: '🏨', lbl: 'hotel', th: 'โรงแรมดีๆ', phrase: 'in a nice hotel', keys: ['hotel'] },
-          { val: 'cottage', em: '🏡', lbl: 'cottage', th: 'บ้านพักตากอากาศ', phrase: 'in a cozy cottage', keys: ['cottage'] },
-          { val: 'hostel', em: '🛏️', lbl: 'hostel', th: 'โฮสเทลเล็กๆ', phrase: 'in a small hostel', keys: ['hostel'] },
-          { val: 'diff', em: '🧳', lbl: 'different hotels', th: 'หลายโรงแรม', phrase: 'in different hotels', keys: ['different', 'hotels'] }
+          { val: 'hotel', lbl: '🏨 hotel', phrase: 'in a nice hotel', keys: ['hotel'] },
+          { val: 'cottage', lbl: '🏡 cottage', phrase: 'in a cozy cottage', keys: ['cottage'] },
+          { val: 'hostel', lbl: '🛏️ hostel', phrase: 'in a small hostel', keys: ['hostel'] },
+          { val: 'diff', lbl: '🧳 different hotels', phrase: 'in different hotels', keys: ['different', 'hotels'] }
         ]
       }
     ];
 
-    const Q5_META = {
-      id: 'q5', num: 5, title: 'What are you / your family going to do?', spokenQ: 'What are you and your family going to do?', mindMap: 'Activities',
-      hint: 'โครงสร้าง: I am going to [กริยาช่อง 1], and we are also going to [กริยาช่อง 1] — พูดให้ครบทั้ง 2 กิจกรรมครับ',
-      myOptions: [
-        { val: 'sunbathe', em: '☀️', lbl: 'sunbathe', th: 'อาบแดดทุกวัน', phrase: 'sunbathe every day', keys: ['sunbathe'] },
-        { val: 'swim', em: '🏊', lbl: 'swim', th: 'ว่ายน้ำทุกวัน', phrase: 'go swimming every day', keys: ['swimming'] },
-        { val: 'sight', em: '📸', lbl: 'sightseeing', th: 'เที่ยวชมเมือง', phrase: 'do lots of sightseeing', keys: ['sightseeing'] },
-        { val: 'food', em: '🍽️', lbl: 'local food', th: 'ชิมอาหารท้องถิ่น', phrase: 'try local food', keys: ['food'] }
+    const Q5_DATA = {
+      id: 'q5', num: 5, title: 'What are you / your family going to do?', spokenQ: 'What are you and your family going to do?',
+      hint: 'พูดให้ครบทั้ง 2 กิจกรรมในประโยคเดียว — กด 🔊 ท้ายประโยคฟังจังหวะก่อนตอบได้ครับ',
+      partA: [
+        { val: 'swim', lbl: '🏊 swim', phrase: 'go swimming every day', keys: ['swimming'] },
+        { val: 'sunbathe', lbl: '☀️ sunbathe', phrase: 'sunbathe every day', keys: ['sunbathe'] },
+        { val: 'sight', lbl: '📸 sightseeing', phrase: 'do lots of sightseeing', keys: ['sightseeing'] },
+        { val: 'food', lbl: '🍽️ local food', phrase: 'try local food', keys: ['food'] }
       ],
-      groupOptions: [
-        { val: 'shop', em: '🛍️', lbl: 'shopping', th: 'ช็อปปิ้งเต็มที่', phrase: 'do lots of shopping', keys: ['shopping'] },
-        { val: 'souvenir', em: '🎁', lbl: 'souvenirs', th: 'ซื้อของฝาก', phrase: 'buy lots of souvenirs', keys: ['souvenirs'] },
-        { val: 'boat', em: '🚣', lbl: 'boat ride', th: 'ล่องเรือ', phrase: 'take a boat ride', keys: ['boat'] },
-        { val: 'places', em: '🏛️', lbl: 'famous places', th: 'เที่ยวที่ดังๆ', phrase: 'visit famous places', keys: ['places'] }
+      partB: [
+        { val: 'shop', lbl: '🛍️ shopping', phrase: 'do lots of shopping', keys: ['shopping'] },
+        { val: 'souvenir', lbl: '🎁 souvenirs', phrase: 'buy lots of souvenirs', keys: ['souvenirs'] },
+        { val: 'boat', lbl: '🚣 boat ride', phrase: 'take a boat ride', keys: ['boat'] },
+        { val: 'places', lbl: '🏛️ famous places', phrase: 'visit famous places', keys: ['places'] }
       ]
     };
-    const MAX_SCORE = 5 * POINTS_PER_ITEM; // 10
+
+    /* Default pre-filled plan so student can press Start immediately */
+    const plan = { q1: 'italy', q2: 'family', q3: '2w', q4: 'hotel', q5a: 'swim', q5b: 'shop' };
 
     /* =====================================================================
-       2. POWERFUL WEB AUDIO COMPRESSED SFX ENGINE
+       2. POWERFUL WEB AUDIO COMPRESSED SFX
        ===================================================================== */
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let sfxCtx = null;
@@ -808,13 +722,9 @@
         comp.threshold.setValueAtTime(-16, sfxCtx.currentTime);
         comp.knee.setValueAtTime(18, sfxCtx.currentTime);
         comp.ratio.setValueAtTime(6, sfxCtx.currentTime);
-        comp.attack.setValueAtTime(0.004, sfxCtx.currentTime);
-        comp.release.setValueAtTime(0.15, sfxCtx.currentTime);
-
         const master = sfxCtx.createGain();
         master.gain.setValueAtTime(0.95, sfxCtx.currentTime);
-        comp.connect(master);
-        master.connect(sfxCtx.destination);
+        comp.connect(master); master.connect(sfxCtx.destination);
         masterBus = comp;
       }
       if (sfxCtx.state === 'suspended') sfxCtx.resume();
@@ -836,34 +746,25 @@
         g.gain.linearRampToValueAtTime(vol, t0 + 0.012);
         g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
         osc.connect(g); g.connect(bus);
-        osc.start(t0);
-        osc.stop(t0 + dur + 0.02);
+        osc.start(t0); osc.stop(t0 + dur + 0.02);
       } catch (_) {}
     }
 
-    function playPunchThud(delay = 0, vol = 0.28) {
-      playSynth(165, 0.14, 'sine', delay, vol, 52);
-    }
-    const sfxPop = () => { playPunchThud(0, 0.16); playSynth(540, 0.09, 'triangle', 0, 0.18, 720); };
-    const sfxMicOn = () => { playSynth(440, 0.11, 'triangle', 0, 0.2); playSynth(660, 0.16, 'triangle', 0.08, 0.22); };
-    const sfxMicOff = () => { playSynth(520, 0.11, 'sine', 0, 0.16, 360); };
-    const sfxPassStamp = () => {
-      playPunchThud(0, 0.3);
-      playSynth(523.25, 0.16, 'triangle', 0.02, 0.22);
-      playSynth(659.25, 0.18, 'triangle', 0.09, 0.22);
-      playSynth(783.99, 0.26, 'sawtooth', 0.16, 0.12);
-      playSynth(1046.5, 0.32, 'triangle', 0.16, 0.22);
+    const sfxPop = () => { playSynth(165, 0.12, 'sine', 0, 0.16, 55); playSynth(540, 0.09, 'triangle', 0, 0.18, 720); };
+    const sfxMicOn = () => { playSynth(440, 0.1, 'triangle', 0, 0.2); playSynth(660, 0.15, 'triangle', 0.08, 0.22); };
+    const sfxPass = () => {
+      playSynth(165, 0.14, 'sine', 0, 0.28, 52);
+      playSynth(523.25, 0.14, 'triangle', 0.02, 0.22);
+      playSynth(659.25, 0.16, 'triangle', 0.09, 0.22);
+      playSynth(1046.5, 0.28, 'triangle', 0.16, 0.22);
     };
-    const sfxRetry = () => { playSynth(290, 0.15, 'triangle', 0, 0.2, 240); playSynth(220, 0.22, 'triangle', 0.14, 0.2, 180); };
+    const sfxRetry = () => { playSynth(290, 0.14, 'triangle', 0, 0.2, 230); playSynth(215, 0.2, 'triangle', 0.13, 0.2, 175); };
     const sfxFanfare = () => {
-      playPunchThud(0, 0.32);
       playSynth(130.81, 0.65, 'triangle', 0, 0.22);
       [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-        playSynth(f, 0.28 + (i === 3 ? 0.35 : 0), 'triangle', i * 0.09, 0.24);
-        playSynth(f, 0.22 + (i === 3 ? 0.35 : 0), 'sawtooth', i * 0.09, 0.07);
+        playSynth(f, 0.28 + (i === 3 ? 0.32 : 0), 'triangle', i * 0.09, 0.24);
+        playSynth(f, 0.22 + (i === 3 ? 0.32 : 0), 'sawtooth', i * 0.09, 0.07);
       });
-      playPunchThud(0.28, 0.28);
-      playSynth(196, 0.45, 'triangle', 0.28, 0.18);
     };
 
     /* =====================================================================
@@ -872,15 +773,8 @@
     const voiceSelect = document.getElementById('voiceSelect');
     const eqBars = document.getElementById('eqBars');
     let availableVoices = [];
-    const TONES = {
-      bold: { rate: 0.94, pitch: 0.93 },
-      clear: { rate: 0.85, pitch: 1.0 },
-      slow: { rate: 0.72, pitch: 1.0 }
-    };
+    const TONES = { bold: { rate: 0.94, pitch: 0.93 }, clear: { rate: 0.85, pitch: 1.0 }, slow: { rate: 0.72, pitch: 1.0 } };
     let activeTone = 'bold';
-    let speechSeqTimer = null;
-    let autoMicTimer = null;
-    let pendingAutoMicId = null;
 
     function scoreVoice(v) {
       const n = v.name.toLowerCase();
@@ -893,29 +787,17 @@
       if (/natural|neural|online/.test(n)) s += 50;
       if (/google/.test(n)) s += 35;
       if (/ryan|libby|sonia|daniel|george|guy|aria|jenny|brian|oliver|serena|enhanced|premium/.test(n)) s += 22;
-      if (/male/.test(n) && /google uk/.test(n)) s += 10;
       if (/espeak|festival/.test(n)) s -= 30;
       return s;
     }
 
     function populateVoices() {
-      if (!('speechSynthesis' in window)) {
-        voiceSelect.innerHTML = '<option value="">Voice unavailable</option>';
-        return;
-      }
+      if (!('speechSynthesis' in window)) { voiceSelect.innerHTML = '<option value="">Voice unavailable</option>'; return; }
       const all = window.speechSynthesis.getVoices() || [];
-      availableVoices = all
-        .map((v) => ({ v, sc: scoreVoice(v) }))
-        .filter((x) => x.sc >= 0)
-        .sort((a, b) => b.sc - a.sc)
-        .map((x) => x.v);
-
+      availableVoices = all.map((v) => ({ v, sc: scoreVoice(v) })).filter((x) => x.sc >= 0).sort((a, b) => b.sc - a.sc).map((x) => x.v);
       const prev = voiceSelect.value;
       voiceSelect.innerHTML = '';
-      if (availableVoices.length === 0) {
-        voiceSelect.innerHTML = '<option value="">Default English Voice</option>';
-        return;
-      }
+      if (!availableVoices.length) { voiceSelect.innerHTML = '<option value="">Default English Voice</option>'; return; }
       availableVoices.forEach((v, idx) => {
         const opt = document.createElement('option');
         opt.value = v.name;
@@ -925,31 +807,13 @@
       if (prev && availableVoices.some((v) => v.name === prev)) voiceSelect.value = prev;
       else voiceSelect.selectedIndex = 0;
     }
-
-    if ('speechSynthesis' in window) {
-      populateVoices();
-      window.speechSynthesis.onvoiceschanged = populateVoices;
-    }
-
-    function getSelectedVoice() {
-      return availableVoices.find((v) => v.name === voiceSelect.value) || availableVoices[0] || null;
-    }
-
-    function stopAllSpeech() {
-      clearTimeout(speechSeqTimer);
-      clearTimeout(autoMicTimer);
-      pendingAutoMicId = null;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      document.querySelectorAll('.speak-card').forEach((c) => c.classList.remove('reading', 'asking'));
-      if (!activeRec) eqBars.className = 'eq-bars';
-    }
+    if ('speechSynthesis' in window) { populateVoices(); window.speechSynthesis.onvoiceschanged = populateVoices; }
 
     function speakPowerful(text, onEnd = null, pitchOffset = 0) {
       if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
-      stopMic(true);
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      const voice = getSelectedVoice();
+      const voice = availableVoices.find((v) => v.name === voiceSelect.value) || availableVoices[0] || null;
       if (voice) { u.voice = voice; u.lang = voice.lang || 'en-GB'; }
       else u.lang = 'en-GB';
       const tone = TONES[activeTone];
@@ -978,14 +842,8 @@
       });
     });
 
-    document.getElementById('btnTestVoice').addEventListener('click', () => {
-      stopAllSpeech();
-      sfxPop();
-      speakPowerful('Hello! Let us practice your summer holiday interview together.');
-    });
-
     /* =====================================================================
-       4. DIALOG HELPER
+       4. CUSTOM DIALOG HELPER
        ===================================================================== */
     const DIALOG_ICONS = {
       danger: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
@@ -1001,8 +859,7 @@
         document.getElementById('dlgTitle').textContent = title;
         document.getElementById('dlgMainMsg').textContent = mainMsg;
         const subEl = document.getElementById('dlgSubMsg');
-        subEl.textContent = subMsg;
-        subEl.style.display = subMsg ? 'block' : 'none';
+        subEl.textContent = subMsg; subEl.style.display = subMsg ? 'block' : 'none';
         const btnOk = document.getElementById('dlgConfirm');
         const btnCancel = document.getElementById('dlgCancel');
         btnOk.textContent = confirmText;
@@ -1022,231 +879,103 @@
     }
 
     /* =====================================================================
-       5. STATE, BUILDER & Q&A SPEAK CHECK (NO PREMATURE CUTOFF + STRICT MATCH)
+       5. QUICK SETUP VIEW
        ===================================================================== */
-    let currentStudent = null;
-    let isSubmittingScore = false;
-    let isAlertOpen = false;
-    let activeTab = 'build';
-    let scoreSubmitted = false;
+    function renderSetup() {
+      const host = document.getElementById('planRows');
+      host.innerHTML = '';
 
-    const plan = { q1: null, q2: null, q3: null, q4: null, q5a: null, q5b: null };
-    const listenedIds = new Set();
-    const spokenIds = new Set();
-    const hintedIds = new Set();
-    const speechResults = {};
-    let activeHintStep = 'q1';
-
-    let activeRec = null;
-    let activeRecId = null;
-    let recAborted = false;
-    let recFinalized = false;
-    let recLatestText = '';
-    let recInitialTimer = null;
-    let recSilenceTimer = null;
-    let recMaxTimer = null;
-
-    const feedbackBar = document.getElementById('feedbackBar');
-    const hintBox = document.getElementById('hintBox');
-
-    function setFeedback(text, kind = '') {
-      feedbackBar.className = 'feedback-bar' + (kind ? ` ${kind}` : '');
-      feedbackBar.textContent = text;
-    }
-
-    function isPlanComplete() {
-      return !!(plan.q1 && plan.q2 && plan.q3 && plan.q4 && plan.q5a && plan.q5b);
-    }
-
-    function getPlannedCount() {
-      let c = 0;
-      if (plan.q1) c++;
-      if (plan.q2) c++;
-      if (plan.q3) c++;
-      if (plan.q4) c++;
-      if (plan.q5a && plan.q5b) c++;
-      return c;
-    }
-
-    function buildSentences() {
-      const q1 = PLAN_QUESTIONS[0].options.find((o) => o.val === plan.q1);
-      const q2 = PLAN_QUESTIONS[1].options.find((o) => o.val === plan.q2);
-      const q3 = PLAN_QUESTIONS[2].options.find((o) => o.val === plan.q3);
-      const q4 = PLAN_QUESTIONS[3].options.find((o) => o.val === plan.q4);
-      const q5a = Q5_META.myOptions.find((o) => o.val === plan.q5a);
-      const q5b = Q5_META.groupOptions.find((o) => o.val === plan.q5b);
-
-      return [
-        { id: 'q1', num: 1, tag: 'Where', question: PLAN_QUESTIONS[0].title, spokenQ: PLAN_QUESTIONS[0].spokenQ, text: `I am ${q1.phrase}.`, keys: q1.keys },
-        { id: 'q2', num: 2, tag: 'Who with', question: PLAN_QUESTIONS[1].title, spokenQ: PLAN_QUESTIONS[1].spokenQ, text: `I am here ${q2.phrase}.`, keys: q2.keys },
-        { id: 'q3', num: 3, tag: 'How long', question: PLAN_QUESTIONS[2].title, spokenQ: PLAN_QUESTIONS[2].spokenQ, text: `We are going to stay here ${q3.phrase}.`, keys: q3.keys },
-        { id: 'q4', num: 4, tag: 'Where to stay', question: PLAN_QUESTIONS[3].title, spokenQ: PLAN_QUESTIONS[3].spokenQ, text: `We are going to stay ${q4.phrase}.`, keys: q4.keys },
-        { id: 'q5', num: 5, tag: 'Activities', question: Q5_META.title, spokenQ: Q5_META.spokenQ, text: `I am going to ${q5a.phrase}, and we are also going to ${q5b.phrase}.`, keys: [...q5a.keys, ...q5b.keys] }
-      ];
-    }
-
-    function updateStatusUI() {
-      const planned = getPlannedCount();
-      const passed = spokenIds.size;
-      const pen = hintedIds.size;
-      const net = Math.max(0, passed * POINTS_PER_ITEM - pen);
-
-      document.getElementById('builtCountPill').textContent = activeTab === 'build'
-        ? `Planned: ${planned} / 5`
-        : `Answered: ${passed} / 5`;
-      document.getElementById('liveScorePill').textContent = `Score: ${net} / ${MAX_SCORE}`;
-      document.getElementById('livePenaltyPill').textContent = `Hint: -${pen}`;
-      document.getElementById('progressFill').style.width = `${((activeTab === 'build' ? planned : passed) / 5) * 100}%`;
-
-      const btnSubmit = document.getElementById('btnSubmitScore');
-      if (passed === 5) {
-        btnSubmit.disabled = false;
-        btnSubmit.textContent = scoreSubmitted ? '📊 View Score Summary' : `🏆 Submit Speaking Score (${net}/${MAX_SCORE})`;
-      } else {
-        btnSubmit.disabled = true;
-        btnSubmit.textContent = `✅ Answer All 5 Questions to Submit (${passed}/5)`;
-      }
-    }
-
-    function renderBuilder() {
-      const grid = document.getElementById('builderGrid');
-      grid.innerHTML = '';
-
-      PLAN_QUESTIONS.forEach((q) => {
-        const card = document.createElement('div');
-        card.className = 'q-card' + (plan[q.id] ? ' done' : '');
-        card.id = `card-${q.id}`;
-        card.innerHTML = `
-          <div class="q-head">
-            <div class="q-title-wrap">
-              <span class="q-num">${plan[q.id] ? '✓' : q.num}</span>
-              <h3 class="q-title">${q.title}</h3>
-            </div>
-            <span class="mm-tag">${q.mindMap}</span>
-          </div>
-        `;
+      Q_DATA.forEach((q) => {
+        const row = document.createElement('div');
+        row.className = 'plan-row';
+        row.innerHTML = `<div class="pr-label"><span class="pr-num">${q.num}</span><span>${q.title}</span></div>`;
         const chips = document.createElement('div');
-        chips.className = 'chip-grid';
+        chips.className = 'pr-chips';
         q.options.forEach((opt) => {
           const b = document.createElement('button');
           b.type = 'button';
-          b.className = 'opt-chip' + (plan[q.id] === opt.val ? ' selected' : '');
-          b.innerHTML = `<span class="em" aria-hidden="true">${opt.em}</span><span class="lbl">${opt.lbl}</span><span class="th">${opt.th}</span>`;
-          b.addEventListener('click', () => {
-            sfxPop();
-            if (plan[q.id] !== opt.val) {
-              plan[q.id] = opt.val;
-              spokenIds.delete(q.id);
-              delete speechResults[q.id];
-              scoreSubmitted = false;
-            }
-            activeHintStep = q.id;
-            renderBuilder();
-            updateStatusUI();
-            if (isPlanComplete()) setFeedback('All 5 answers ready! Tap "Continue to Q&A Speak Check →".', 'ok');
-          });
+          b.className = 'pr-chip' + (plan[q.id] === opt.val ? ' selected' : '');
+          b.textContent = opt.lbl;
+          b.addEventListener('click', () => { sfxPop(); plan[q.id] = opt.val; renderSetup(); });
           chips.appendChild(b);
         });
-        card.appendChild(chips);
-        grid.appendChild(card);
+        row.appendChild(chips);
+        host.appendChild(row);
       });
 
-      const q5Done = !!(plan.q5a && plan.q5b);
-      const q5Card = document.createElement('div');
-      q5Card.className = 'q-card' + (q5Done ? ' done' : '');
-      q5Card.id = 'card-q5';
-      q5Card.innerHTML = `
-        <div class="q-head">
-          <div class="q-title-wrap">
-            <span class="q-num">${q5Done ? '✓' : 5}</span>
-            <h3 class="q-title">${Q5_META.title}</h3>
-          </div>
-          <span class="mm-tag">${Q5_META.mindMap}</span>
-        </div>
-        <div class="q-sub-label">Part A — I am going to...</div>
-      `;
+      const r5 = document.createElement('div');
+      r5.className = 'plan-row';
+      r5.innerHTML = `<div class="pr-label"><span class="pr-num">5</span><span>${Q5_DATA.title}</span></div>`;
 
       const gA = document.createElement('div');
-      gA.className = 'chip-grid';
-      Q5_META.myOptions.forEach((opt) => {
+      gA.className = 'pr-sub-group';
+      gA.innerHTML = `<span class="pr-mini-lbl">I'm going to:</span>`;
+      Q5_DATA.partA.forEach((opt) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'opt-chip' + (plan.q5a === opt.val ? ' selected' : '');
-        b.innerHTML = `<span class="em" aria-hidden="true">${opt.em}</span><span class="lbl">${opt.lbl}</span><span class="th">${opt.th}</span>`;
-        b.addEventListener('click', () => {
-          sfxPop();
-          if (plan.q5a !== opt.val) {
-            plan.q5a = opt.val;
-            spokenIds.delete('q5');
-            delete speechResults.q5;
-            scoreSubmitted = false;
-          }
-          activeHintStep = 'q5';
-          renderBuilder();
-          updateStatusUI();
-          if (isPlanComplete()) setFeedback('All 5 answers ready! Tap "Continue to Q&A Speak Check →".', 'ok');
-        });
+        b.className = 'pr-chip' + (plan.q5a === opt.val ? ' selected' : '');
+        b.textContent = opt.lbl;
+        b.addEventListener('click', () => { sfxPop(); plan.q5a = opt.val; renderSetup(); });
         gA.appendChild(b);
       });
-      q5Card.appendChild(gA);
-
-      const lblB = document.createElement('div');
-      lblB.className = 'q-sub-label';
-      lblB.style.marginTop = '12px';
-      lblB.textContent = 'Part B — We are also going to...';
-      q5Card.appendChild(lblB);
+      r5.appendChild(gA);
 
       const gB = document.createElement('div');
-      gB.className = 'chip-grid';
-      Q5_META.groupOptions.forEach((opt) => {
+      gB.className = 'pr-sub-group';
+      gB.innerHTML = `<span class="pr-mini-lbl">We're going to:</span>`;
+      Q5_DATA.partB.forEach((opt) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'opt-chip' + (plan.q5b === opt.val ? ' selected' : '');
-        b.innerHTML = `<span class="em" aria-hidden="true">${opt.em}</span><span class="lbl">${opt.lbl}</span><span class="th">${opt.th}</span>`;
-        b.addEventListener('click', () => {
-          sfxPop();
-          if (plan.q5b !== opt.val) {
-            plan.q5b = opt.val;
-            spokenIds.delete('q5');
-            delete speechResults.q5;
-            scoreSubmitted = false;
-          }
-          activeHintStep = 'q5';
-          renderBuilder();
-          updateStatusUI();
-          if (isPlanComplete()) setFeedback('All 5 answers ready! Tap "Continue to Q&A Speak Check →".', 'ok');
-        });
+        b.className = 'pr-chip' + (plan.q5b === opt.val ? ' selected' : '');
+        b.textContent = opt.lbl;
+        b.addEventListener('click', () => { sfxPop(); plan.q5b = opt.val; renderSetup(); });
         gB.appendChild(b);
       });
-      q5Card.appendChild(gB);
-      grid.appendChild(q5Card);
+      r5.appendChild(gB);
+      host.appendChild(r5);
+    }
+
+    document.getElementById('btnRandomPlan').addEventListener('click', () => {
+      sfxPop();
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].val;
+      plan.q1 = pick(Q_DATA[0].options);
+      plan.q2 = pick(Q_DATA[1].options);
+      plan.q3 = pick(Q_DATA[2].options);
+      plan.q4 = pick(Q_DATA[3].options);
+      plan.q5a = pick(Q5_DATA.partA);
+      plan.q5b = pick(Q5_DATA.partB);
+      renderSetup();
+    });
+
+    function buildQuestions() {
+      const o1 = Q_DATA[0].options.find((o) => o.val === plan.q1);
+      const o2 = Q_DATA[1].options.find((o) => o.val === plan.q2);
+      const o3 = Q_DATA[2].options.find((o) => o.val === plan.q3);
+      const o4 = Q_DATA[3].options.find((o) => o.val === plan.q4);
+      const o5a = Q5_DATA.partA.find((o) => o.val === plan.q5a);
+      const o5b = Q5_DATA.partB.find((o) => o.val === plan.q5b);
+
+      return [
+        { id: 'q1', num: 1, q: Q_DATA[0].title, spokenQ: Q_DATA[0].spokenQ, hint: Q_DATA[0].hint, text: `I am ${o1.phrase}.`, keys: o1.keys },
+        { id: 'q2', num: 2, q: Q_DATA[1].title, spokenQ: Q_DATA[1].spokenQ, hint: Q_DATA[1].hint, text: `I am here ${o2.phrase}.`, keys: o2.keys },
+        { id: 'q3', num: 3, q: Q_DATA[2].title, spokenQ: Q_DATA[2].spokenQ, hint: Q_DATA[2].hint, text: `We are going to stay here ${o3.phrase}.`, keys: o3.keys },
+        { id: 'q4', num: 4, q: Q_DATA[3].title, spokenQ: Q_DATA[3].spokenQ, hint: Q_DATA[3].hint, text: `We are going to stay ${o4.phrase}.`, keys: o4.keys },
+        { id: 'q5', num: 5, q: Q5_DATA.title, spokenQ: Q5_DATA.spokenQ, hint: Q5_DATA.hint, text: `I am going to ${o5a.phrase}, and we are also going to ${o5b.phrase}.`, keys: [...o5a.keys, ...o5b.keys] }
+      ];
     }
 
     /* =====================================================================
-       6. STRICT 2-PASS MULTISET SPEECH EVALUATOR (NO DOUBLE COUNTING)
+       6. STRICT 2-PASS MULTISET EVALUATOR + INSTANT COMPLETION CHECK
        ===================================================================== */
     const PASS_ALIASES = {
-      sea: ['see'],
-      one: ['1', 'won'],
-      two: ['2', 'to', 'too'],
-      three: ['3'],
-      five: ['5'],
-      for: ['4', 'four'],
-      days: ['day'],
-      weeks: ['week'],
-      hotels: ['hotel'],
-      mountains: ['mountain'],
-      friends: ['friend'],
-      parents: ['parent'],
-      souvenirs: ['souvenir'],
-      places: ['place'],
-      swimming: ['swim'],
-      sunbathe: ['sunbath']
+      sea: ['see'], one: ['1', 'won'], two: ['2', 'to', 'too'], three: ['3'], five: ['5'],
+      for: ['4', 'four'], days: ['day'], weeks: ['week'], hotels: ['hotel'],
+      mountains: ['mountain'], friends: ['friend'], parents: ['parent'],
+      souvenirs: ['souvenir'], places: ['place'], swimming: ['swim'], sunbathe: ['sunbath']
     };
 
-    function normalizeForSpeech(str) {
-      return str
-        .toLowerCase()
+    function tokenizeClean(str) {
+      const norm = str.toLowerCase()
         .replace(/[’`]/g, "'")
         .replace(/\bi'm\b/g, 'i am')
         .replace(/\bwe're\b/g, 'we are')
@@ -1255,53 +984,33 @@
         .replace(/\bsun[\s-]*bath(?:e|ing)?\b/g, 'sunbathe')
         .replace(/[^a-z0-9\s]/g, ' ')
         .trim();
-    }
-
-    function tokenizeClean(str) {
-      const norm = normalizeForSpeech(str);
       return norm ? norm.split(/\s+/).filter(Boolean) : [];
     }
 
     function evaluateSpeech(targetText, spokenText, requiredKeys = []) {
       const targetRaw = targetText.split(/\s+/);
       const heardList = tokenizeClean(spokenText);
-
-      // Build frequency map (NOT a Set — prevents 1 spoken phrase matching 2 clauses!)
       const heardCounts = new Map();
       heardList.forEach((w) => heardCounts.set(w, (heardCounts.get(w) || 0) + 1));
 
-      // Flatten target tokens while keeping index back to display word
       const flat = [];
       const wordOk = targetRaw.map((orig) => {
         const toks = tokenizeClean(orig);
-        const idxs = toks.map((tok) => {
-          const i = flat.length;
-          flat.push({ tok, matched: false });
-          return i;
-        });
+        const idxs = toks.map((tok) => { const i = flat.length; flat.push({ tok, matched: false }); return i; });
         return { orig, idxs };
       });
 
-      // Pass 1: exact token consumption
+      // Pass 1: exact matches
       flat.forEach((entry) => {
         const c = heardCounts.get(entry.tok) || 0;
-        if (c > 0) {
-          heardCounts.set(entry.tok, c - 1);
-          entry.matched = true;
-        }
+        if (c > 0) { heardCounts.set(entry.tok, c - 1); entry.matched = true; }
       });
-
-      // Pass 2: alias fallback only for remaining unmatched target words
+      // Pass 2: alias fallback
       flat.forEach((entry) => {
         if (entry.matched) return;
-        const alts = PASS_ALIASES[entry.tok] || [];
-        for (const alt of alts) {
+        for (const alt of (PASS_ALIASES[entry.tok] || [])) {
           const c = heardCounts.get(alt) || 0;
-          if (c > 0) {
-            heardCounts.set(alt, c - 1);
-            entry.matched = true;
-            break;
-          }
+          if (c > 0) { heardCounts.set(alt, c - 1); entry.matched = true; break; }
         }
       });
 
@@ -1309,160 +1018,239 @@
       const total = flat.length;
       const pct = total > 0 ? Math.round((matched / total) * 100) : 0;
 
-      // Verify required Mind Map key words were actually spoken
-      const keySet = new Set(requiredKeys.map((k) => k.toLowerCase()));
       const missingKeys = [];
-      keySet.forEach((reqKey) => {
-        const hit = flat.some((f) => f.tok === reqKey && f.matched);
-        if (!hit) missingKeys.push(reqKey);
+      new Set(requiredKeys.map((k) => k.toLowerCase())).forEach((reqKey) => {
+        if (!flat.some((f) => f.tok === reqKey && f.matched)) missingKeys.push(reqKey);
       });
 
-      const html = wordOk.map(({ orig, idxs }) => {
+      const lastWordMatched = flat.length > 0 && flat[flat.length - 1].matched;
+      const htmlLive = wordOk.map(({ orig, idxs }) => {
+        const okAll = idxs.length === 0 || idxs.every((i) => flat[i].matched);
+        return okAll ? `<span class="w-hit">${orig}</span>` : orig;
+      }).join(' ');
+      const htmlFinal = wordOk.map(({ orig, idxs }) => {
         const okAll = idxs.length === 0 || idxs.every((i) => flat[i].matched);
         return `<span class="${okAll ? 'w-hit' : 'w-miss'}">${orig}</span>`;
       }).join(' ');
 
       const ok = pct >= 70 && missingKeys.length === 0;
-      return { html, pct, missingKeys, ok };
+      const instantDone = missingKeys.length === 0 && (pct === 100 || (pct >= 85 && lastWordMatched));
+      return { htmlLive, htmlFinal, pct, missingKeys, ok, instantDone };
     }
 
     /* =====================================================================
-       7. CONTINUOUS MIC WITH PATIENCE TIMER + SYSTEM Q → STUDENT A FLOW
+       7. LIVE INTERVIEW ENGINE (AUTO-ASK -> LIVE MATCH -> INSTANT PASS -> NEXT)
        ===================================================================== */
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    function clearRecTimers() {
+    let currentStudent = null;
+    let isSubmittingScore = false;
+    let isAlertOpen = false;
+    let questions = [];
+    let qIdx = 0;
+    let passedIds = new Set();
+    let hintedIds = new Set();
+    let listenedFallbackReady = false;
+
+    let activeRec = null;
+    let recAborted = false;
+    let recFinalized = false;
+    let recLatestText = '';
+    let flowGen = 0;
+    let autoMicTimer = null;
+    let nextQTimer = null;
+    let recInitialTimer = null;
+    let recSilenceTimer = null;
+    let recInstantTimer = null;
+    let recMaxTimer = null;
+
+    const stageBox = document.getElementById('stageBox');
+    const qTextDisplay = document.getElementById('qTextDisplay');
+    const aTextDisplay = document.getElementById('aTextDisplay');
+    const statusBanner = document.getElementById('statusBanner');
+    const statusMain = document.getElementById('statusMain');
+    const statusHeard = document.getElementById('statusHeard');
+    const hintBox = document.getElementById('hintBox');
+    const qaActions = document.getElementById('qaActions');
+
+    function clearAllTimers() {
+      clearTimeout(autoMicTimer);
+      clearTimeout(nextQTimer);
       clearTimeout(recInitialTimer);
       clearTimeout(recSilenceTimer);
+      clearTimeout(recInstantTimer);
       clearTimeout(recMaxTimer);
     }
 
-    function stopMic(abort = true) {
-      clearRecTimers();
-      recAborted = abort;
+    function stopEverything() {
+      flowGen++;
+      clearAllTimers();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       if (activeRec) {
-        try {
-          if (abort) activeRec.abort();
-          else activeRec.stop();
-        } catch (_) {}
-      }
-      if (abort) {
+        recAborted = true;
+        try { activeRec.abort(); } catch (_) {}
         activeRec = null;
-        activeRecId = null;
-        if ('speechSynthesis' in window && !window.speechSynthesis.speaking) eqBars.className = 'eq-bars';
-        document.querySelectorAll('.speak-card').forEach((c) => c.classList.remove('listening'));
+      }
+      eqBars.className = 'eq-bars';
+    }
+
+    function setBanner(mode, main, heard = '') {
+      stageBox.className = 'stage-box' + (mode === 'asking' || mode === 'listening' || mode === 'passed' ? ` ${mode}` : '');
+      statusBanner.className = 'status-banner' + (mode ? ` ${mode}` : '');
+      statusMain.textContent = main;
+      statusHeard.textContent = heard;
+    }
+
+    function updateInterviewStats() {
+      const pen = hintedIds.size;
+      const net = Math.max(0, passedIds.size * POINTS_PER_ITEM - pen);
+      document.getElementById('qCounterPill').textContent = `Question ${qIdx + 1} / 5`;
+      document.getElementById('liveScorePill').textContent = `Score: ${net} / ${MAX_SCORE}`;
+      document.getElementById('livePenaltyPill').textContent = `Hint: -${pen}`;
+      document.getElementById('progressFill').style.width = `${(passedIds.size / 5) * 100}%`;
+
+      const dots = document.getElementById('stepDots');
+      dots.innerHTML = '';
+      questions.forEach((q, i) => {
+        const d = document.createElement('div');
+        const isDone = passedIds.has(q.id);
+        d.className = 'step-dot' + (isDone ? ' done' : i === qIdx ? ' current' : '');
+        d.textContent = isDone ? '✓' : q.num;
+        dots.appendChild(d);
+      });
+    }
+
+    function renderActions(mode) {
+      const item = questions[qIdx];
+      qaActions.innerHTML = '';
+
+      if (mode === 'listening') {
+        const bStop = document.createElement('button');
+        bStop.type = 'button';
+        bStop.className = 'btn-3d crimson pulse-rec';
+        bStop.textContent = '⏹ Stop & Check';
+        bStop.addEventListener('click', () => {
+          clearAllTimers();
+          recAborted = false;
+          if (activeRec) { try { activeRec.stop(); } catch (_) {} }
+        });
+        qaActions.appendChild(bStop);
+      } else if (mode === 'retry' || mode === 'ready') {
+        const bSpeak = document.createElement('button');
+        bSpeak.type = 'button';
+        bSpeak.className = 'btn-3d terra';
+        bSpeak.textContent = mode === 'retry' ? '🎤 Try Again' : '🎤 Answer Now';
+        bSpeak.addEventListener('click', () => openMicForCurrent(flowGen));
+        qaActions.appendChild(bSpeak);
+
+        if (listenedFallbackReady) {
+          const bAlt = document.createElement('button');
+          bAlt.type = 'button';
+          bAlt.className = 'btn-link-subtle';
+          bAlt.textContent = 'I Practiced Aloud ✓';
+          bAlt.addEventListener('click', () => markPassedAndAdvance(item, 'Practiced aloud ✓', item.text));
+          qaActions.appendChild(bAlt);
+        }
       }
     }
 
-    function updateLiveBox(id, text, note) {
-      const box = document.getElementById(`live-${id}`);
-      if (!box) return;
-      box.classList.add('show');
-      const txtEl = box.querySelector('.live-txt');
-      const metaEl = box.querySelector('.sc-live-meta');
-      if (txtEl) txtEl.textContent = text ? `Hearing: "${text}"` : 'Listening... speak your answer now!';
-      if (metaEl) metaEl.textContent = note;
+    function markPassedAndAdvance(item, heardLabel, finalHtml) {
+      passedIds.add(item.id);
+      aTextDisplay.innerHTML = finalHtml;
+      sfxPass();
+      setBanner('passed', `✅ Great! Question ${item.num} passed (+2 pts)`, heardLabel);
+      qaActions.innerHTML = '';
+      updateInterviewStats();
+
+      const myGen = flowGen;
+      nextQTimer = setTimeout(() => {
+        if (myGen !== flowGen) return;
+        if (qIdx < questions.length - 1) {
+          qIdx++;
+          runQuestionStep();
+        } else {
+          submitAndShowScore();
+        }
+      }, 1150);
     }
 
-    function finalizeRecognition(item, transcript) {
+    function finalizeAttempt(item, transcript) {
       if (recFinalized) return;
       recFinalized = true;
-      clearRecTimers();
+      clearAllTimers();
       activeRec = null;
-      activeRecId = null;
       eqBars.className = 'eq-bars';
 
       const clean = (transcript || '').trim();
       if (!clean) {
-        listenedIds.add(item.id);
+        listenedFallbackReady = true;
         sfxRetry();
-        speechResults[item.id] = {
-          html: item.text,
-          msg: 'No speech detected — tap Ask & Answer and speak closer to the mic.',
-          ok: false
-        };
-        setFeedback('No voice caught yet. Try again or tap "I Practiced Aloud ✓".', 'warn');
-        renderSpeakCards();
-        updateStatusUI();
+        aTextDisplay.textContent = item.text;
+        setBanner('retry', 'No voice detected — tap Try Again and speak clearly!', 'You can also tap 🔊 at the end of the sentence to listen first.');
+        renderActions('retry');
         return;
       }
 
       const res = evaluateSpeech(item.text, clean, item.keys);
       if (res.ok) {
-        spokenIds.add(item.id);
-        speechResults[item.id] = {
-          html: res.html,
-          msg: `You said: "${clean}" (${res.pct}% match — Passed!)`,
-          ok: true
-        };
-        sfxPassStamp();
-        setFeedback(`✅ Question ${item.num} passed! (${res.pct}% match • +2 pts)`, 'ok');
-        renderSpeakCards();
-        updateStatusUI();
-        if (spokenIds.size === 5 && !scoreSubmitted) {
-          setTimeout(() => submitAndShowScore(), 950);
-        }
+        markPassedAndAdvance(item, `You said: "${clean}" (${res.pct}% match)`, res.htmlFinal);
       } else {
-        const missNote = res.missingKeys.length > 0
-          ? ` — missing key word(s): ${res.missingKeys.join(', ')}`
-          : '';
-        speechResults[item.id] = {
-          html: res.html,
-          msg: `Heard: "${clean}" (${res.pct}%${missNote})`,
-          ok: false
-        };
+        listenedFallbackReady = true;
         sfxRetry();
-        setFeedback(`Almost there! (${res.pct}%)${missNote}. Try answering the full sentence.`, 'warn');
-        renderSpeakCards();
-        updateStatusUI();
+        aTextDisplay.innerHTML = res.htmlFinal;
+        const missNote = res.missingKeys.length ? ` — say: ${res.missingKeys.join(', ')}` : '';
+        setBanner('retry', `Almost there! (${res.pct}%)${missNote}`, `Heard: "${clean}"`);
+        renderActions('retry');
       }
     }
 
-    function openMicForItem(item) {
+    function openMicForCurrent(gen) {
+      if (gen !== flowGen) return;
+      const item = questions[qIdx];
+
       if (!SpeechRec) {
-        listenedIds.add(item.id);
+        listenedFallbackReady = true;
         sfxRetry();
-        setFeedback('Microphone recognition is not available in this browser — listen, answer aloud, then tap "I Practiced Aloud ✓".', 'warn');
-        renderSpeakCards();
+        setBanner('retry', 'Mic recognition is not supported in this browser.', 'Tap 🔊 to listen, read aloud, then tap "I Practiced Aloud ✓".');
+        renderActions('retry');
         return;
       }
 
+      clearAllTimers();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       recAborted = false;
       recFinalized = false;
       recLatestText = '';
+      aTextDisplay.textContent = item.text;
 
       const rec = new SpeechRec();
       rec.lang = 'en-GB';
-      rec.continuous = true;      // Allows brief thinking pauses without cutting off!
-      rec.interimResults = true;  // Shows live text as student speaks
-
+      rec.continuous = true;
+      rec.interimResults = true;
       activeRec = rec;
-      activeRecId = item.id;
 
-      const card = document.getElementById(`sc-${item.id}`);
-      if (card) { card.classList.remove('asking', 'reading'); card.classList.add('listening'); }
-      const silenceMs = item.id === 'q5' ? 5000 : 3800;
+      const silenceMs = item.id === 'q5' ? 5500 : 4500;
       const maxMs = item.id === 'q5' ? 28000 : 20000;
-      const secLabel = (silenceMs / 1000).toFixed(1).replace(/\.0$/, '');
 
       eqBars.className = 'eq-bars recording';
       sfxMicOn();
-      setFeedback(`🎙️ Listening for Q${item.num} answer... pause ok (${secLabel}s wait), or tap "Stop & Check" when done.`, 'live');
-      renderSpeakCards();
-      updateLiveBox(item.id, '', `You can pause to think (auto-checks after ${secLabel}s silence, or tap Stop & Check).`);
+      setBanner('listening', '🎙️ Listening... speak your answer now!', 'Auto-passes as soon as your sentence is complete.');
+      renderActions('listening');
 
       recInitialTimer = setTimeout(() => {
-        if (!recFinalized && !recLatestText) {
-          stopMic(false);
+        if (!recFinalized && !recLatestText && activeRec) {
+          try { activeRec.stop(); } catch (_) {}
         }
-      }, 8000);
+      }, 9000);
 
       recMaxTimer = setTimeout(() => {
-        if (!recFinalized) stopMic(false);
+        if (!recFinalized && activeRec) {
+          try { activeRec.stop(); } catch (_) {}
+        }
       }, maxMs);
 
       rec.onresult = (ev) => {
-        if (recAborted || recFinalized) return;
+        if (recAborted || recFinalized || gen !== flowGen) return;
         let finalStr = '';
         let interimStr = '';
         for (let i = 0; i < ev.results.length; i++) {
@@ -1474,366 +1262,168 @@
         clearTimeout(recInitialTimer);
         clearTimeout(recSilenceTimer);
 
-        updateLiveBox(item.id, recLatestText, `Keep going! Auto-checks ${secLabel}s after you finish speaking.`);
+        const liveEval = evaluateSpeech(item.text, recLatestText, item.keys);
+        aTextDisplay.innerHTML = liveEval.htmlLive;
+        statusHeard.textContent = `Hearing: "${recLatestText}"`;
 
+        // Instant completion detection: pass immediately once the sentence matches!
+        if (liveEval.instantDone) {
+          clearTimeout(recInstantTimer);
+          const settleMs = liveEval.pct === 100 ? 350 : 550;
+          recInstantTimer = setTimeout(() => {
+            if (!recFinalized && !recAborted && gen === flowGen) {
+              const latest = recLatestText;
+              recAborted = true;
+              try { rec.abort(); } catch (_) {}
+              finalizeAttempt(item, latest);
+            }
+          }, settleMs);
+          return;
+        }
+
+        // Still speaking / thinking mid-sentence -> wait patiently
+        clearTimeout(recInstantTimer);
         recSilenceTimer = setTimeout(() => {
-          if (!recFinalized && !recAborted) stopMic(false);
+          if (!recFinalized && !recAborted && activeRec) {
+            try { activeRec.stop(); } catch (_) {}
+          }
         }, silenceMs);
       };
 
       rec.onerror = (err) => {
-        if (recAborted || err.error === 'aborted') return;
-        clearRecTimers();
-        listenedIds.add(item.id);
+        if (recAborted || err.error === 'aborted' || gen !== flowGen) return;
         if (err.error === 'not-allowed') {
+          clearAllTimers();
           recFinalized = true;
           activeRec = null;
-          activeRecId = null;
           eqBars.className = 'eq-bars';
+          listenedFallbackReady = true;
           sfxRetry();
-          setFeedback('Mic blocked — tap Answer to listen, say it aloud, then use "I Practiced Aloud ✓".', 'warn');
-          renderSpeakCards();
+          setBanner('retry', 'Microphone access blocked.', 'Tap 🔊 to listen, read aloud, then tap "I Practiced Aloud ✓".');
+          renderActions('retry');
         }
       };
 
       rec.onend = () => {
-        if (recAborted) {
-          clearRecTimers();
+        if (recAborted || gen !== flowGen) {
           activeRec = null;
-          activeRecId = null;
           if (!('speechSynthesis' in window) || !window.speechSynthesis.speaking) eqBars.className = 'eq-bars';
-          renderSpeakCards();
           return;
         }
-        finalizeRecognition(item, recLatestText);
+        finalizeAttempt(item, recLatestText);
       };
 
-      try {
-        rec.start();
-      } catch (_) {
-        recFinalized = true;
-        activeRec = null;
-        activeRecId = null;
-        listenedIds.add(item.id);
-        renderSpeakCards();
+      try { rec.start(); }
+      catch (_) {
+        recFinalized = true; activeRec = null; listenedFallbackReady = true;
+        setBanner('retry', 'Could not open mic — tap Try Again or listen with 🔊.');
+        renderActions('retry');
       }
     }
 
-    function startAskAndAnswer(item) {
-      // If currently asking this item -> cancel
-      if (pendingAutoMicId === item.id) {
-        stopAllSpeech();
-        sfxMicOff();
-        renderSpeakCards();
-        return;
-      }
-      // If currently listening on this item -> stop & check immediately!
-      if (activeRecId === item.id) {
-        sfxMicOff();
-        stopMic(false);
-        return;
-      }
+    function runQuestionStep() {
+      stopEverything();
+      const myGen = flowGen;
+      const item = questions[qIdx];
+      listenedFallbackReady = false;
 
-      stopAllSpeech();
-      stopMic(true);
-      activeHintStep = item.id;
-      listenedIds.add(item.id);
-      pendingAutoMicId = item.id;
+      qTextDisplay.textContent = `"${item.q}"`;
+      aTextDisplay.textContent = item.text;
+      hintBox.classList.remove('show');
+      hintBox.innerHTML = '';
+      updateInterviewStats();
 
-      renderSpeakCards();
-      const card = document.getElementById(`sc-${item.id}`);
-      if (card) {
-        card.classList.add('asking');
-        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      setFeedback(`🗣️ Partner is asking Q${item.num}... get ready to answer after the chime!`, 'live');
+      setBanner('asking', `🗣️ Partner is asking Question ${item.num}...`, 'Listen, then answer after the chime!');
+      qaActions.innerHTML = '';
 
       speakPowerful(item.spokenQ, () => {
-        if (pendingAutoMicId !== item.id) return;
-        pendingAutoMicId = null;
-        if (card) card.classList.remove('asking');
-        // Small gap so mic doesn't capture speaker echo tail
-        autoMicTimer = setTimeout(() => openMicForItem(item), 240);
+        if (myGen !== flowGen) return;
+        autoMicTimer = setTimeout(() => openMicForCurrent(myGen), 260);
       }, 0.05);
     }
 
-    function renderSpeakCards() {
-      if (!isPlanComplete()) return;
-      const sentences = buildSentences();
-      const host = document.getElementById('speakCardsHost');
-      host.innerHTML = '';
+    /* Inline Speaker Buttons (End of Question & End of Answer) */
+    document.getElementById('btnSpeakQ').addEventListener('click', () => {
+      if (!questions[qIdx]) return;
+      stopEverything();
+      const item = questions[qIdx];
+      setBanner('asking', '🔊 Replaying partner question...');
+      speakPowerful(item.spokenQ, () => {
+        setBanner('ready', 'Tap Answer Now when you are ready to speak!');
+        renderActions('ready');
+      }, 0.05);
+    });
 
-      sentences.forEach((item) => {
-        const isPassed = spokenIds.has(item.id);
-        const isAsking = pendingAutoMicId === item.id;
-        const isListening = activeRecId === item.id;
-        const result = speechResults[item.id];
-
-        const card = document.createElement('div');
-        card.className = 'speak-card' +
-          (isPassed ? ' passed' : '') +
-          (isAsking ? ' asking' : '') +
-          (isListening ? ' listening' : '');
-        card.id = `sc-${item.id}`;
-
-        // Top meta row
-        const top = document.createElement('div');
-        top.className = 'sc-top';
-        top.innerHTML = `
-          <span class="sc-badge">${isPassed ? '✓' : item.num} ${item.tag}</span>
-          <span class="sc-status">${isListening ? '🎙️ Listening...' : isAsking ? '🗣️ Asking...' : isPassed ? 'Passed (+2 pts)' : 'Ready'}</span>
-        `;
-        card.appendChild(top);
-
-        // Partner Question Bubble
-        const pBox = document.createElement('div');
-        pBox.className = 'qa-partner';
-        pBox.innerHTML = `
-          <div class="qa-p-text">
-            <span class="qa-role">Partner asks</span>
-            <div class="qa-q">"${item.question}"</div>
-          </div>
-        `;
-        const btnReplayQ = document.createElement('button');
-        btnReplayQ.type = 'button';
-        btnReplayQ.className = 'btn-q-replay';
-        btnReplayQ.textContent = '🔊 Ask';
-        btnReplayQ.addEventListener('click', () => {
-          stopAllSpeech();
-          stopMic(true);
-          activeHintStep = item.id;
-          card.classList.add('asking');
-          speakPowerful(item.spokenQ, () => card.classList.remove('asking'), 0.05);
-        });
-        pBox.appendChild(btnReplayQ);
-        card.appendChild(pBox);
-
-        // Student Target Answer Bubble
-        const sBox = document.createElement('div');
-        sBox.className = 'qa-student';
-        sBox.innerHTML = `
-          <span class="qa-role you">Your answer</span>
-          <div class="sc-sentence">${result ? result.html : item.text}</div>
-        `;
-        card.appendChild(sBox);
-
-        // Live hearing box (shown while recording)
-        const liveBox = document.createElement('div');
-        liveBox.className = 'sc-live-box' + (isListening ? ' show' : '');
-        liveBox.id = `live-${item.id}`;
-        liveBox.innerHTML = `<div class="live-txt">${recLatestText ? `Hearing: "${recLatestText}"` : 'Listening... speak your answer now!'}</div><div class="sc-live-meta"></div>`;
-        card.appendChild(liveBox);
-
-        // Evaluated result message
-        if (result && !isListening) {
-          const tr = document.createElement('div');
-          tr.className = `sc-transcript show ${result.ok ? 'ok' : 'retry'}`;
-          tr.textContent = result.msg;
-          card.appendChild(tr);
-        }
-
-        // Actions Row
-        const actions = document.createElement('div');
-        actions.className = 'sc-actions';
-
-        const btnMain = document.createElement('button');
-        btnMain.type = 'button';
-        if (isListening) {
-          btnMain.className = 'btn-3d crimson pulse-rec';
-          btnMain.textContent = '⏹ Stop & Check';
-        } else if (isAsking) {
-          btnMain.className = 'btn-3d muted';
-          btnMain.textContent = '⏹ Cancel';
-        } else {
-          btnMain.className = 'btn-3d terra';
-          btnMain.textContent = isPassed ? '🎙️ Ask & Answer Again' : '🎙️ Ask & Answer';
-        }
-        btnMain.addEventListener('click', () => startAskAndAnswer(item));
-
-        const btnAns = document.createElement('button');
-        btnAns.type = 'button';
-        btnAns.className = 'btn-3d royal';
-        btnAns.textContent = '🔊 Answer';
-        btnAns.addEventListener('click', () => {
-          stopAllSpeech();
-          stopMic(true);
-          activeHintStep = item.id;
-          listenedIds.add(item.id);
-          card.classList.add('reading');
-          speakPowerful(item.text, () => {
-            card.classList.remove('reading');
-            renderSpeakCards();
-          });
-        });
-
-        actions.appendChild(btnMain);
-        actions.appendChild(btnAns);
-
-        if (!isPassed && !isListening && listenedIds.has(item.id)) {
-          const btnAlt = document.createElement('button');
-          btnAlt.type = 'button';
-          btnAlt.className = 'btn-link-subtle';
-          btnAlt.textContent = 'I Practiced Aloud ✓';
-          btnAlt.addEventListener('click', () => {
-            spokenIds.add(item.id);
-            speechResults[item.id] = { html: item.text, msg: 'Self-checked aloud practice ✓', ok: true };
-            sfxPassStamp();
-            setFeedback(`✅ Question ${item.num} marked practiced (+2 pts)!`, 'ok');
-            renderSpeakCards();
-            updateStatusUI();
-            if (spokenIds.size === 5 && !scoreSubmitted) {
-              setTimeout(() => submitAndShowScore(), 900);
-            }
-          });
-          actions.appendChild(btnAlt);
-        }
-
-        card.appendChild(actions);
-        host.appendChild(card);
+    document.getElementById('btnSpeakA').addEventListener('click', () => {
+      if (!questions[qIdx]) return;
+      stopEverything();
+      const item = questions[qIdx];
+      listenedFallbackReady = true;
+      setBanner('asking', '🔊 Listening to model answer...');
+      speakPowerful(item.text, () => {
+        setBanner('ready', 'Now it is your turn — tap Answer Now!');
+        renderActions('ready');
       });
-    }
-
-    /* Full Q&A Playback (Partner Q → Model A × 5) */
-    document.getElementById('btnSpeakAll').addEventListener('click', () => {
-      if (!isPlanComplete()) return;
-      stopAllSpeech();
-      stopMic(true);
-      const lines = buildSentences();
-      let idx = 0;
-
-      const playStep = () => {
-        if (idx >= lines.length) { renderSpeakCards(); return; }
-        const cur = lines[idx++];
-        listenedIds.add(cur.id);
-        document.querySelectorAll('.speak-card').forEach((c) => c.classList.remove('asking', 'reading'));
-        const el = document.getElementById(`sc-${cur.id}`);
-        if (el) { el.classList.add('asking'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-
-        speakPowerful(cur.spokenQ, () => {
-          if (el) { el.classList.remove('asking'); el.classList.add('reading'); }
-          speechSeqTimer = setTimeout(() => {
-            speakPowerful(cur.text, () => {
-              if (el) el.classList.remove('reading');
-              speechSeqTimer = setTimeout(playStep, 320);
-            });
-          }, 300);
-        }, 0.05);
-      };
-      playStep();
     });
 
-    document.getElementById('btnStopAudio').addEventListener('click', () => {
-      stopAllSpeech();
-      stopMic(true);
+    /* Start Interview */
+    document.getElementById('btnStartInterview').addEventListener('click', () => {
       sfxPop();
-      renderSpeakCards();
+      questions = buildQuestions();
+      qIdx = 0;
+      passedIds.clear();
+      document.getElementById('viewSetup').classList.remove('active');
+      document.getElementById('viewInterview').classList.add('active');
+      runQuestionStep();
     });
 
-    /* Tabs */
-    function switchTab(name) {
-      if (name === 'speak' && !isPlanComplete()) {
-        sfxRetry();
-        setFeedback('Please choose all 5 holiday plan answers first before Q&A!', 'warn');
-        const firstMissing = ['q1', 'q2', 'q3', 'q4'].find((k) => !plan[k]) || 'q5';
-        const el = document.getElementById(`card-${firstMissing}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-      stopAllSpeech();
-      stopMic(true);
-      activeTab = name;
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
-      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${name}`));
-      if (name === 'speak') {
-        renderSpeakCards();
-        setFeedback('Tap "Ask & Answer" — your partner asks aloud, then speak your full answer!', 'live');
-      }
-      hintBox.classList.remove('show');
-      updateStatusUI();
-    }
-
-    document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-    document.getElementById('btnGoSpeak').addEventListener('click', () => switchTab('speak'));
-
-    /* Hint Button */
+    /* Hint Button (-1 pt unique per question) */
     document.getElementById('btnHint').addEventListener('click', () => {
-      if (isAlertOpen) return;
-      let targetId = activeHintStep;
-      if (activeTab === 'build') {
-        targetId = ['q1', 'q2', 'q3', 'q4'].find((k) => !plan[k]) || (!(plan.q5a && plan.q5b) ? 'q5' : targetId);
-      } else {
-        targetId = ['q1', 'q2', 'q3', 'q4', 'q5'].find((k) => !spokenIds.has(k)) || targetId;
-      }
-      const meta = targetId === 'q5' ? Q5_META : PLAN_QUESTIONS.find((q) => q.id === targetId);
-      if (!meta) return;
-
-      if (!hintedIds.has(targetId)) {
-        hintedIds.add(targetId);
-        updateStatusUI();
+      if (isAlertOpen || !questions[qIdx]) return;
+      const item = questions[qIdx];
+      if (!hintedIds.has(item.id)) {
+        hintedIds.add(item.id);
+        updateInterviewStats();
       }
       sfxPop();
-      hintBox.innerHTML = `💡 <strong>Hint #${meta.num} (${meta.title}):</strong> ${meta.hint}`;
+      hintBox.innerHTML = `💡 <strong>Hint #${item.num}:</strong> ${item.hint}`;
       hintBox.classList.add('show');
-      document.querySelectorAll('.q-card').forEach((c) => c.classList.remove('is-hinted'));
-      const c = document.getElementById(`card-${targetId}`);
-      if (c && activeTab === 'build') c.classList.add('is-hinted');
     });
 
-    /* Model Modal */
-    document.getElementById('btnModel').addEventListener('click', () => {
-      sfxPop();
-      document.getElementById('modelModal').classList.add('open');
-    });
-    document.getElementById('btnPlayModel').addEventListener('click', () => speakPowerful(MODEL_TEXT));
-    document.getElementById('btnCloseModel').addEventListener('click', () => {
-      stopAllSpeech();
-      document.getElementById('modelModal').classList.remove('open');
-    });
-
-    /* Reset / Play Again */
-    function resetActivity(keepPenalty = false) {
-      stopAllSpeech();
-      stopMic(true);
-      plan.q1 = null; plan.q2 = null; plan.q3 = null; plan.q4 = null; plan.q5a = null; plan.q5b = null;
-      listenedIds.clear();
-      spokenIds.clear();
-      Object.keys(speechResults).forEach((k) => delete speechResults[k]);
+    /* Restart / Reset */
+    function resetToSetup(keepPenalty = false) {
+      stopEverything();
+      passedIds.clear();
       if (!keepPenalty) hintedIds.clear();
-      scoreSubmitted = false;
-      activeHintStep = 'q1';
+      qIdx = 0;
       document.getElementById('scoreModal').classList.remove('open');
-      hintBox.classList.remove('show');
-      hintBox.innerHTML = '';
-      renderBuilder();
-      switchTab('build');
-      updateStatusUI();
-      setFeedback('Pick one option for each of the 5 questions to build your holiday answers!');
+      document.getElementById('viewInterview').classList.remove('active');
+      document.getElementById('viewSetup').classList.add('active');
+      renderSetup();
     }
 
-    document.getElementById('btnReset').addEventListener('click', async () => {
+    document.getElementById('btnRestart').addEventListener('click', async () => {
       if (isSubmittingScore || isAlertOpen) return;
-      if (getPlannedCount() === 0 && spokenIds.size === 0) { resetActivity(true); return; }
+      stopEverything();
       isAlertOpen = true;
       const ok = await showAppDialog({
         variant: 'danger',
-        tag: 'RESET PROGRESS',
-        title: 'Reset Holiday Plan?',
-        mainMsg: 'Clear your choices and speaking checks?',
+        tag: 'RESTART',
+        title: 'Restart Speaking?',
+        mainMsg: 'Return to plan selection and start from Q1?',
         subMsg: 'Your hint penalty will remain active.',
-        confirmText: 'Yes, Reset',
+        confirmText: 'Yes, Restart',
         cancelText: 'Cancel'
       });
       isAlertOpen = false;
-      if (ok) resetActivity(true);
+      if (ok) resetToSetup(true);
+      else {
+        setBanner('ready', 'Paused — tap Answer Now to continue.');
+        renderActions('ready');
+      }
     });
 
-    document.getElementById('btnSubmitScore').addEventListener('click', () => {
-      if (spokenIds.size === 5) submitAndShowScore();
-    });
-    document.getElementById('btnReviewSpeech').addEventListener('click', () => {
-      document.getElementById('scoreModal').classList.remove('open');
-    });
-    document.getElementById('btnPlayAgain').addEventListener('click', () => resetActivity(false));
+    document.getElementById('btnPlayAgain').addEventListener('click', () => resetToSetup(false));
 
     /* =====================================================================
        8. GOOGLE SHEETS SCORE SUBMISSION
@@ -1849,9 +1439,10 @@
     }
 
     async function submitAndShowScore() {
-      stopAllSpeech();
-      stopMic(true);
-      const spokenCount = spokenIds.size;
+      stopEverything();
+      sfxFanfare();
+
+      const spokenCount = passedIds.size;
       const rawPts = spokenCount * POINTS_PER_ITEM;
       const pen = hintedIds.size;
       const netScore = Math.max(0, rawPts - pen);
@@ -1864,18 +1455,9 @@
       document.getElementById('resFinalText').textContent = `${netScore} / ${MAX_SCORE}`;
 
       const btnAgain = document.getElementById('btnPlayAgain');
-      const status = document.getElementById('saveStatus');
-
-      if (scoreSubmitted) {
-        btnAgain.disabled = false;
-        status.className = 'save-status success';
-        status.textContent = '✅ Score already saved!';
-        document.getElementById('scoreModal').classList.add('open');
-        return;
-      }
-
-      sfxFanfare();
       btnAgain.disabled = true;
+
+      const status = document.getElementById('saveStatus');
       status.className = 'save-status';
       status.textContent = '⏳ Saving score to Google Sheets...';
       document.getElementById('scoreModal').classList.add('open');
@@ -1904,7 +1486,6 @@
             body: JSON.stringify(payload)
           });
         }
-        scoreSubmitted = true;
         status.className = 'save-status success';
         status.textContent = '✅ Score saved successfully!';
       } catch (err) {
@@ -1914,7 +1495,6 @@
       } finally {
         isSubmittingScore = false;
         btnAgain.disabled = false;
-        updateStatusUI();
       }
     }
 
@@ -1984,6 +1564,7 @@
 
     document.getElementById('btnSwitchAccount').addEventListener('click', async () => {
       if (isAlertOpen) return;
+      stopEverything();
       isAlertOpen = true;
       const ok = await showAppDialog({
         variant: 'confirm',
@@ -1996,21 +1577,18 @@
       });
       isAlertOpen = false;
       if (ok) {
-        stopAllSpeech();
-        stopMic(true);
         localStorage.removeItem(STORAGE_KEY);
         currentStudent = null;
         isSubmittingScore = false;
         profileBar.classList.remove('visible');
         inputFullName.value = ''; inputRoom.value = ''; inputStudentId.value = '';
-        resetActivity(false);
+        resetToSetup(false);
         openLoginModal();
       }
     });
 
     /* Init */
-    renderBuilder();
-    updateStatusUI();
+    renderSetup();
     loadSavedStudent();
   </script>
 </body>
