@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.1 Unit 10e: Join me! — Pine Bay Hotel</title>
+
+  <!-- Fonts: Fredoka (Display), Prompt & Sarabun (Thai/EN Readability) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- SweetAlert2 & Classroom Core Config -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+  <style>
+    :root {
+      --sky-deep: #0284c7;
+      --sky-bright: #0ea5e9;
+      --sky-pale: #e0f2fe;
+      --ocean-teal: #0d9488;
+      --sand-bg: #fffbf2;
+      --sand-card: #ffffff;
+      --sand-border: #fde68a;
+      --coral: #ff6b4a;
+      --coral-dark: #d9482a;
+      --sun-gold: #f59e0b;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --radius: 20px;
+      --shadow-soft: 0 10px 25px -5px rgba(2, 132, 199, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 24%, var(--sand-bg) 52%, #fef3c7 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 48px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      letter-spacing: 0.2px;
+    }
+
+    /* ===== Top Student Profile Bar ===== */
+    #profile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid #bae6fd;
+      padding: 10px 16px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+    }
+    .profile-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .student-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .student-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky-bright), var(--ocean-teal));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .student-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .meta-pill {
+      background: var(--sky-pale);
+      color: var(--sky-deep);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* ===== Tactile 3D Buttons ===== */
+    .btn {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-weight: 600;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+      user-select: none;
+    }
+    .btn:active:not(:disabled) { transform: translateY(3px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.4); }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #fff;
+      padding: 11px 20px;
+      font-size: 0.98rem;
+      box-shadow: 0 4px 0 var(--coral-dark);
+    }
+    .btn-coral:active:not(:disabled) { box-shadow: 0 1px 0 var(--coral-dark); }
+
+    .btn-sky {
+      background: var(--sky-bright);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 0.94rem;
+      box-shadow: 0 4px 0 #0369a1;
+    }
+    .btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 #0369a1; }
+
+    .btn-teal {
+      background: var(--ocean-teal);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 0.94rem;
+      box-shadow: 0 4px 0 #0f766e;
+    }
+    .btn-teal:active:not(:disabled) { box-shadow: 0 1px 0 #0f766e; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--sky-deep);
+      border: 2px solid #bae6fd;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 0 #bae6fd;
+    }
+    .btn-outline:active:not(:disabled) { box-shadow: 0 1px 0 #bae6fd; }
+
+    .btn-switch {
+      background: #fff1f2;
+      color: #e11d48;
+      border: 1.5px solid #fecdd3;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 0 #fda4af;
+    }
+
+    /* ===== Main Container & Hero ===== */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+
+    .hero {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: linear-gradient(125deg, #0369a1 0%, #0ea5e9 55%, #14b8a6 100%);
+      color: #fff;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('join_me.jpg') center/cover no-repeat;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .unit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      line-height: 1.15;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+      max-width: 620px;
+    }
+
+    /* ===== Tabs ===== */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px;
+      border-radius: 18px;
+      border: 2px solid #bae6fd;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08);
+    }
+    .tab-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 8px;
+      border: none;
+      border-radius: 13px;
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--coral), #fb923c);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--coral-dark);
+    }
+    .tab-panel { display: none; animation: fadeUp 0.28s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Section Cards ===== */
+    .section-box {
+      background: var(--sand-card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 2px solid #e0f2fe;
+      box-shadow: var(--shadow-soft);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .section-head h2 {
+      font-size: 1.3rem;
+      color: var(--sky-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    /* ===== Tab 1: Vocab Flipcards ===== */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .vocab-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .vocab-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--sky-bright);
+      box-shadow: 0 8px 18px rgba(14, 165, 233, 0.15);
+    }
+    .vocab-card.playing {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.25);
+    }
+    .vocab-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .vocab-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .vocab-body {
+      padding: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .vocab-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+    .vocab-thai {
+      font-size: 0.88rem;
+      color: var(--ocean-teal);
+      font-weight: 500;
+      min-height: 22px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .vocab-card.flipped .vocab-thai { opacity: 1; }
+    .vocab-actions {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .mini-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .mini-listen { background: var(--sky-pale); color: var(--sky-deep); }
+    .mini-flip { background: #fef3c7; color: #b45309; }
+
+    /* ===== Tab 1: Useful Phrases ===== */
+    .phrase-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .phrase-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      background: #fffdf7;
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .phrase-item.playing {
+      border-color: var(--coral);
+      background: #fff5f2;
+    }
+    .phrase-text {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .phrase-th {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+    .badge-cat {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .cat-greet { background: #e0f2fe; color: #0369a1; }
+    .cat-invite { background: #ffedd5; color: #c2410c; }
+    .cat-ask { background: #f3e8ff; color: #7e22ce; }
+    .cat-plan { background: #ccfbf1; color: #0f766e; }
+    .cat-refuse { background: #ffe4e6; color: #be123c; }
+    .cat-accept { background: #dcfce7; color: #15803d; }
+
+    /* ===== Tab 2: Dialogue Stage & 60fps Overlay Subtitles ===== */
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0c4a6e;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(12, 74, 110, 0.22);
+    }
+    .stage-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0c4a6e;
+      display: block;
+    }
+
+    /* Pseudo-fullscreen fallback for mobile */
+    .stage-wrapper.pseudo-fs {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      aspect-ratio: auto;
+      z-index: 9999;
+      border-radius: 0;
+      margin: 0;
+      background: #000;
+    }
+    .stage-wrapper:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      background: #000;
+    }
+
+    /* Intro Vibe Banner */
+    #intro-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fde047;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(6px);
+      z-index: 15;
+    }
+
+    /* Fullscreen-only Floating Controls (strictly hidden outside fullscreen) */
+    #fs-controls {
+      display: none;
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 30;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      padding: 6px 10px;
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .stage-wrapper:fullscreen #fs-controls,
+    .stage-wrapper:-webkit-full-screen #fs-controls,
+    .stage-wrapper.pseudo-fs #fs-controls {
+      display: flex;
+      align-items: center;
+    }
+    .fs-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .fs-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* Overlay Subtitle Box */
+    #subtitle-overlay {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: min(92%, 780px);
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 16px;
+      text-align: center;
+      font-size: clamp(0.95rem, 2.3vw, 1.28rem);
+      line-height: 1.5;
+      z-index: 20;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: opacity 0.15s ease;
+    }
+    #subtitle-overlay.hidden { opacity: 0; pointer-events: none; }
+    .sub-speaker {
+      display: inline-block;
+      font-weight: 700;
+      margin-right: 6px;
+      padding: 1px 8px;
+      border-radius: 8px;
+      font-size: 0.82em;
+    }
+    .spk-bill { background: #0284c7; color: #fff; }
+    .spk-lucy { background: #ec4899; color: #fff; }
+
+    .sub-word {
+      display: inline-block;
+      padding: 0 3px;
+      border-radius: 6px;
+      transition: background 0.04s ease, color 0.04s ease, transform 0.04s ease;
+      cursor: pointer;
+    }
+    .sub-word.active {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 700;
+      transform: scale(1.05);
+    }
+    .sub-word.vocab-key {
+      text-decoration: underline dotted #38bdf8;
+      text-underline-offset: 4px;
+    }
+
+    /* Audio Controls Row */
+    .player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #f0f9ff;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1.5px solid #bae6fd;
+      margin-bottom: 14px;
+    }
+    .seek-wrap {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #dialogue-seek {
+      flex: 1;
+      accent-color: var(--coral);
+      cursor: pointer;
+    }
+    .time-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--sky-deep);
+      min-width: 78px;
+      text-align: right;
+    }
+    .player-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .toggle-pill {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      padding: 7px 12px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink-soft);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .toggle-pill.on {
+      background: var(--sky-deep);
+      color: #fff;
+      border-color: var(--sky-deep);
+    }
+
+    /* Interactive Plain-Text Transcript (Default Collapsed) */
+    .transcript-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    #transcript-box {
+      display: none;
+      background: #fffdf9;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      line-height: 1.85;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    #transcript-box.open { display: block; }
+    .turn-p {
+      margin-bottom: 12px;
+    }
+    .turn-p:last-child { margin-bottom: 0; }
+    .turn-speaker {
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    .turn-speaker.bill { color: #0284c7; }
+    .turn-speaker.lucy { color: #db2777; }
+    .tr-word {
+      cursor: pointer;
+      padding: 1px 2px;
+      border-radius: 5px;
+      transition: background 0.04s ease, color 0.04s ease;
+    }
+    .tr-word:hover { background: #e0f2fe; }
+    .tr-word.active {
+      background: #fde047;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .tr-word.vocab-key {
+      text-decoration: underline dotted var(--coral);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      color: #0369a1;
+      font-weight: 600;
+    }
+    .turn-thai {
+      display: none;
+      font-size: 0.88rem;
+      color: var(--ocean-teal);
+      margin-top: 2px;
+      padding-left: 4px;
+    }
+    #transcript-box.show-thai .turn-thai { display: block; }
+
+    /* Vocabulary Popover (Works in Normal & Fullscreen) */
+    #vocab-popover {
+      position: fixed;
+      z-index: 10050;
+      display: none;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 15px;
+      border-radius: 14px;
+      max-width: 260px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      border: 2px solid #38bdf8;
+      font-size: 0.9rem;
+    }
+    #vocab-popover .pop-en {
+      font-family: 'Fredoka', sans-serif;
+      color: #fde047;
+      font-size: 1.02rem;
+      margin-bottom: 3px;
+    }
+    #vocab-popover .pop-th {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+    #vocab-popover .pop-close {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    /* ===== Tab 3: Quiz ===== */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky-bright), var(--ocean-teal));
+      transition: width 0.3s ease;
+    }
+    .q-card {
+      background: #f8fafc;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .q-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--coral);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .hint-box {
+      display: none;
+      background: #fef9c3;
+      border-left: 4px solid var(--sun-gold);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: #854d0e;
+      margin-bottom: 14px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 13px 16px;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--sky-bright);
+      background: #f0f9ff;
+    }
+    .opt-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 3px 0 #16a34a;
+    }
+    .opt-btn.wrong {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+      box-shadow: 0 3px 0 #e11d48;
+    }
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .feedback-msg {
+      font-weight: 600;
+      font-size: 0.95rem;
+      min-height: 24px;
+    }
+
+    /* ===== Modals (English-Only Login & Score Modal) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border: 3px solid #bae6fd;
+      animation: fadeUp 0.25s ease;
+    }
+    .modal-tag {
+      display: inline-block;
+      background: var(--sky-pale);
+      color: var(--sky-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .modal-card h2 {
+      font-size: 1.55rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .modal-sub {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus { border-color: var(--sky-bright); }
+    .form-error {
+      color: #e11d48;
+      font-size: 0.84rem;
+      font-weight: 600;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* Score Summary */
+    .score-big {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.6rem;
+      color: var(--coral);
+      text-align: center;
+      margin: 8px 0;
+    }
+    .score-breakdown {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+    }
+    .save-status {
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--sky-deep);
+      margin-bottom: 14px;
+      min-height: 22px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .vocab-grid { grid-template-columns: repeat(2, 1fr); }
+      .phrase-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .tab-btn { font-size: 0.82rem; padding: 10px 4px; }
+      .section-box { padding: 14px; }
+      .vocab-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .vocab-word { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Student Profile Bar -->
+  <div id="profile-bar">
+    <div class="profile-inner">
+      <div class="student-badge">
+        <div class="student-avatar" id="avatar-initial">S</div>
+        <div class="student-meta">
+          <span id="bar-name">Student</span>
+          <span class="meta-pill" id="bar-room">ม.1/1</span>
+          <span class="meta-pill" id="bar-id">00000</span>
+        </div>
+      </div>
+      <button class="btn btn-switch" id="btn-switch-account">Switch Account</button>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div class="container">
+    <header class="hero">
+      <div class="hero-content">
+        <span class="unit-tag">🌴 M.1 Unit 10e • Pine Bay Hotel</span>
+        <h1>Join me! — Inviting, Accepting &amp; Refusing</h1>
+        <p>Explore beach holiday activities, listen to Bill &amp; Lucy's dialogue with live subtitles, and complete the 5-question quiz.</p>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="explore">🏝️ Explore &amp; Listen</button>
+      <button class="tab-btn" data-tab="dialogue">🎧 Dialogue</button>
+      <button class="tab-btn" data-tab="quiz">🏆 Start Quiz</button>
+    </nav>
+
+    <!-- TAB 1: EXPLORE & LISTEN -->
+    <section id="tab-explore" class="tab-panel active">
+      <div class="section-box">
+        <div class="section-head">
+          <h2>🏄‍♂️ Holiday Activities (9 Words)</h2>
+          <span class="section-sub">Tap image or Listen to hear • Tap Meaning for Thai</span>
+        </div>
+        <div class="vocab-grid" id="vocab-grid"></div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-head">
+          <h2>💬 Listen and Repeat (7 Useful Phrases)</h2>
+          <span class="section-sub">Practice inviting, accepting, and refusing politely</span>
+        </div>
+        <div class="phrase-list" id="phrase-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DIALOGUE -->
+    <section id="tab-dialogue" class="tab-panel">
+      <div class="section-box">
+        <div class="section-head">
+          <h2>🎬 Bill &amp; Lucy at Pine Bay Hotel</h2>
+          <span class="section-sub">Tap dotted words for Thai meaning • Tap any word to jump audio</span>
+        </div>
+
+        <!-- Stage with Overlay Subtitles & Fullscreen -->
+        <div class="stage-wrapper" id="dialogue-stage">
+          <img src="join_me.jpg" alt="Pine Bay Hotel Resort" />
+
+          <div id="intro-badge">🎶 Resort Intro Playing... <button class="fs-btn" id="btn-skip-intro" style="padding:2px 8px;font-size:0.75rem;">Skip</button></div>
+
+          <!-- Fullscreen-only Floating Control Bar -->
+          <div id="fs-controls">
+            <button class="fs-btn" id="fs-play-btn">▶️ Play</button>
+            <button class="fs-btn" id="fs-exit-btn">✕ Exit (Esc)</button>
+          </div>
+
+          <!-- Live 60fps Overlay Subtitles -->
+          <div id="subtitle-overlay">Press Play to start Bill &amp; Lucy's conversation 🌴</div>
+        </div>
+
+        <!-- Audio Player Controls -->
+        <div class="player-bar">
+          <button class="btn btn-coral" id="btn-play-dialogue">▶️ Play</button>
+          <div class="seek-wrap">
+            <input type="range" id="dialogue-seek" min="0" max="27" step="0.05" value="0" />
+            <span class="time-label" id="time-display">0:00 / 0:27</span>
+          </div>
+          <div class="player-toggles">
+            <button class="toggle-pill on" id="btn-toggle-intro">🎶 Intro (5s)</button>
+            <button class="toggle-pill on" id="btn-toggle-cc">CC</button>
+            <button class="toggle-pill" id="btn-fullscreen">⛶ Fullscreen</button>
+          </div>
+        </div>
+
+        <!-- Transcript Controls (Default Collapsed) -->
+        <div class="transcript-controls">
+          <button class="btn btn-outline" id="btn-toggle-script">📄 Show Script</button>
+          <button class="btn btn-outline" id="btn-toggle-thai" style="display:none;">🇹🇭 Show Thai</button>
+        </div>
+
+        <!-- Interactive Plain-Text Transcript -->
+        <div id="transcript-box"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="section-box">
+        <div class="quiz-top">
+          <h2>🏆 Comprehension Quiz</h2>
+          <div class="student-meta">
+            <span class="meta-pill" id="quiz-progress-label">Question 1 / 5</span>
+            <span class="meta-pill" style="background:#ffedd5;color:#c2410c;">2 pts each • Max 10 pts</span>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="quiz-progress-fill"></div></div>
+
+        <div class="q-card">
+          <div class="q-num" id="q-num">Question 1</div>
+          <div class="q-text" id="q-text"></div>
+          <div class="hint-box" id="hint-box"></div>
+          <div class="options-grid" id="options-grid"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button class="btn btn-outline" id="btn-hint">💡 Hint (-1 pt)</button>
+          <div class="feedback-msg" id="feedback-msg"></div>
+          <button class="btn btn-sky" id="btn-next-q" style="display:none;">Next Question →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Vocabulary Popover -->
+  <div id="vocab-popover">
+    <div class="pop-en" id="pop-en"></div>
+    <div class="pop-th" id="pop-th"></div>
+    <button class="pop-close" id="pop-close">Close</button>
+  </div>
+
+  <!-- English-Only Student Login Modal -->
+  <div class="modal-backdrop" id="login-modal">
+    <div class="modal-card">
+      <span class="modal-tag">M.1 UNIT 10E • JOIN ME!</span>
+      <h2>Student Check-In</h2>
+      <p class="modal-sub">Enter your details to start the lesson and save your quiz score.</p>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="input-name">Full Name</label>
+          <input type="text" id="input-name" placeholder="e.g. Somchai Jaidee" required />
+        </div>
+        <div class="form-group">
+          <label for="input-room">Class / Room</label>
+          <input type="text" id="input-room" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="input-id">Student ID (5 digits)</label>
+          <input type="text" id="input-id" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div class="form-error" id="login-error"></div>
+        <button type="submit" class="btn btn-coral" style="width:100%;">Start Lesson →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Summary Modal -->
+  <div class="modal-backdrop" id="score-modal">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag">QUIZ COMPLETED</span>
+      <h2>Great Effort! 🌴</h2>
+      <div class="score-big" id="final-score-text">0 / 10</div>
+      <div class="score-breakdown">
+        <div class="score-row"><span>Correct Answers</span><strong id="bd-correct">0 / 5 (0 pts)</strong></div>
+        <div class="score-row"><span>Hint Penalty</span><strong id="bd-penalty" style="color:#e11d48;">0 pts</strong></div>
+        <div class="score-row"><span>Final Net Score</span><strong id="bd-net" style="color:#0284c7;">0 / 10 pts</strong></div>
+      </div>
+      <div class="save-status" id="save-status">Saving score to Google Sheets...</div>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button class="btn btn-outline" id="btn-review-words">Review Words</button>
+        <button class="btn btn-coral" id="btn-play-again" disabled>Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Elements -->
+  <audio id="sfx-audio" preload="none"></audio>
+  <audio id="intro-audio" src="intro.mp3" preload="auto"></audio>
+  <audio id="dialogue-audio" src="bill_lucy.mp3" preload="auto"></audio>
+
+  <script>
+    /* =========================================================
+       1. DATA CONFIGURATION
+    ========================================================= */
+    const LESSON_NAME = 'ม.1 Unit 10 Join me Listen and repeat';
+    const STORAGE_KEY = 'kruyanisa_m1_u10e_student';
+
+    const VOCAB_ITEMS = [
+      { word: 'swimming', thai: 'การว่ายน้ำ', img: 'swimming.jpg', audio: 'swimming.mp3' },
+      { word: 'hiking', thai: 'การเดินป่า / ปีนเขา', img: 'hiking.jpg', audio: 'hiking.mp3' },
+      { word: 'sunbathing', thai: 'การอาบแดด', img: 'sunbathing.jpg', audio: 'sunbathing.mp3' },
+      { word: 'fishing', thai: 'การตกปลา', img: 'fishing.jpg', audio: 'fishing.mp3' },
+      { word: 'windsurfing', thai: 'การเล่นวินด์เซิร์ฟ', img: 'windsurfing.jpg', audio: 'windsurfing.mp3' },
+      { word: 'sailing', thai: 'การแล่นเรือใบ', img: 'sailing.jpg', audio: 'sailing.mp3' },
+      { word: 'jet-skiing', thai: 'การขี่เจ็ตสกี', img: 'jet_skiing.jpg', audio: 'jet_skiing.mp3' },
+      { word: 'white-water rafting', thai: 'การล่องแก่ง', img: 'white_water_rafting.jpg', audio: 'white_water_rafting.mp3' },
+      { word: 'scuba diving', thai: 'การดำน้ำลึก', img: 'scuba_diving.jpg', audio: 'scuba_diving.mp3' }
+    ];
+
+    const PHRASE_ITEMS = [
+      { en: 'Good morning.', th: 'สวัสดีตอนเช้า', cat: 'Greeting', cls: 'cat-greet', audio: '01_good_morning.mp3' },
+      { en: "Why don't you join me for breakfast?", th: 'ทำไมไม่มาทานอาหารเช้าด้วยกันล่ะ?', cat: 'Inviting', cls: 'cat-invite', audio: '02_join_breakfast.mp3' },
+      { en: 'What are you doing today?', th: 'วันนี้คุณจะทำอะไรเหรอ?', cat: 'Asking Plans', cls: 'cat-ask', audio: '03_doing.mp3' },
+      { en: "Why don't you join us?", th: 'ทำไมไม่มาร่วมกับพวกเราล่ะ?', cat: 'Inviting', cls: 'cat-invite', audio: '04_join_us.mp3' },
+      { en: "I'm going scuba diving.", th: 'ฉันกำลังจะไปดำน้ำลึก', cat: 'Plans', cls: 'cat-plan', audio: '05_scuba.mp3' },
+      { en: "I'm sorry, but I can't.", th: 'ขอโทษนะ แต่ฉันไปไม่ได้จริงๆ', cat: 'Refusing', cls: 'cat-refuse', audio: '06_sorry.mp3' },
+      { en: 'Sure! Why not?', th: 'ได้เลย! ทำไมจะไม่ไปล่ะ?', cat: 'Accepting', cls: 'cat-accept', audio: '07_sure.mp3' }
+    ];
+
+    // Key vocabulary glossary for interactive popovers in Dialogue
+    const GLOSSARY = {
+      'sailing': 'การแล่นเรือใบ',
+      'join': 'เข้าร่วม / ไปด้วยกัน',
+      'breakfast': 'อาหารเช้า',
+      'scuba': 'ดำน้ำลึก (scuba diving)',
+      'diving': 'การดำน้ำ (scuba diving)',
+      'sorry': 'ขอโทษ / เสียใจ',
+      'jet': 'ขี่เจ็ตสกี (jet-skiing)',
+      'skiing': 'ขี่เจ็ตสกี (jet-skiing)',
+      'swimming': 'การว่ายน้ำ',
+      'parents': 'พ่อแม่ / ผู้ปกครอง',
+      'afternoon': 'ตอนบ่าย',
+      'sure': 'แน่นอน / ได้เลย'
+    };
+
+    // Exact validated word-level timestamps from bill_lucy.json grouped by speaker turns
+    const DIALOGUE_TURNS = [
+      {
+        speaker: 'Bill',
+        thai: 'สวัสดีตอนเช้า ลูซี่',
+        segments: [
+          { start: 0.091, end: 0.912, words: [
+            { word: "Good", start: 0.091, end: 0.231 },
+            { word: "morning,", start: 0.251, end: 0.552 },
+            { word: "Lucy.", start: 0.572, end: 0.912 }
+          ]}
+        ]
+      },
+      {
+        speaker: 'Lucy',
+        thai: 'สวัสดีตอนเช้า บิล โทนี่กับสตีฟอยู่ไหนเหรอ?',
+        segments: [
+          { start: 1.934, end: 2.995, words: [
+            { word: "Good", start: 1.934, end: 2.094 },
+            { word: "morning,", start: 2.194, end: 2.575 },
+            { word: "Bill.", start: 2.635, end: 2.995 }
+          ]},
+          { start: 3.576, end: 4.718, words: [
+            { word: "Where", start: 3.576, end: 3.797 },
+            { word: "are", start: 3.857, end: 3.957 },
+            { word: "Tony", start: 3.977, end: 4.257 },
+            { word: "and", start: 4.277, end: 4.377 },
+            { word: "Steve?", start: 4.397, end: 4.718 }
+          ]}
+        ]
+      },
+      {
+        speaker: 'Bill',
+        thai: 'พวกเขากำลังไปแล่นเรือใบกับคุณพ่อของเขาน่ะ ทำไมเธอไม่มาทานอาหารเช้ากับฉันล่ะ?',
+        segments: [
+          { start: 5.539, end: 6.821, words: [
+            { word: "They're", start: 5.539, end: 5.819 },
+            { word: "sailing", start: 5.86, end: 6.18 },
+            { word: "with", start: 6.2, end: 6.3 },
+            { word: "their", start: 6.32, end: 6.46 },
+            { word: "father.", start: 6.5, end: 6.821 }
+          ]},
+          { start: 7.522, end: 8.844, words: [
+            { word: "Why", start: 7.522, end: 7.622 },
+            { word: "don't", start: 7.642, end: 7.782 },
+            { word: "you", start: 7.802, end: 7.903 },
+            { word: "join", start: 7.943, end: 8.143 },
+            { word: "me", start: 8.163, end: 8.263 },
+            { word: "for", start: 8.303, end: 8.403 },
+            { word: "breakfast?", start: 8.443, end: 8.844 }
+          ]}
+        ]
+      },
+      {
+        speaker: 'Lucy',
+        thai: 'ได้สิ แน่นอน! วันนี้นายจะทำอะไรเหรอ?',
+        segments: [
+          { start: 9.685, end: 10.526, words: [
+            { word: "Yes,", start: 9.685, end: 9.986 },
+            { word: "sure.", start: 10.206, end: 10.526 }
+          ]},
+          { start: 11.047, end: 11.808, words: [
+            { word: "What", start: 11.047, end: 11.127 },
+            { word: "are", start: 11.147, end: 11.207 },
+            { word: "you", start: 11.227, end: 11.307 },
+            { word: "doing", start: 11.328, end: 11.528 },
+            { word: "today?", start: 11.548, end: 11.808 }
+          ]}
+        ]
+      },
+      {
+        speaker: 'Bill',
+        thai: 'คือว่า เช้านี้ฉันจะไปดำน้ำลึกกับพ่อ เธออยากไปด้วยกันไหม?',
+        segments: [
+          { start: 12.649, end: 15.273, words: [
+            { word: "Well,", start: 12.649, end: 12.85 },
+            { word: "I'm", start: 13.11, end: 13.23 },
+            { word: "going", start: 13.27, end: 13.491 },
+            { word: "scuba", start: 13.571, end: 13.891 },
+            { word: "diving", start: 13.911, end: 14.192 },
+            { word: "with", start: 14.232, end: 14.332 },
+            { word: "my", start: 14.392, end: 14.512 },
+            { word: "dad", start: 14.552, end: 14.793 },
+            { word: "this", start: 14.833, end: 14.973 },
+            { word: "morning.", start: 15.013, end: 15.273 }
+          ]},
+          { start: 15.794, end: 16.695, words: [
+            { word: "Do", start: 15.794, end: 15.914 },
+            { word: "you", start: 15.954, end: 16.054 },
+            { word: "want", start: 16.094, end: 16.195 },
+            { word: "to", start: 16.215, end: 16.275 },
+            { word: "come", start: 16.295, end: 16.395 },
+            { word: "with", start: 16.435, end: 16.535 },
+            { word: "us?", start: 16.615, end: 16.695 }
+          ]}
+        ]
+      },
+      {
+        speaker: 'Lucy',
+        thai: 'ขอโทษนะ แต่ฉันไปไม่ได้ ฉันจะไปขี่เจ็ตสกี แล้วบ่ายนี้จะไปว่ายน้ำกับพ่อแม่ ทำไมนายไม่มาร่วมกับพวกเราหลังดำน้ำเสร็จล่ะ?',
+        segments: [
+          { start: 17.456, end: 18.838, words: [
+            { word: "I'm", start: 17.456, end: 17.617 },
+            { word: "sorry,", start: 17.697, end: 18.057 },
+            { word: "but", start: 18.137, end: 18.298 },
+            { word: "I", start: 18.438, end: 18.498 },
+            { word: "can't.", start: 18.558, end: 18.838 }
+          ]},
+          { start: 19.199, end: 20.08, words: [
+            { word: "I'm", start: 19.199, end: 19.339 },
+            { word: "going", start: 19.379, end: 19.56 },
+            { word: "jet", start: 19.6, end: 19.74 },
+            { word: "skiing.", start: 19.76, end: 20.08 }
+          ]},
+          { start: 20.541, end: 22.864, words: [
+            { word: "Then", start: 20.541, end: 20.761 },
+            { word: "I'm", start: 20.841, end: 20.962 },
+            { word: "going", start: 21.002, end: 21.202 },
+            { word: "swimming", start: 21.242, end: 21.542 },
+            { word: "with", start: 21.583, end: 21.683 },
+            { word: "my", start: 21.723, end: 21.803 },
+            { word: "parents", start: 21.863, end: 22.203 },
+            { word: "this", start: 22.243, end: 22.384 },
+            { word: "afternoon.", start: 22.444, end: 22.864 }
+          ]},
+          { start: 23.625, end: 25.288, words: [
+            { word: "Why", start: 23.625, end: 23.726 },
+            { word: "don't", start: 23.766, end: 23.906 },
+            { word: "you", start: 23.946, end: 24.046 },
+            { word: "join", start: 24.086, end: 24.306 },
+            { word: "us", start: 24.347, end: 24.447 },
+            { word: "after", start: 24.507, end: 24.667 },
+            { word: "scuba", start: 24.707, end: 24.947 },
+            { word: "diving?", start: 24.987, end: 25.288 }
+          ]}
+        ]
+      },
+      {
+        speaker: 'Bill',
+        thai: 'ได้เลย! ทำไมจะไม่ไปล่ะ?',
+        segments: [
+          { start: 25.889, end: 26.089, words: [
+            { word: "Sure.", start: 25.889, end: 26.089 }
+          ]},
+          { start: 26.269, end: 26.61, words: [
+            { word: "Why", start: 26.269, end: 26.39 },
+            { word: "not?", start: 26.45, end: 26.61 }
+          ]}
+        ]
+      }
+    ];
+
+    // Flatten segments for 60fps overlay lookup
+    const FLAT_SEGMENTS = [];
+    let globalWordIdx = 0;
+    DIALOGUE_TURNS.forEach((turn, tIdx) => {
+      turn.segments.forEach((seg) => {
+        const wordsWithId = seg.words.map((w) => ({ ...w, wid: globalWordIdx++ }));
+        FLAT_SEGMENTS.push({ speaker: turn.speaker, start: seg.start, end: seg.end, words: wordsWithId, tIdx });
+      });
+    });
+
+    // 5 Quiz Questions (2 pts each = 10 maxScore)
+    const QUIZ_QUESTIONS = [
+      {
+        q: "What is the dialogue between Bill and Lucy mainly about?",
+        hint: "คำใบ้: บิลกับลูซี่พักอยู่ที่โรงแรมริมทะเล พวกเขากำลังคุยกันเรื่องวางแผนว่าจะทำกิจกรรมอะไรดีวันนี้",
+        options: [
+          "They are planning what holiday activities to do for the day at a hotel.",
+          "They are looking for a lost boat on the beach.",
+          "They are ordering dinner at a restaurant.",
+          "They are talking about their school homework."
+        ],
+        answer: 0
+      },
+      {
+        q: "What is Bill doing with his dad this morning?",
+        hint: "คำใบ้: บิลพูดว่า 'I'm going _____ with my dad this morning.' (กิจกรรมดำน้ำลึก)",
+        options: [
+          "He is going fishing.",
+          "He is going scuba diving.",
+          "He is going windsurfing.",
+          "He is going hiking."
+        ],
+        answer: 1
+      },
+      {
+        q: "Why can't Lucy go scuba diving with Bill?",
+        hint: "คำใบ้: ลูซี่ปฏิเสธว่า 'I'm sorry, but I can't.' เพราะเธอมีแผนจะไปขี่เจ็ตสกี",
+        options: [
+          "She is sunbathing by the pool.",
+          "She is sailing with Tony and Steve.",
+          "She is going jet-skiing.",
+          "She is going white-water rafting."
+        ],
+        answer: 2
+      },
+      {
+        q: "What are Bill and Lucy going to do together this afternoon?",
+        hint: "คำใบ้: ลูซี่ชวนบิลไปว่ายน้ำกับพ่อแม่ของเธอหลังดำน้ำเสร็จ แล้วบิลก็ตอบตกลง",
+        options: [
+          "They are going swimming.",
+          "They are going fishing.",
+          "They are going hiking.",
+          "They are having breakfast."
+        ],
+        answer: 0
+      },
+      {
+        q: "Which sentence is used to politely REFUSE an invitation?",
+        hint: "คำใบ้: ประโยคที่ใช้ปฏิเสธคำชวนอย่างสุภาพ แปลว่า 'ขอโทษนะ แต่ฉันไปไม่ได้'",
+        options: [
+          "Why don't you join us?",
+          "Sure! Why not?",
+          "What are you doing today?",
+          "I'm sorry, but I can't."
+        ],
+        answer: 3
+      }
+    ];
+
+    /* =========================================================
+       2. WEB AUDIO API SFX (No external sound files needed)
+    ========================================================= */
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+    function playTone(type) {
+      try {
+        if (!actx) actx = new AudioCtx();
+        const osc = actx.createOscillator();
+        const gain = actx.createGain();
+        osc.connect(gain);
+        gain.connect(actx.destination);
+        const now = actx.currentTime;
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       3. STUDENT AUTH & ACCOUNT SWITCHING
+    ========================================================= */
+    let currentStudent = null;
+    let isSubmitting = false;
+
+    const loginModal = document.getElementById('login-modal');
+    const loginForm = document.getElementById('login-form');
+    const inputName = document.getElementById('input-name');
+    const inputRoom = document.getElementById('input-room');
+    const inputId = document.getElementById('input-id');
+    const loginError = document.getElementById('login-error');
+    const profileBar = document.getElementById('profile-bar');
+
+    function formatRoomValue(raw) {
+      const val = raw.trim();
+      if (!val) return '';
+      if (/^\d+\/\d+$/.test(val)) return 'ม.' + val;
+      if (/^[mM]\.?\s*\d+\/\d+$/.test(val)) return 'ม.' + val.replace(/^[mM]\.?\s*/, '');
+      return val;
+    }
+
+    inputRoom.addEventListener('blur', () => {
+      inputRoom.value = formatRoomValue(inputRoom.value);
+    });
+
+    function showProfileBar(student) {
+      document.getElementById('bar-name').textContent = student.name;
+      document.getElementById('bar-room').textContent = student.room;
+      document.getElementById('bar-id').textContent = student.id;
+      document.getElementById('avatar-initial').textContent = student.name.trim().charAt(0).toUpperCase() || 'S';
+      profileBar.style.display = 'block';
+    }
+
+    function loadStudent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.id) {
+          currentStudent = saved;
+          showProfileBar(saved);
+          loginModal.classList.remove('open');
+          return;
+        }
+      } catch (e) {}
+      loginModal.classList.add('open');
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inputName.value.trim();
+      const room = formatRoomValue(inputRoom.value);
+      const id = inputId.value.trim();
+
+      if (!name) { loginError.textContent = 'Please enter your full name.'; return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room.'; return; }
+      if (!/^\d{5}$/.test(id)) { loginError.textContent = 'Student ID must be exactly 5 digits.'; return; }
+
+      loginError.textContent = '';
+      inputRoom.value = room;
+      currentStudent = { name, room, id };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentStudent));
+      showProfileBar(currentStudent);
+      loginModal.classList.remove('open');
+    });
+
+    document.getElementById('btn-switch-account').addEventListener('click', () => {
+      Swal.fire({
+        title: 'Switch Account?',
+        text: 'Your current session will be cleared so another student can check in.',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Switch Account',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ff6b4a',
+        cancelButtonColor: '#64748b'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          localStorage.removeItem(STORAGE_KEY);
+          currentStudent = null;
+          isSubmitting = false;
+          profileBar.style.display = 'none';
+          inputName.value = '';
+          inputRoom.value = '';
+          inputId.value = '';
+          loginError.textContent = '';
+          document.getElementById('score-modal').classList.remove('open');
+          loginModal.classList.add('open');
+        }
+      });
+    });
+
+    /* =========================================================
+       4. TABS NAVIGATION
+    ========================================================= */
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    function switchTab(tabId) {
+      stopAllAudio();
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+    }
+    tabBtns.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    /* =========================================================
+       5. TAB 1: VOCABULARY & PHRASES
+    ========================================================= */
+    const sfxAudio = document.getElementById('sfx-audio');
+    let activeCardEl = null;
+
+    function playClip(src, el) {
+      stopDialogueAndIntro();
+      if (activeCardEl) activeCardEl.classList.remove('playing');
+      activeCardEl = el;
+      if (el) el.classList.add('playing');
+      sfxAudio.src = src;
+      sfxAudio.currentTime = 0;
+      sfxAudio.play().catch(() => {});
+    }
+    sfxAudio.addEventListener('ended', () => {
+      if (activeCardEl) activeCardEl.classList.remove('playing');
+    });
+
+    // Render 9 Vocab Cards
+    const vocabGrid = document.getElementById('vocab-grid');
+    VOCAB_ITEMS.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'vocab-card';
+      card.innerHTML = `
+        <div class="vocab-img-wrap" title="Click to listen">
+          <img src="${item.img}" alt="${item.word}" loading="lazy" />
+        </div>
+        <div class="vocab-body">
+          <div>
+            <div class="vocab-word">${item.word}</div>
+            <div class="vocab-thai">${item.thai}</div>
+          </div>
+          <div class="vocab-actions">
+            <button class="mini-btn mini-listen">🔊 Listen</button>
+            <button class="mini-btn mini-flip">Meaning</button>
+          </div>
+        </div>
+      `;
+      card.querySelector('.vocab-img-wrap').addEventListener('click', () => playClip(item.audio, card));
+      card.querySelector('.mini-listen').addEventListener('click', () => playClip(item.audio, card));
+      card.querySelector('.mini-flip').addEventListener('click', () => card.classList.toggle('flipped'));
+      vocabGrid.appendChild(card);
+    });
+
+    // Render 7 Useful Phrases
+    const phraseList = document.getElementById('phrase-list');
+    PHRASE_ITEMS.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = 'phrase-item';
+      row.innerHTML = `
+        <div>
+          <span class="badge-cat ${item.cls}">${item.cat}</span>
+          <div class="phrase-text">${item.en}</div>
+          <div class="phrase-th">${item.th}</div>
+        </div>
+        <button class="btn btn-sky" style="padding:8px 13px;font-size:0.85rem;flex-shrink:0;">🔊 Listen</button>
+      `;
+      row.querySelector('button').addEventListener('click', () => playClip(item.audio, row));
+      phraseList.appendChild(row);
+    });
+
+    /* =========================================================
+       6. TAB 2: DIALOGUE, 5s INTRO FADE, 60FPS SYNC & FULLSCREEN
+    ========================================================= */
+    const introAudio = document.getElementById('intro-audio');
+    const dialogueAudio = document.getElementById('dialogue-audio');
+    const btnPlayDialogue = document.getElementById('btn-play-dialogue');
+    const fsPlayBtn = document.getElementById('fs-play-btn');
+    const seekInput = document.getElementById('dialogue-seek');
+    const timeDisplay = document.getElementById('time-display');
+    const subOverlay = document.getElementById('subtitle-overlay');
+    const introBadge = document.getElementById('intro-badge');
+    const transcriptBox = document.getElementById('transcript-box');
+    const stageEl = document.getElementById('dialogue-stage');
+    const vocabPopover = document.getElementById('vocab-popover');
+
+    let useIntro = true;
+    let introPlaying = false;
+    let introTimer = null;
+    let fadeInterval = null;
+    let rafId = null;
+    let lastRenderedSegIdx = -1;
+    let lastActiveWid = -1;
+
+    function cleanWord(w) {
+      return w.toLowerCase().replace(/[^a-z]/g, '');
+    }
+
+    // Build Interactive Plain-Text Transcript
+    let widCounter = 0;
+    DIALOGUE_TURNS.forEach((turn) => {
+      const p = document.createElement('div');
+      p.className = 'turn-p';
+      const spkClass = turn.speaker === 'Bill' ? 'bill' : 'lucy';
+      let html = `<span class="turn-speaker ${spkClass}">${turn.speaker}:</span> `;
+      turn.segments.forEach((seg) => {
+        seg.words.forEach((w) => {
+          const clean = cleanWord(w.word);
+          const isVocab = Boolean(GLOSSARY[clean]);
+          html += `<span class="tr-word ${isVocab ? 'vocab-key' : ''}" data-wid="${widCounter}" data-start="${w.start}" data-clean="${clean}">${w.word}</span> `;
+          widCounter++;
+        });
+      });
+      html += `<div class="turn-thai">${turn.thai}</div>`;
+      p.innerHTML = html;
+      transcriptBox.appendChild(p);
+    });
+
+    // Click handler for transcript words (vocab popover OR jump audio)
+    transcriptBox.addEventListener('click', (e) => {
+      const span = e.target.closest('.tr-word');
+      if (!span) return;
+      const clean = span.dataset.clean;
+      if (GLOSSARY[clean]) {
+        showVocabPopover(span.textContent.replace(/[.,?!]/g, ''), GLOSSARY[clean], e);
+      } else {
+        stopIntroOnly();
+        dialogueAudio.currentTime = parseFloat(span.dataset.start);
+        dialogueAudio.play().catch(() => {});
+      }
+    });
+
+    // Click handler for overlay subtitle words (supports Fullscreen popover fix)
+    subOverlay.addEventListener('click', (e) => {
+      const span = e.target.closest('.sub-word');
+      if (!span) return;
+      const clean = span.dataset.clean;
+      if (GLOSSARY[clean]) {
+        showVocabPopover(span.textContent.replace(/[.,?!]/g, ''), GLOSSARY[clean], e);
+      }
+    });
+
+    function showVocabPopover(wordEn, meaningTh, event) {
+      dialogueAudio.pause();
+      stopIntroOnly();
+      updatePlayButtons(false);
+
+      // Fullscreen Vocabulary Popover Fix: append inside fullscreenElement if active
+      const host = document.fullscreenElement || document.webkitFullscreenElement || document.body;
+      if (vocabPopover.parentNode !== host) host.appendChild(vocabPopover);
+
+      document.getElementById('pop-en').textContent = wordEn;
+      document.getElementById('pop-th').textContent = meaningTh;
+      vocabPopover.style.display = 'block';
+
+      const rect = vocabPopover.getBoundingClientRect();
+      const margin = 12;
+      let left = event.clientX - rect.width / 2;
+      let top = event.clientY - rect.height - 16;
+
+      if (left < margin) left = margin;
+      if (left + rect.width > window.innerWidth - margin) left = window.innerWidth - rect.width - margin;
+      if (top < margin) top = event.clientY + 20;
+
+      vocabPopover.style.left = left + 'px';
+      vocabPopover.style.top = top + 'px';
+    }
+
+    document.getElementById('pop-close').addEventListener('click', () => {
+      vocabPopover.style.display = 'none';
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#vocab-popover') && !e.target.closest('.vocab-key')) {
+        vocabPopover.style.display = 'none';
+      }
+    });
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    function updatePlayButtons(playing) {
+      const label = playing ? '⏸️ Pause' : '▶️ Play';
+      btnPlayDialogue.textContent = label;
+      fsPlayBtn.textContent = label;
+    }
+
+    function stopIntroOnly() {
+      introPlaying = false;
+      clearTimeout(introTimer);
+      clearInterval(fadeInterval);
+      introAudio.pause();
+      introAudio.currentTime = 0;
+      introAudio.volume = 1;
+      introBadge.style.display = 'none';
+    }
+
+    function stopDialogueAndIntro() {
+      stopIntroOnly();
+      dialogueAudio.pause();
+      cancelAnimationFrame(rafId);
+      updatePlayButtons(false);
+    }
+
+    function stopAllAudio() {
+      sfxAudio.pause();
+      stopDialogueAndIntro();
+    }
+
+    // Play 5s Reggae Resort Intro with smooth fade-out from 3.5s -> 5.0s, then start Dialogue
+    function playWithIntroThenDialogue() {
+      introPlaying = true;
+      introBadge.style.display = 'inline-flex';
+      subOverlay.textContent = '🌴 Welcome to Pine Bay Hotel...';
+      updatePlayButtons(true);
+
+      introAudio.currentTime = 0;
+      introAudio.volume = 0.85;
+      introAudio.play().catch(() => {
+        stopIntroOnly();
+        dialogueAudio.play().catch(() => {});
+      });
+
+      // Start smooth fade out at 3.5s
+      introTimer = setTimeout(() => {
+        const steps = 15;
+        let step = 0;
+        fadeInterval = setInterval(() => {
+          step++;
+          introAudio.volume = Math.max(0, 0.85 * (1 - step / steps));
+          if (step >= steps) {
+            stopIntroOnly();
+            dialogueAudio.currentTime = 0;
+            dialogueAudio.play().catch(() => {});
+          }
+        }, 100);
+      }, 3500);
+    }
+
+    function toggleDialoguePlayback() {
+      sfxAudio.pause();
+      if (introPlaying) {
+        stopIntroOnly();
+        updatePlayButtons(false);
+        return;
+      }
+      if (!dialogueAudio.paused) {
+        dialogueAudio.pause();
+        updatePlayButtons(false);
+        return;
+      }
+      if (useIntro && dialogueAudio.currentTime < 0.2) {
+        playWithIntroThenDialogue();
+      } else {
+        dialogueAudio.play().catch(() => {});
+      }
+    }
+
+    btnPlayDialogue.addEventListener('click', toggleDialoguePlayback);
+    fsPlayBtn.addEventListener('click', toggleDialoguePlayback);
+    document.getElementById('btn-skip-intro').addEventListener('click', () => {
+      stopIntroOnly();
+      dialogueAudio.currentTime = 0;
+      dialogueAudio.play().catch(() => {});
+    });
+
+    // 60fps Zero-Lag Sync Loop (+0.04s lead offset, backward scan)
+    function syncSubtitlesLoop() {
+      const t = dialogueAudio.currentTime + 0.04;
+      const dur = dialogueAudio.duration || 27;
+      seekInput.max = dur;
+      seekInput.value = dialogueAudio.currentTime;
+      timeDisplay.textContent = `${formatTime(dialogueAudio.currentTime)} / ${formatTime(dur)}`;
+
+      // Scan backwards to find active segment
+      let activeSegIdx = -1;
+      for (let i = FLAT_SEGMENTS.length - 1; i >= 0; i--) {
+        if (t >= FLAT_SEGMENTS[i].start && t <= FLAT_SEGMENTS[i].end + 0.45) {
+          activeSegIdx = i;
+          break;
+        }
+      }
+
+      if (activeSegIdx !== -1) {
+        const seg = FLAT_SEGMENTS[activeSegIdx];
+        if (activeSegIdx !== lastRenderedSegIdx) {
+          lastRenderedSegIdx = activeSegIdx;
+          const spkCls = seg.speaker === 'Bill' ? 'spk-bill' : 'spk-lucy';
+          subOverlay.innerHTML = `<span class="sub-speaker ${spkCls}">${seg.speaker}</span>` +
+            seg.words.map((w) => {
+              const clean = cleanWord(w.word);
+              const isVocab = Boolean(GLOSSARY[clean]);
+              return `<span class="sub-word ${isVocab ? 'vocab-key' : ''}" data-wid="${w.wid}" data-clean="${clean}">${w.word}</span>`;
+            }).join(' ');
+        }
+
+        // Scan backwards for active word
+        let activeWid = -1;
+        for (let j = seg.words.length - 1; j >= 0; j--) {
+          if (t >= seg.words[j].start) {
+            activeWid = seg.words[j].wid;
+            break;
+          }
+        }
+
+        if (activeWid !== lastActiveWid) {
+          lastActiveWid = activeWid;
+          subOverlay.querySelectorAll('.sub-word.active').forEach(el => el.classList.remove('active'));
+          transcriptBox.querySelectorAll('.tr-word.active').forEach(el => el.classList.remove('active'));
+          if (activeWid !== -1) {
+            const ovWord = subOverlay.querySelector(`.sub-word[data-wid="${activeWid}"]`);
+            if (ovWord) ovWord.classList.add('active');
+            const trWord = transcriptBox.querySelector(`.tr-word[data-wid="${activeWid}"]`);
+            if (trWord) trWord.classList.add('active');
+          }
+        }
+      }
+
+      if (!dialogueAudio.paused && !dialogueAudio.ended) {
+        rafId = requestAnimationFrame(syncSubtitlesLoop);
+      }
+    }
+
+    dialogueAudio.addEventListener('play', () => {
+      updatePlayButtons(true);
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(syncSubtitlesLoop);
+    });
+    dialogueAudio.addEventListener('pause', () => {
+      updatePlayButtons(false);
+      cancelAnimationFrame(rafId);
+    });
+    dialogueAudio.addEventListener('ended', () => {
+      updatePlayButtons(false);
+      cancelAnimationFrame(rafId);
+    });
+    seekInput.addEventListener('input', () => {
+      stopIntroOnly();
+      dialogueAudio.currentTime = parseFloat(seekInput.value);
+      syncSubtitlesLoop();
+    });
+
+    // Toggles: Intro, CC, Script, Thai, Fullscreen
+    document.getElementById('btn-toggle-intro').addEventListener('click', (e) => {
+      useIntro = !useIntro;
+      e.target.classList.toggle('on', useIntro);
+    });
+    document.getElementById('btn-toggle-cc').addEventListener('click', (e) => {
+      const on = e.target.classList.toggle('on');
+      subOverlay.classList.toggle('hidden', !on);
+    });
+
+    const btnScript = document.getElementById('btn-toggle-script');
+    const btnThai = document.getElementById('btn-toggle-thai');
+    btnScript.addEventListener('click', () => {
+      const open = transcriptBox.classList.toggle('open');
+      btnScript.textContent = open ? '📄 Hide Script' : '📄 Show Script';
+      btnThai.style.display = open ? 'inline-flex' : 'none';
+    });
+    btnThai.addEventListener('click', () => {
+      const show = transcriptBox.classList.toggle('show-thai');
+      btnThai.textContent = show ? '🇹🇭 Hide Thai' : '🇹🇭 Show Thai';
+    });
+
+    // Fullscreen + Mobile Pseudo-Fullscreen Fallback
+    function enterFullscreen() {
+      if (stageEl.requestFullscreen) {
+        stageEl.requestFullscreen().catch(() => stageEl.classList.add('pseudo-fs'));
+      } else if (stageEl.webkitRequestFullscreen) {
+        stageEl.webkitRequestFullscreen();
+      } else {
+        stageEl.classList.add('pseudo-fs');
+      }
+    }
+    function exitFullscreen() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitFullscreenElement) {
+        document.webkitExitFullscreen();
+      }
+      stageEl.classList.remove('pseudo-fs');
+    }
+    document.getElementById('btn-fullscreen').addEventListener('click', enterFullscreen);
+    document.getElementById('fs-exit-btn').addEventListener('click', exitFullscreen);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && stageEl.classList.contains('pseudo-fs')) exitFullscreen();
+    });
+
+    /* =========================================================
+       7. TAB 3: QUIZ (DOUBLE POINTS, HINT PENALTY, AUTO-ADVANCE)
+    ========================================================= */
+    let qIndex = 0;
+    let correctCount = 0;
+    let hintedSet = new Set();
+    let answeredCurrent = false;
+
+    const qNumEl = document.getElementById('q-num');
+    const qTextEl = document.getElementById('q-text');
+    const hintBox = document.getElementById('hint-box');
+    const optionsGrid = document.getElementById('options-grid');
+    const feedbackMsg = document.getElementById('feedback-msg');
+    const btnHint = document.getElementById('btn-hint');
+    const btnNextQ = document.getElementById('btn-next-q');
+    const progressFill = document.getElementById('quiz-progress-fill');
+    const progressLabel = document.getElementById('quiz-progress-label');
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const item = QUIZ_QUESTIONS[qIndex];
+      qNumEl.textContent = `Question ${qIndex + 1} of ${QUIZ_QUESTIONS.length}`;
+      progressLabel.textContent = `Question ${qIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+      progressFill.style.width = `${(qIndex / QUIZ_QUESTIONS.length) * 100}%`;
+      qTextEl.textContent = item.q;
+      hintBox.textContent = item.hint;
+      hintBox.style.display = hintedSet.has(qIndex) ? 'block' : 'none';
+      btnHint.disabled = false;
+      feedbackMsg.textContent = '';
+      btnNextQ.style.display = 'none';
+
+      optionsGrid.innerHTML = '';
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${optText}`;
+        btn.addEventListener('click', () => handleAnswer(idx, btn));
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    btnHint.addEventListener('click', () => {
+      hintedSet.add(qIndex); // Unique item penalty only
+      hintBox.style.display = 'block';
+    });
+
+    function handleAnswer(selectedIdx, clickedBtn) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const item = QUIZ_QUESTIONS[qIndex];
+      const allBtns = optionsGrid.querySelectorAll('.opt-btn');
+      allBtns.forEach(b => b.disabled = true);
+      btnHint.disabled = true;
+
+      if (selectedIdx === item.answer) {
+        correctCount++;
+        clickedBtn.classList.add('correct');
+        feedbackMsg.style.color = '#15803d';
+        feedbackMsg.textContent = '✅ Correct! (+2 pts)';
+        playTone('correct');
+        // Auto-advance after 850ms
+        setTimeout(() => goNextQuestion(), 850);
+      } else {
+        clickedBtn.classList.add('wrong');
+        allBtns[item.answer].classList.add('correct');
+        feedbackMsg.style.color = '#be123c';
+        feedbackMsg.textContent = '❌ Not quite — check the green answer!';
+        playTone('wrong');
+        btnNextQ.style.display = 'inline-flex';
+      }
+    }
+
+    function goNextQuestion() {
+      qIndex++;
+      if (qIndex < QUIZ_QUESTIONS.length) {
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+    btnNextQ.addEventListener('click', goNextQuestion);
+
+    async function finishQuiz() {
+      progressFill.style.width = '100%';
+      const maxScore = QUIZ_QUESTIONS.length * 2; // 10
+      const rawScore = correctCount * 2;
+      const penalty = hintedSet.size;
+      const netScore = Math.max(0, rawScore - penalty);
+
+      document.getElementById('final-score-text').textContent = `${netScore} / ${maxScore}`;
+      document.getElementById('bd-correct').textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} (${rawScore} pts)`;
+      document.getElementById('bd-penalty').textContent = penalty > 0 ? `-${penalty} pts` : '0 pts';
+      document.getElementById('bd-net').textContent = `${netScore} / ${maxScore} pts`;
+
+      const scoreModal = document.getElementById('score-modal');
+      const saveStatus = document.getElementById('save-status');
+      const btnPlayAgain = document.getElementById('btn-play-again');
+
+      // Lock Play Again during submission
+      btnPlayAgain.disabled = true;
+      saveStatus.style.color = '#0284c7';
+      saveStatus.textContent = 'Saving score to Google Sheets...';
+      scoreModal.classList.add('open');
+
+      await submitScoreToSheets(netScore, maxScore, saveStatus, btnPlayAgain);
+    }
+
+    async function submitScoreToSheets(score, maxScore, statusEl, playAgainBtn) {
+      if (isSubmitting) return;
+      isSubmitting = true;
+
+      const payload = {
+        name: currentStudent?.name || 'Guest',
+        room: currentStudent?.room || '-',
+        studentId: currentStudent?.id || '00000',
+        lesson: LESSON_NAME,
+        score: score,
+        maxScore: maxScore
+      };
+
+      try {
+        const scriptUrl = (window.QUIZ_CONFIG && (window.QUIZ_CONFIG.scriptUrl || window.QUIZ_CONFIG.apiUrl))
+          || (typeof SCRIPT_URL !== 'undefined' ? SCRIPT_URL : null);
+
+        if (typeof window.submitQuizScore === 'function') {
+          await window.submitQuizScore(payload);
+          statusEl.style.color = '#15803d';
+          statusEl.textContent = '✅ Score saved successfully!';
+        } else if (scriptUrl) {
+          await fetch(scriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          statusEl.style.color = '#15803d';
+          statusEl.textContent = '✅ Score saved successfully!';
+        } else {
+          statusEl.style.color = '#b45309';
+          statusEl.textContent = '⚠️ Score recorded locally (quiz-config.js URL not found).';
+        }
+      } catch (err) {
+        statusEl.style.color = '#be123c';
+        statusEl.textContent = '⚠️ Could not reach Google Sheets. Please check connection.';
+      } finally {
+        isSubmitting = false;
+        playAgainBtn.disabled = false;
+      }
+    }
+
+    document.getElementById('btn-play-again').addEventListener('click', () => {
+      document.getElementById('score-modal').classList.remove('open');
+      qIndex = 0;
+      correctCount = 0;
+      hintedSet = new Set();
+      renderQuestion();
+    });
+
+    document.getElementById('btn-review-words').addEventListener('click', () => {
+      document.getElementById('score-modal').classList.remove('open');
+      switchTab('explore');
+    });
+
+    /* =========================================================
+       8. INIT
+    ========================================================= */
+    loadStudent();
+    renderQuestion();
+  </script>
+</body>
+</html>
