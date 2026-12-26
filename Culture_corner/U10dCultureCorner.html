@@ -95,7 +95,7 @@
       background:repeating-linear-gradient(90deg,#0f3d2e 0 18px,#f59e0b 18px 22px,#172554 22px 40px,#6d28d9 40px 44px,#0f3d2e 44px 56px,#dc2626 56px 59px);
     }
 
-    /* Video-Style Stage & Fullscreen */
+    /* Video-Style Stage & Zero-Flicker Crossfade Stack */
     .stage-shell {
       position:relative; width:100%; aspect-ratio:16/9; border-radius:16px; overflow:hidden;
       background:radial-gradient(circle at center,#1e293b 0%,#020617 100%);
@@ -106,12 +106,17 @@
       aspect-ratio:auto!important; border-radius:0!important; border:none!important; margin:0!important;
       z-index:9500!important; background:#020617!important;
     }
-    .slide-img { width:100%; height:100%; object-fit:contain; display:block; transition:opacity .4s ease; }
-    .stage-shell.is-playing .slide-img { animation:kenBurns 12s ease-in-out infinite alternate; }
+    .slide-img {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+      opacity:0; z-index:1; pointer-events:none;
+      transition:opacity .55s ease; will-change:opacity,transform;
+    }
+    .slide-img.active { opacity:1; z-index:2; }
+    .stage-shell.is-playing .slide-img.active { animation:kenBurns 12s ease-in-out infinite alternate; }
     @keyframes kenBurns { 0%{transform:scale(1) translate(0,0)} 100%{transform:scale(1.06) translate(-.8%,-.5%)} }
 
     .slide-fallback {
-      position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center;
+      position:absolute; inset:0; z-index:0; display:none; flex-direction:column; align-items:center; justify-content:center;
       text-align:center; padding:20px; color:#fff; background:linear-gradient(145deg,#0f3d2e 0%,#172554 60%,#4c1d95 100%);
     }
     .slide-fallback .fb-em { font-size:3.2rem; margin-bottom:6px; }
@@ -344,7 +349,14 @@
     <section id="panel-tour" class="panel active">
       <div class="tartan-card">
         <div id="stageShell" class="stage-shell">
-          <img id="slideImg" class="slide-img" src="edinburgh.jpg" alt="Scenic view of Scotland" />
+          <!-- Preloaded Stacked Images for Zero-Flicker Crossfade -->
+          <img id="slide-0" class="slide-img active" src="edinburgh.jpg" alt="Edinburgh, Scotland" loading="eager" decoding="async" />
+          <img id="slide-1" class="slide-img" src="stirling.jpg" alt="Stirling, Scotland" loading="eager" decoding="async" />
+          <img id="slide-2" class="slide-img" src="standrews.jpg" alt="St Andrews, Scotland" loading="eager" decoding="async" />
+          <img id="slide-3" class="slide-img" src="lochness.jpg" alt="Loch Ness, Scotland" loading="eager" decoding="async" />
+          <img id="slide-4" class="slide-img" src="oban.jpg" alt="Oban, Scotland" loading="eager" decoding="async" />
+          <img id="slide-5" class="slide-img" src="balmoral.jpg" alt="Balmoral, Scotland" loading="eager" decoding="async" />
+
           <div id="slideFallback" class="slide-fallback">
             <div id="fbEmoji" class="fb-em">🏰</div>
             <div id="fbName" class="fb-name">Scotland Coach Tour</div>
@@ -534,7 +546,6 @@
       complete:['complete','v. / adj.','เสร็จสมบูรณ์ / ทำให้ครบ','Our tour is now complete.']
     };
 
-    /* Exact word-level timestamps from scotland.json: [word, start, end, vocabKey?] */
     const SEGMENTS = [
       { stop:0, p:0, s:0.051, e:3.695, w:[['Welcome',.051,.431],['aboard',.492,.952],['our',1.132,1.232],['scenic',1.393,1.853,'scenic'],['coach',2.033,2.354,'coach'],['tour',2.414,2.774],['of',2.915,2.995],['Scotland.',3.155,3.695]] },
       { stop:0, p:0, s:4.436, e:9.783, w:[['Sit',4.436,4.637],['back,',4.677,4.937],['relax',5.337,5.798],['and',6.279,6.379],['get',6.439,6.619],['ready',6.699,6.939],['to',7.04,7.16],['explore',7.24,7.861],['six',8.021,8.361],['amazing',8.561,9.262],['places.',9.342,9.783]] },
@@ -564,9 +575,8 @@
       { id:'q6', cs:48.95, ce:57.1, city:'Stop 5 • Oban', img:'oban.jpg', stem:'Oban is a seaside town with a famous _____.', ans:'tower', opts:['cathedral','tower'], hint:"สิ่งก่อสร้างหินทรงกลมบนเนินมองเห็นอ่าว (McCaig's ___)", exp:'Oban has a famous stone tower overlooking the bay.' },
       { id:'q7', cs:58.11, ce:65.7, city:'Stop 6 • Balmoral', img:'balmoral.jpg', stem:'Balmoral Castle is in _____.', ans:'Ballater', opts:['Ballater','London'], hint:'ปราสาทหลวงแห่งนี้อยู่ในหุบเขาเมืองที่ขึ้นต้นด้วย B-', exp:'Balmoral Castle is in Ballater, Scotland.' }
     ];
-    const MAX_SCORE = QUESTIONS.length * POINTS_PER_ITEM; // 14
+    const MAX_SCORE = QUESTIONS.length * POINTS_PER_ITEM;
 
-    /* Helpers: Dialog, SFX, TTS */
     const $ = (id) => document.getElementById(id);
     function showAppDialog({ variant='confirm', tag='', title='', mainMsg='', subMsg='', confirmText='OK', cancelText='' }) {
       return new Promise((resolve) => {
@@ -608,16 +618,21 @@
     const fmtTime = (s) => { s = isFinite(s) && s > 0 ? s : 0; return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`; };
 
     /* =====================================================================
-       TOUR ENGINE (60fps RAF + 40ms Lead + Reverse Scan + Fullscreen)
+       TOUR ENGINE (ZERO-FLICKER CROSSFADE + 60FPS RAF + FULLSCREEN)
        ===================================================================== */
-    const audioEl = $('tourAudio'), stageShell = $('stageShell'), slideImg = $('slideImg');
+    const audioEl = $('tourAudio'), stageShell = $('stageShell');
     const subPill = $('subPill'), seekSlider = $('seekSlider'), popover = $('vocab-popover');
+    const slideEls = STOPS.map((st) => $(`slide-${st.idx}`));
+    const slideFailed = new Array(STOPS.length).fill(false);
+
+    slideEls.forEach((img, idx) => {
+      img.onerror = () => { slideFailed[idx] = true; img.style.display = 'none'; if (curStop === idx) $('slideFallback').style.display = 'flex'; };
+      img.onload = () => { slideFailed[idx] = false; if (curStop === idx) $('slideFallback').style.display = 'none'; };
+    });
+
     const speeds = [.75, .9, 1.0, 1.25];
     let speedIdx = 2, ccOn = true, curStop = -1, curSeg = -1, curWord = -1, rafId = null, clipEnd = null, popWord = '';
     const overlaySpans = [], trRefs = [];
-
-    slideImg.onerror = () => { slideImg.style.display = 'none'; $('slideFallback').style.display = 'flex'; };
-    slideImg.onload = () => { slideImg.style.display = 'block'; $('slideFallback').style.display = 'none'; };
 
     function renderRouteStrip() {
       const host = $('routeStrip'); host.innerHTML = '';
@@ -636,9 +651,10 @@
       $('sbName').textContent = (idx === 0 && t < 10.5) ? 'Scotland Coach Tour' : (t >= 66.3 ? 'Tour Complete!' : st.name);
       if (curStop !== idx) {
         curStop = idx;
-        $('fbEmoji').textContent = st.emoji; $('fbName').textContent = `${st.tag}: ${st.name}`;
-        slideImg.style.opacity = '.35';
-        setTimeout(() => { slideImg.src = st.img; slideImg.alt = `${st.name}, Scotland`; slideImg.style.opacity = '1'; }, 80);
+        $('fbEmoji').textContent = st.emoji;
+        $('fbName').textContent = `${st.tag}: ${st.name}`;
+        $('slideFallback').style.display = slideFailed[idx] ? 'flex' : 'none';
+        slideEls.forEach((img, i) => img.classList.toggle('active', i === idx));
         STOPS.forEach((x) => { const el = $(`sc-${x.idx}`); if (el) el.classList.toggle('active', x.idx === idx); });
       }
     }
@@ -745,7 +761,6 @@
     $('btnSpeed').onclick = () => { speedIdx = (speedIdx + 1) % speeds.length; audioEl.playbackRate = speeds[speedIdx]; $('btnSpeed').textContent = `${speeds[speedIdx]}x`; };
     $('btnCC').onclick = () => { ccOn = !ccOn; $('subOverlay').classList.toggle('hidden', !ccOn); $('btnCC').textContent = ccOn ? 'CC On' : 'CC Off'; $('btnCC').classList.toggle('on', ccOn); };
 
-    /* Fullscreen + Mobile Pseudo-Fullscreen */
     function isFS() { return !!(document.fullscreenElement || document.webkitFullscreenElement || stageShell.classList.contains('pseudo-fs')); }
     function enterFS() {
       const fn = stageShell.requestFullscreen || stageShell.webkitRequestFullscreen;
@@ -762,7 +777,6 @@
     $('fsExit').onclick = exitFS;
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && stageShell.classList.contains('pseudo-fs')) exitFS(); });
 
-    /* Fullscreen-Safe Vocabulary Popover */
     function openVocabPopover(key, ev) {
       const entry = VOCAB[key]; if (!entry) return;
       audioEl.pause();
@@ -900,9 +914,6 @@
     document.querySelectorAll('.tab-btn').forEach((b) => b.onclick = () => switchTab(b.dataset.tab));
     $('btnGoQuiz').onclick = () => switchTab('quiz');
 
-    /* =====================================================================
-       GOOGLE SHEETS SCORE SUBMISSION & ENGLISH-ONLY LOGIN
-       ===================================================================== */
     function resolveEndpoint() {
       try { if (typeof QUIZ_CONFIG !== 'undefined' && QUIZ_CONFIG) return QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.GAS_URL || QUIZ_CONFIG.WEB_APP_URL || QUIZ_CONFIG.API_URL || QUIZ_CONFIG.url || ''; } catch(_){}
       return (window.QUIZ_CONFIG && (window.QUIZ_CONFIG.SCRIPT_URL || window.QUIZ_CONFIG.GAS_URL || window.QUIZ_CONFIG.WEB_APP_URL || window.QUIZ_CONFIG.API_URL || window.QUIZ_CONFIG.url)) || window.GOOGLE_SCRIPT_URL || window.SCRIPT_URL || window.WEB_APP_URL || window.API_URL || '';
@@ -986,7 +997,6 @@
       }
     };
 
-    /* Init */
     renderRouteStrip(); renderTranscript(); applyStop(0, 0); startQuiz(false);
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
