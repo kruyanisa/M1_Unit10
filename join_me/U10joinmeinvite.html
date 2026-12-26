@@ -1044,6 +1044,7 @@
 
         <div class="quiz-footer">
           <button class="btn btn-outline" id="btn-hint">💡 Hint (-1 pt)</button>
+          <button class="btn btn-outline" id="btn-restart-quiz">🔄 Restart</button>
           <div class="feedback-msg" id="feedback-msg"></div>
           <button class="btn btn-sky" id="btn-next-q" style="display:none;">Next Question →</button>
         </div>
@@ -1974,6 +1975,11 @@
       }
     }
     btnNextQ.addEventListener('click', goNextQuestion);
+    document.getElementById('btn-restart-quiz').addEventListener('click', () => {
+      qIndex = 0;
+      correctCount = 0;
+      renderQuestion(); // รีเซ็ตกลับข้อ 1 (ยังคงประวัติการหัก Hint ไว้)
+    });
 
     async function finishQuiz() {
       progressFill.style.width = '100%';
