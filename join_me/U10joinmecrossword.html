@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.1 Unit 10e: Join me! — Crossword</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+  <style>
+    :root {
+      --sky-deep: #0284c7;
+      --sky-bright: #0ea5e9;
+      --sky-pale: #e0f2fe;
+      --ocean-teal: #0d9488;
+      --sand-bg: #fffbf2;
+      --coral: #ff6b4a;
+      --coral-dark: #d9482a;
+      --sun-gold: #f59e0b;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 25%, var(--sand-bg) 55%, #fef3c7 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    h1, h2, h3, .font-display { font-family: 'Fredoka', 'Prompt', sans-serif; }
+
+    /* ===== Profile Bar ===== */
+    #profile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #bae6fd;
+      padding: 10px 16px;
+    }
+    .profile-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .student-badge { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; }
+    .student-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky-bright), var(--ocean-teal));
+      color: #fff; display: grid; place-items: center; font-family: 'Fredoka', sans-serif;
+    }
+    .meta-pill {
+      background: var(--sky-pale); color: var(--sky-deep);
+      padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-weight: 600; border: none; border-radius: 13px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      user-select: none;
+    }
+    .btn:active:not(:disabled) { transform: translateY(3px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.4); }
+
+    .btn-coral { background: var(--coral); color: #fff; padding: 10px 18px; font-size: 0.95rem; box-shadow: 0 4px 0 var(--coral-dark); }
+    .btn-coral:active:not(:disabled) { box-shadow: 0 1px 0 var(--coral-dark); }
+    .btn-sky { background: var(--sky-bright); color: #fff; padding: 9px 16px; font-size: 0.9rem; box-shadow: 0 4px 0 #0369a1; }
+    .btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 #0369a1; }
+    .btn-outline { background: #fff; color: var(--sky-deep); border: 2px solid #bae6fd; padding: 8px 14px; font-size: 0.88rem; box-shadow: 0 3px 0 #bae6fd; }
+    .btn-switch { background: #fff1f2; color: #e11d48; border: 1.5px solid #fecdd3; padding: 6px 12px; font-size: 0.8rem; border-radius: 10px; box-shadow: 0 2px 0 #fda4af; }
+
+    /* ===== Layout ===== */
+    .container { max-width: 1040px; margin: 0 auto; padding: 16px 14px 0; }
+
+    .hero {
+      position: relative; border-radius: 24px; overflow: hidden;
+      background: linear-gradient(125deg, #0369a1 0%, #0ea5e9 55%, #14b8a6 100%);
+      color: #fff; padding: 20px 22px; margin-bottom: 18px;
+      box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.25);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: url('join_me.jpg') center/cover no-repeat; opacity: 0.22; pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .unit-tag {
+      display: inline-block; background: rgba(255,255,255,0.22); backdrop-filter: blur(6px);
+      padding: 3px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 6px;
+    }
+    .hero h1 { font-size: clamp(1.45rem, 3.6vw, 2.1rem); margin-bottom: 4px; }
+    .hero p { font-size: 0.9rem; opacity: 0.95; }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 16px;
+      border: 2px solid #e0f2fe;
+      box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.12);
+    }
+
+    /* ===== Left Panel: Active Clue + Keyboard + Actions ===== */
+    .clue-stage {
+      text-align: center;
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .clue-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; gap: 8px;
+    }
+    .clue-badge {
+      background: var(--coral); color: #fff; font-family: 'Fredoka', sans-serif;
+      padding: 3px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    }
+    .clue-len { font-size: 0.8rem; color: var(--sky-deep); font-weight: 600; }
+    .clue-img-wrap {
+      width: 100%; aspect-ratio: 4 / 3; background: #fff;
+      border-radius: 12px; overflow: hidden; margin-bottom: 10px;
+      border: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: center;
+    }
+    .clue-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .clue-thai { font-size: 0.92rem; color: var(--ocean-teal); font-weight: 600; margin-bottom: 8px; }
+
+    /* Word Selector Pills */
+    .word-pills {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; justify-content: center;
+    }
+    .w-pill {
+      font-family: 'Fredoka', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 5px 10px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      background: #fff; color: var(--ink-soft); cursor: pointer;
+    }
+    .w-pill.active { background: var(--sky-deep); color: #fff; border-color: var(--sky-deep); }
+    .w-pill.solved { background: #dcfce7; color: #15803d; border-color: #16a34a; }
+
+    /* On-Screen Keyboard */
+    .kbd {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .key-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem; font-weight: 700;
+      padding: 9px 0; border-radius: 10px;
+      border: 1.5px solid #bae6fd;
+      background: #f8fafc; color: var(--sky-deep);
+      cursor: pointer; box-shadow: 0 3px 0 #bae6fd;
+      transition: transform 0.06s;
+    }
+    .key-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #bae6fd; }
+    .key-del {
+      grid-column: span 2;
+      background: #ffe4e6; color: #be123c; border-color: #fda4af; box-shadow: 0 3px 0 #fda4af;
+    }
+
+    .action-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;
+    }
+    .status-note {
+      text-align: center; font-size: 0.84rem; font-weight: 600; color: var(--ink-soft); min-height: 20px;
+    }
+
+    /* ===== Right Panel: Crossword Grid ===== */
+    .grid-wrap {
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      padding: 4px 0;
+    }
+    .cw-grid {
+      display: grid;
+      grid-template-columns: repeat(12, var(--cell-size, 34px));
+      grid-template-rows: repeat(17, var(--cell-size, 34px));
+      gap: 2px;
+      user-select: none;
+    }
+    .cw-empty { background: transparent; }
+    .cw-cell {
+      position: relative;
+      background: #fff;
+      border: 2px solid #94a3b8;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: calc(var(--cell-size, 34px) * 0.56);
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .cw-cell.in-word { background: #e0f2fe; border-color: #38bdf8; }
+    .cw-cell.cursor { background: #fde047; border-color: #d97706; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35); }
+    .cw-cell.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .cw-cell.wrong { background: #ffe4e6; border-color: #e11d48; color: #9f1239; }
+    .cw-num {
+      position: absolute;
+      top: 1px; left: 2px;
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: var(--sky-deep);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* ===== Modals ===== */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; width: 100%; max-width: 420px; border-radius: 24px;
+      padding: 24px 20px; border: 3px solid #bae6fd;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-tag {
+      display: inline-block; background: var(--sky-pale); color: var(--sky-deep);
+      font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .modal-card h2 { font-size: 1.5rem; margin-bottom: 4px; }
+    .modal-sub { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 16px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input {
+      width: 100%; padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 12px;
+      font-family: 'Prompt', sans-serif; font-size: 0.94rem; outline: none;
+    }
+    .form-group input:focus { border-color: var(--sky-bright); }
+    .form-error { color: #e11d48; font-size: 0.82rem; font-weight: 600; min-height: 18px; margin-bottom: 8px; }
+
+    .score-big { font-family: 'Fredoka', sans-serif; font-size: 2.5rem; color: var(--coral); text-align: center; margin: 6px 0; }
+    .score-breakdown {
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px;
+      padding: 12px; font-size: 0.88rem; margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .score-row { display: flex; justify-content: space-between; }
+    .save-status { text-align: center; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; min-height: 20px; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 860px) {
+      .game-layout { grid-template-columns: 1fr; }
+      .cw-grid { --cell-size: 26px; }
+    }
+    @media (max-width: 420px) {
+      .cw-grid { --cell-size: 23px; }
+      .cw-num { font-size: 0.48rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Student Profile Bar -->
+  <div id="profile-bar">
+    <div class="profile-inner">
+      <div class="student-badge">
+        <div class="student-avatar" id="avatar-initial">S</div>
+        <span id="bar-name">Student</span>
+        <span class="meta-pill" id="bar-room">ม.1/1</span>
+        <span class="meta-pill" id="bar-id">00000</span>
+      </div>
+      <button class="btn btn-switch" id="btn-switch-account">Switch Account</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-content">
+        <span class="unit-tag">🌴 M.1 UNIT 10e • PINE BAY HOTEL</span>
+        <h1>Join me! — Holiday Activities Crossword</h1>
+        <p>Select a number, look at the picture clue, and spell all 9 holiday activities (2 pts each • Max 18 pts).</p>
+      </div>
+    </header>
+
+    <div class="game-layout">
+      <!-- Left: Clue Card + Keyboard -->
+      <div class="card">
+        <div class="word-pills" id="word-pills"></div>
+
+        <div class="clue-stage">
+          <div class="clue-header">
+            <span class="clue-badge" id="clue-badge">1 Across</span>
+            <span class="clue-len" id="clue-len">11 letters</span>
+          </div>
+          <div class="clue-img-wrap">
+            <img id="clue-img" src="windsurfing.jpg" alt="Activity clue" />
+          </div>
+          <div class="clue-thai" id="clue-thai">การเล่นวินด์เซิร์ฟ</div>
+          <button class="btn btn-sky" id="btn-listen-clue" style="width:100%;">🔊 Listen</button>
+        </div>
+
+        <div class="kbd" id="kbd"></div>
+
+        <div class="action-row">
+          <button class="btn btn-outline" id="btn-hint">💡 Hint (-1 pt)</button>
+          <button class="btn btn-outline" id="btn-restart">🔄 Restart</button>
+        </div>
+        <button class="btn btn-coral" id="btn-check" style="width:100%;margin-bottom:8px;">Check Answers</button>
+        <div class="status-note" id="status-note">Tap a letter or type on your keyboard</div>
+      </div>
+
+      <!-- Right: Crossword Grid -->
+      <div class="card">
+        <div class="grid-wrap">
+          <div class="cw-grid" id="cw-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- English-Only Login Modal -->
+  <div class="modal-backdrop" id="login-modal">
+    <div class="modal-card">
+      <span class="modal-tag">M.1 UNIT 10E • CROSSWORD</span>
+      <h2>Student Check-In</h2>
+      <p class="modal-sub">Enter your details to start the crossword and save your score.</p>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="input-name">Full Name</label>
+          <input type="text" id="input-name" placeholder="e.g. Somchai Jaidee" required />
+        </div>
+        <div class="form-group">
+          <label for="input-room">Class / Room</label>
+          <input type="text" id="input-room" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="input-id">Student ID (5 digits)</label>
+          <input type="text" id="input-id" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div class="form-error" id="login-error"></div>
+        <button type="submit" class="btn btn-coral" style="width:100%;">Start Lesson →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Summary Modal -->
+  <div class="modal-backdrop" id="score-modal">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag">CROSSWORD COMPLETED</span>
+      <h2>Awesome Job! 🌴</h2>
+      <div class="score-big" id="final-score-text">0 / 18</div>
+      <div class="score-breakdown">
+        <div class="score-row"><span>Correct Words</span><strong id="bd-correct">0 / 9 (0 pts)</strong></div>
+        <div class="score-row"><span>Hint Penalty</span><strong id="bd-penalty" style="color:#e11d48;">0 pts</strong></div>
+        <div class="score-row"><span>Final Net Score</span><strong id="bd-net" style="color:#0284c7;">0 / 18 pts</strong></div>
+      </div>
+      <div class="save-status" id="save-status">Saving score to Google Sheets...</div>
+      <button class="btn btn-coral" id="btn-play-again" style="width:100%;" disabled>Play Again</button>
+    </div>
+  </div>
+
+  <audio id="clue-audio" preload="none"></audio>
+
+  <script>
+    /* =========================================================
+       1. CROSSWORD DATA (Exact 9 Words & Intersections)
+    ========================================================= */
+    const LESSON_NAME = 'ม.1 Unit 10 Join me cross word';
+    const STORAGE_KEY = 'kruyanisa_m1_u10e_student';
+    const ROWS = 17, COLS = 12;
+
+    const WORDS = [
+      { id: 1, dir: 'across', r: 0,  c: 0,  ans: 'WINDSURFING',       thai: 'การเล่นวินด์เซิร์ฟ', img: 'windsurfing.jpg',         audio: 'windsurfing.mp3' },
+      { id: 2, dir: 'down',   r: 0,  c: 0,  ans: 'WHITEWATERRAFTING', thai: 'การล่องแก่ง',       img: 'white_water_rafting.jpg', audio: 'white_water_rafting.mp3' },
+      { id: 3, dir: 'down',   r: 0,  c: 4,  ans: 'SCUBADIVING',       thai: 'การดำน้ำลึก',       img: 'scuba_diving.jpg',        audio: 'scuba_diving.mp3' },
+      { id: 4, dir: 'down',   r: 2,  c: 11, ans: 'SWIMMING',          thai: 'การว่ายน้ำ',        img: 'swimming.jpg',            audio: 'swimming.mp3' },
+      { id: 5, dir: 'down',   r: 4,  c: 9,  ans: 'JETSKIING',         thai: 'การขี่เจ็ตสกี',     img: 'jet_skiing.jpg',          audio: 'jet_skiing.mp3' },
+      { id: 6, dir: 'across', r: 9,  c: 2,  ans: 'SUNBATHING',        thai: 'การอาบแดด',         img: 'sunbathing.jpg',          audio: 'sunbathing.mp3' },
+      { id: 7, dir: 'down',   r: 11, c: 7,  ans: 'HIKING',            thai: 'การเดินป่า / ปีนเขา', img: 'hiking.jpg',            audio: 'hiking.mp3' },
+      { id: 8, dir: 'across', r: 12, c: 3,  ans: 'FISHING',           thai: 'การตกปลา',          img: 'fishing.jpg',             audio: 'fishing.mp3' },
+      { id: 9, dir: 'across', r: 14, c: 5,  ans: 'SAILING',           thai: 'การแล่นเรือใบ',     img: 'sailing.jpg',             audio: 'sailing.mp3' }
+    ];
+
+    /* =========================================================
+       2. WEB AUDIO SFX
+    ========================================================= */
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+    function playTone(type) {
+      try {
+        if (!actx) actx = new AudioCtx();
+        const osc = actx.createOscillator(), gain = actx.createGain();
+        osc.connect(gain); gain.connect(actx.destination);
+        const now = actx.currentTime;
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now); osc.stop(now + 0.36);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.2);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       3. AUTH & ACCOUNT SWITCHING
+    ========================================================= */
+    let currentStudent = null;
+    let isSubmitting = false;
+
+    const loginModal = document.getElementById('login-modal');
+    const inputName = document.getElementById('input-name');
+    const inputRoom = document.getElementById('input-room');
+    const inputId = document.getElementById('input-id');
+    const loginError = document.getElementById('login-error');
+    const profileBar = document.getElementById('profile-bar');
+
+    function formatRoom(val) {
+      if (typeof globalFormatRoom === 'function') return globalFormatRoom(val);
+      const nums = val.trim().match(/\d+/g);
+      return (nums && nums.length >= 2) ? `ม.${nums[0]}/${nums[1]}` : val.trim();
+    }
+
+    inputRoom.addEventListener('blur', () => { inputRoom.value = formatRoom(inputRoom.value); });
+
+    function showProfile(s) {
+      document.getElementById('bar-name').textContent = s.name;
+      document.getElementById('bar-room').textContent = s.room;
+      document.getElementById('bar-id').textContent = s.id;
+      document.getElementById('avatar-initial').textContent = s.name.charAt(0).toUpperCase() || 'S';
+      profileBar.style.display = 'block';
+    }
+
+    function loadStudent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.id) {
+          currentStudent = saved;
+          showProfile(saved);
+          loginModal.classList.remove('open');
+          return;
+        }
+      } catch (e) {}
+      loginModal.classList.add('open');
+    }
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inputName.value.trim();
+      const room = formatRoom(inputRoom.value);
+      const id = inputId.value.trim();
+      if (!name) { loginError.textContent = 'Please enter your full name.'; return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room.'; return; }
+      if (!/^\d{5}$/.test(id)) { loginError.textContent = 'Student ID must be exactly 5 digits.'; return; }
+      loginError.textContent = '';
+      inputRoom.value = room;
+      currentStudent = { name, room, id };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentStudent));
+      showProfile(currentStudent);
+      loginModal.classList.remove('open');
+    });
+
+    document.getElementById('btn-switch-account').addEventListener('click', () => {
+      Swal.fire({
+        title: 'Switch Account?',
+        text: 'Your current session will be cleared so another student can check in.',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Switch Account',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ff6b4a'
+      }).then((res) => {
+        if (res.isConfirmed) {
+          localStorage.removeItem(STORAGE_KEY);
+          currentStudent = null;
+          isSubmitting = false;
+          profileBar.style.display = 'none';
+          inputName.value = ''; inputRoom.value = ''; inputId.value = '';
+          loginError.textContent = '';
+          document.getElementById('score-modal').classList.remove('open');
+          loginModal.classList.add('open');
+        }
+      });
+    });
+
+    /* =========================================================
+       4. CROSSWORD ENGINE
+    ========================================================= */
+    const gridData = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+    const userGrid = Array.from({ length: ROWS }, () => Array(COLS).fill(''));
+    const cellEls = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+
+    // Populate grid metadata
+    WORDS.forEach((w) => {
+      for (let i = 0; i < w.ans.length; i++) {
+        const r = w.dir === 'across' ? w.r : w.r + i;
+        const c = w.dir === 'across' ? w.c + i : w.c;
+        if (!gridData[r][c]) gridData[r][c] = { letter: w.ans[i], words: [], num: null };
+        gridData[r][c].words.push(w.id);
+        if (i === 0 && !gridData[r][c].num) gridData[r][c].num = w.id;
+      }
+    });
+
+    let activeWordId = 1;
+    let cursor = { r: 0, c: 0 };
+    let hintedWords = new Set(); // Unique hinted words (retained on restart)
+    let hasChecked = false;
+
+    const cwGridEl = document.getElementById('cw-grid');
+    const pillsEl = document.getElementById('word-pills');
+    const clueAudio = document.getElementById('clue-audio');
+    const statusNote = document.getElementById('status-note');
+
+    // Build Grid DOM
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = gridData[r][c];
+        const div = document.createElement('div');
+        if (!cell) {
+          div.className = 'cw-empty';
+        } else {
+          div.className = 'cw-cell';
+          div.dataset.r = r;
+          div.dataset.c = c;
+          if (cell.num) {
+            const numSpan = document.createElement('span');
+            numSpan.className = 'cw-num';
+            numSpan.textContent = cell.num;
+            div.appendChild(numSpan);
+          }
+          const chSpan = document.createElement('span');
+          chSpan.className = 'cw-char';
+          div.appendChild(chSpan);
+          div.addEventListener('click', () => onCellClick(r, c));
+          cellEls[r][c] = div;
+        }
+        cwGridEl.appendChild(div);
+      }
+    }
+
+    // Build Word Selector Pills
+    WORDS.forEach((w) => {
+      const btn = document.createElement('button');
+      btn.className = 'w-pill';
+      btn.dataset.wid = w.id;
+      btn.textContent = `${w.id} ${w.dir === 'across' ? '→' : '↓'}`;
+      btn.addEventListener('click', () => selectWord(w.id, true));
+      pillsEl.appendChild(btn);
+    });
+
+    // Build A-Z Keyboard
+    const kbdEl = document.getElementById('kbd');
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((ch) => {
+      const b = document.createElement('button');
+      b.className = 'key-btn';
+      b.textContent = ch;
+      b.addEventListener('click', () => inputLetter(ch));
+      kbdEl.appendChild(b);
+    });
+    const delBtn = document.createElement('button');
+    delBtn.className = 'key-btn key-del';
+    delBtn.textContent = '⌫ DEL';
+    delBtn.addEventListener('click', deleteLetter);
+    kbdEl.appendChild(delBtn);
+
+    function getWord(id) { return WORDS.find(w => w.id === id); }
+
+    function getWordCells(w) {
+      const list = [];
+      for (let i = 0; i < w.ans.length; i++) {
+        list.push({
+          r: w.dir === 'across' ? w.r : w.r + i,
+          c: w.dir === 'across' ? w.c + i : w.c
+        });
+      }
+      return list;
+    }
+
+    function selectWord(id, moveToFirstEmpty = false) {
+      activeWordId = id;
+      const w = getWord(id);
+      const cells = getWordCells(w);
+      if (moveToFirstEmpty) {
+        const empty = cells.find(pos => !userGrid[pos.r][pos.c]) || cells[0];
+        cursor = { ...empty };
+      }
+      updateUI();
+    }
+
+    function onCellClick(r, c) {
+      const cell = gridData[r][c];
+      if (!cell) return;
+      if (cursor.r === r && cursor.c === c && cell.words.length > 1) {
+        // Toggle direction on intersection tap
+        activeWordId = cell.words.find(id => id !== activeWordId) || cell.words[0];
+      } else if (!cell.words.includes(activeWordId)) {
+        activeWordId = cell.words[0];
+      }
+      cursor = { r, c };
+      updateUI();
+    }
+
+    function inputLetter(ch) {
+      if (loginModal.classList.contains('open')) return;
+      userGrid[cursor.r][cursor.c] = ch.toUpperCase();
+      clearCheckColors();
+      const w = getWord(activeWordId);
+      const cells = getWordCells(w);
+      const idx = cells.findIndex(p => p.r === cursor.r && p.c === cursor.c);
+      if (idx !== -1 && idx < cells.length - 1) {
+        cursor = { ...cells[idx + 1] };
+      }
+      updateUI();
+    }
+
+    function deleteLetter() {
+      if (loginModal.classList.contains('open')) return;
+      clearCheckColors();
+      if (userGrid[cursor.r][cursor.c]) {
+        userGrid[cursor.r][cursor.c] = '';
+      } else {
+        const w = getWord(activeWordId);
+        const cells = getWordCells(w);
+        const idx = cells.findIndex(p => p.r === cursor.r && p.c === cursor.c);
+        if (idx > 0) {
+          cursor = { ...cells[idx - 1] };
+          userGrid[cursor.r][cursor.c] = '';
+        }
+      }
+      updateUI();
+    }
+
+    function clearCheckColors() {
+      if (!hasChecked) return;
+      hasChecked = false;
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (cellEls[r][c]) cellEls[r][c].classList.remove('correct', 'wrong');
+        }
+      }
+    }
+
+    function updateUI() {
+      const w = getWord(activeWordId);
+      const activeCells = getWordCells(w);
+
+      // Update Clue Card
+      document.getElementById('clue-badge').textContent = `${w.id} ${w.dir === 'across' ? 'Across' : 'Down'}`;
+      document.getElementById('clue-len').textContent = `${w.ans.length} letters`;
+      document.getElementById('clue-img').src = w.img;
+      document.getElementById('clue-thai').textContent = w.thai;
+
+      // Update Pills
+      pillsEl.querySelectorAll('.w-pill').forEach((btn) => {
+        const wid = Number(btn.dataset.wid);
+        btn.classList.toggle('active', wid === activeWordId);
+      });
+
+      // Update Grid Cells
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const el = cellEls[r][c];
+          if (!el) continue;
+          el.querySelector('.cw-char').textContent = userGrid[r][c];
+          const inWord = activeCells.some(p => p.r === r && p.c === c);
+          el.classList.toggle('in-word', inWord);
+          el.classList.toggle('cursor', cursor.r === r && cursor.c === c);
+        }
+      }
+    }
+
+    // Physical Keyboard Support
+    document.addEventListener('keydown', (e) => {
+      if (loginModal.classList.contains('open') || document.getElementById('score-modal').classList.contains('open')) return;
+      if (/^[a-zA-Z]$/.test(e.key)) {
+        e.preventDefault();
+        inputLetter(e.key);
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        deleteLetter();
+      }
+    });
+
+    // Listen to Clue Audio
+    document.getElementById('btn-listen-clue').addEventListener('click', () => {
+      const w = getWord(activeWordId);
+      clueAudio.src = w.audio;
+      clueAudio.currentTime = 0;
+      clueAudio.play().catch(() => {});
+    });
+
+    // Hint Button (-1 pt per unique word)
+    document.getElementById('btn-hint').addEventListener('click', () => {
+      const w = getWord(activeWordId);
+      const cells = getWordCells(w);
+      const target = cells.find((p, i) => userGrid[p.r][p.c] !== w.ans[i]);
+      if (!target) {
+        statusNote.textContent = 'This word is already complete!';
+        return;
+      }
+      hintedWords.add(w.id);
+      const idx = cells.indexOf(target);
+      userGrid[target.r][target.c] = w.ans[idx];
+      cursor = { ...target };
+      statusNote.textContent = `💡 Revealed 1 letter for #${w.id} (Total hint penalty: -${hintedWords.size} pt)`;
+      updateUI();
+    });
+
+    // Restart Button (clears grid, retains accumulated hint penalty)
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) userGrid[r][c] = '';
+      }
+      clearCheckColors();
+      statusNote.textContent = 'Grid cleared! Try again.';
+      selectWord(1, true);
+    });
+
+    // Check Answers & Submit Score
+    document.getElementById('btn-check').addEventListener('click', async () => {
+      hasChecked = true;
+      let correctWords = 0;
+
+      WORDS.forEach((w) => {
+        const cells = getWordCells(w);
+        let wordOk = true;
+        cells.forEach((p, i) => {
+          const isMatch = userGrid[p.r][p.c] === w.ans[i];
+          if (!isMatch) wordOk = false;
+        });
+        if (wordOk) correctWords++;
+        const pill = pillsEl.querySelector(`.w-pill[data-wid="${w.id}"]`);
+        if (pill) pill.classList.toggle('solved', wordOk);
+      });
+
+      // Highlight individual cells
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const el = cellEls[r][c];
+          if (!el) continue;
+          const ok = userGrid[r][c] === gridData[r][c].letter;
+          el.classList.toggle('correct', ok);
+          el.classList.toggle('wrong', !ok);
+        }
+      }
+
+      if (correctWords === WORDS.length) {
+        playTone('correct');
+        await finishGame(correctWords);
+      } else {
+        playTone('wrong');
+        statusNote.textContent = `${correctWords} / ${WORDS.length} words correct. Fix the red letters or submit now!`;
+        Swal.fire({
+          title: `${correctWords} / ${WORDS.length} Words Correct`,
+          text: 'Keep fixing the red letters, or submit your current score?',
+          icon: 'info',
+          showCancelButton: true,
+          confirmButtonText: 'Keep Trying',
+          cancelButtonText: 'Submit Score Now',
+          confirmButtonColor: '#0ea5e9',
+          cancelButtonColor: '#ff6b4a'
+        }).then((res) => {
+          if (res.dismiss === Swal.DismissReason.cancel) {
+            finishGame(correctWords);
+          }
+        });
+      }
+    });
+
+    async function finishGame(correctWords) {
+      const maxScore = WORDS.length * 2; // 18
+      const rawScore = correctWords * 2;
+      const penalty = hintedWords.size;
+      const netScore = Math.max(0, rawScore - penalty);
+
+      document.getElementById('final-score-text').textContent = `${netScore} / ${maxScore}`;
+      document.getElementById('bd-correct').textContent = `${correctWords} / ${WORDS.length} (${rawScore} pts)`;
+      document.getElementById('bd-penalty').textContent = penalty > 0 ? `-${penalty} pts` : '0 pts';
+      document.getElementById('bd-net').textContent = `${netScore} / ${maxScore} pts`;
+
+      const scoreModal = document.getElementById('score-modal');
+      const saveStatus = document.getElementById('save-status');
+      const playAgainBtn = document.getElementById('btn-play-again');
+
+      playAgainBtn.disabled = true;
+      saveStatus.style.color = '#0284c7';
+      saveStatus.textContent = 'Saving score to Google Sheets...';
+      scoreModal.classList.add('open');
+
+      await submitScoreToSheets(netScore, maxScore, saveStatus, playAgainBtn);
+    }
+
+    async function submitScoreToSheets(score, maxScore, statusEl, playAgainBtn) {
+      if (isSubmitting) return;
+      isSubmitting = true;
+
+      const payload = {
+        name: currentStudent?.name || 'Guest',
+        room: currentStudent?.room || '-',
+        studentId: currentStudent?.id || '00000',
+        lesson: LESSON_NAME,
+        score: score,
+        maxScore: maxScore
+      };
+
+      try {
+        const ok = await globalSendScore(payload);
+        statusEl.style.color = ok ? '#15803d' : '#be123c';
+        statusEl.textContent = ok
+          ? '✅ Score saved successfully!'
+          : '⚠️ Could not reach Google Sheets. Please check connection.';
+      } catch (err) {
+        statusEl.style.color = '#be123c';
+        statusEl.textContent = '⚠️ Could not reach Google Sheets. Please check connection.';
+      } finally {
+        isSubmitting = false;
+        playAgainBtn.disabled = false;
+      }
+    }
+
+    document.getElementById('btn-play-again').addEventListener('click', () => {
+      document.getElementById('score-modal').classList.remove('open');
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) userGrid[r][c] = '';
+      }
+      hintedWords = new Set();
+      clearCheckColors();
+      pillsEl.querySelectorAll('.w-pill').forEach(p => p.classList.remove('solved'));
+      statusNote.textContent = 'Tap a letter or type on your keyboard';
+      selectWord(1, true);
+    });
+
+    /* =========================================================
+       5. INIT
+    ========================================================= */
+    loadStudent();
+    selectWord(1, true);
+  </script>
+</body>
+</html>
