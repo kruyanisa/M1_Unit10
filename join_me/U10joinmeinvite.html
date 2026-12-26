@@ -1006,7 +1006,7 @@
             <span class="time-label" id="time-display">0:00 / 0:27</span>
           </div>
           <div class="player-toggles">
-            <button class="toggle-pill on" id="btn-toggle-intro">🎶 Intro (5s)</button>
+            <button class="toggle-pill on" id="btn-toggle-intro">🎶 Intro (10s)</button>
             <button class="toggle-pill on" id="btn-toggle-cc">CC</button>
             <button class="toggle-pill" id="btn-fullscreen">⛶ Fullscreen</button>
           </div>
@@ -1741,7 +1741,7 @@
             dialogueAudio.play().catch(() => {});
           }
         }, 100);
-      }, 3500);
+      }, 8500);
     }
 
     function toggleDialoguePlayback() {
@@ -2014,26 +2014,11 @@
       };
 
       try {
-        const scriptUrl = (window.QUIZ_CONFIG && (window.QUIZ_CONFIG.scriptUrl || window.QUIZ_CONFIG.apiUrl))
-          || (typeof SCRIPT_URL !== 'undefined' ? SCRIPT_URL : null);
-
-        if (typeof window.submitQuizScore === 'function') {
-          await window.submitQuizScore(payload);
-          statusEl.style.color = '#15803d';
-          statusEl.textContent = '✅ Score saved successfully!';
-        } else if (scriptUrl) {
-          await fetch(scriptUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          statusEl.style.color = '#15803d';
-          statusEl.textContent = '✅ Score saved successfully!';
-        } else {
-          statusEl.style.color = '#b45309';
-          statusEl.textContent = '⚠️ Score recorded locally (quiz-config.js URL not found).';
-        }
+        const ok = await globalSendScore(payload);
+        statusEl.style.color = ok ? '#15803d' : '#be123c';
+        statusEl.textContent = ok
+          ? '✅ Score saved successfully!'
+          : '⚠️ Could not reach Google Sheets. Please check connection.';
       } catch (err) {
         statusEl.style.color = '#be123c';
         statusEl.textContent = '⚠️ Could not reach Google Sheets. Please check connection.';
