@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.1 Unit 10e: Join me! — Present Continuous</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+  <style>
+    :root {
+      --sky-deep: #0284c7;
+      --sky-bright: #0ea5e9;
+      --sky-pale: #e0f2fe;
+      --ocean-teal: #0d9488;
+      --sand-bg: #fffbf2;
+      --coral: #ff6b4a;
+      --coral-dark: #d9482a;
+      --purple-soft: #f5f3ff;
+      --purple-border: #c4b5fd;
+      --purple-ink: #5b21b6;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 24%, var(--sand-bg) 55%, #fef3c7 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 44px;
+    }
+
+    h1, h2, h3, .font-display { font-family: 'Fredoka', 'Prompt', sans-serif; }
+
+    /* ===== Profile Bar ===== */
+    #profile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #bae6fd;
+      padding: 10px 16px;
+    }
+    .profile-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .student-badge { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; }
+    .student-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky-bright), var(--ocean-teal));
+      color: #fff; display: grid; place-items: center; font-family: 'Fredoka', sans-serif;
+    }
+    .meta-pill {
+      background: var(--sky-pale); color: var(--sky-deep);
+      padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-weight: 600; border: none; border-radius: 13px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      user-select: none;
+    }
+    .btn:active:not(:disabled) { transform: translateY(3px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.4); }
+
+    .btn-coral { background: var(--coral); color: #fff; padding: 11px 20px; font-size: 0.96rem; box-shadow: 0 4px 0 var(--coral-dark); }
+    .btn-coral:active:not(:disabled) { box-shadow: 0 1px 0 var(--coral-dark); }
+    .btn-outline { background: #fff; color: var(--sky-deep); border: 2px solid #bae6fd; padding: 9px 15px; font-size: 0.88rem; box-shadow: 0 3px 0 #bae6fd; }
+    .btn-switch { background: #fff1f2; color: #e11d48; border: 1.5px solid #fecdd3; padding: 6px 12px; font-size: 0.8rem; border-radius: 10px; box-shadow: 0 2px 0 #fda4af; }
+
+    /* ===== Container & Hero ===== */
+    .container { max-width: 860px; margin: 0 auto; padding: 18px 16px 0; }
+
+    .hero {
+      position: relative; border-radius: 24px; overflow: hidden;
+      background: linear-gradient(125deg, #0369a1 0%, #0ea5e9 55%, #14b8a6 100%);
+      color: #fff; padding: 22px; margin-bottom: 18px;
+      box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.25);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: url('join_me.jpg') center/cover no-repeat; opacity: 0.22; pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .unit-tag {
+      display: inline-block; background: rgba(255,255,255,0.22); backdrop-filter: blur(6px);
+      padding: 3px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 6px;
+    }
+    .hero h1 { font-size: clamp(1.45rem, 3.6vw, 2.05rem); margin-bottom: 4px; }
+    .hero p { font-size: 0.92rem; opacity: 0.95; }
+
+    /* ===== Grammar Rule Box ===== */
+    .rule-card {
+      background: var(--purple-soft);
+      border: 2px solid var(--purple-border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .rule-head {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Fredoka', sans-serif; font-size: 1.08rem; color: var(--purple-ink);
+      margin-bottom: 6px;
+    }
+    .rule-en { font-size: 0.98rem; color: var(--ink); line-height: 1.55; margin-bottom: 6px; }
+    .rule-ex {
+      font-style: italic; color: var(--purple-ink); font-size: 0.96rem;
+      background: rgba(255,255,255,0.75); padding: 8px 12px; border-radius: 12px;
+      border-left: 4px solid #8b5cf6; margin-bottom: 8px;
+    }
+    .rule-th { font-size: 0.86rem; color: var(--ink-soft); }
+
+    /* ===== Clean Plain-Text Dialogue Box ===== */
+    .dialogue-card {
+      background: #fff;
+      border: 2px solid #e0f2fe;
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.12);
+      margin-bottom: 16px;
+    }
+    .dialogue-top {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+      padding-bottom: 12px; border-bottom: 1.5px dashed #e2e8f0;
+    }
+    .dialogue-top h2 { font-size: 1.2rem; color: var(--sky-deep); }
+    .counter-pill {
+      background: #ffedd5; color: #c2410c; font-weight: 700;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.84rem;
+    }
+
+    .clean-dialogue {
+      font-size: 1.05rem;
+      line-height: 2;
+      color: var(--ink);
+    }
+    .turn-p { margin-bottom: 10px; }
+    .turn-p:last-child { margin-bottom: 0; }
+    .spk { font-weight: 700; margin-right: 6px; }
+    .spk-bill { color: #0284c7; }
+    .spk-lucy { color: #db2777; }
+
+    /* Selectable Sentence Spans (Clean inline look) */
+    .sent {
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 8px;
+      transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .sent:hover { background: #f0f9ff; }
+    .sent.selected {
+      background: #fef08a;
+      color: #0f172a;
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 #eab308;
+    }
+    .sent.correct {
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 #16a34a;
+    }
+    .sent.wrong {
+      background: #ffe4e6;
+      color: #9f1239;
+      text-decoration: line-through;
+      box-shadow: inset 0 -2px 0 #e11d48;
+    }
+    .sent.missed {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 #0284c7;
+    }
+
+    /* ===== Action Bar ===== */
+    .action-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-top: 18px;
+      padding-top: 14px; border-top: 1.5px solid #f1f5f9;
+    }
+    .action-left { display: flex; gap: 8px; flex-wrap: wrap; }
+    .feedback-note {
+      margin-top: 12px; font-size: 0.9rem; font-weight: 600; min-height: 22px; color: var(--ink-soft);
+    }
+
+    /* ===== Modals ===== */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; width: 100%; max-width: 420px; border-radius: 24px;
+      padding: 24px 20px; border: 3px solid #bae6fd;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-tag {
+      display: inline-block; background: var(--sky-pale); color: var(--sky-deep);
+      font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .modal-card h2 { font-size: 1.5rem; margin-bottom: 4px; }
+    .modal-sub { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 16px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input {
+      width: 100%; padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 12px;
+      font-family: 'Prompt', sans-serif; font-size: 0.94rem; outline: none;
+    }
+    .form-group input:focus { border-color: var(--sky-bright); }
+    .form-error { color: #e11d48; font-size: 0.82rem; font-weight: 600; min-height: 18px; margin-bottom: 8px; }
+
+    .score-big { font-family: 'Fredoka', sans-serif; font-size: 2.5rem; color: var(--coral); text-align: center; margin: 6px 0; }
+    .score-breakdown {
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px;
+      padding: 12px; font-size: 0.88rem; margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .score-row { display: flex; justify-content: space-between; }
+    .save-status { text-align: center; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; min-height: 20px; }
+
+    @media (max-width: 520px) {
+      .dialogue-card { padding: 16px; }
+      .clean-dialogue { font-size: 0.98rem; line-height: 1.9; }
+      .action-bar { flex-direction: column; align-items: stretch; }
+      .action-left { justify-content: space-between; }
+      .action-left .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Student Profile Bar -->
+  <div id="profile-bar">
+    <div class="profile-inner">
+      <div class="student-badge">
+        <div class="student-avatar" id="avatar-initial">S</div>
+        <span id="bar-name">Student</span>
+        <span class="meta-pill" id="bar-room">ม.1/1</span>
+        <span class="meta-pill" id="bar-id">00000</span>
+      </div>
+      <button class="btn btn-switch" id="btn-switch-account">Switch Account</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-content">
+        <span class="unit-tag">🌴 M.1 UNIT 10e • GRAMMAR</span>
+        <h1>Present Continuous for Future Arrangements</h1>
+        <p>Read the grammar rule, then tap the <strong>4 sentences</strong> in the dialogue that talk about fixed future plans (2 pts each • Max 8 pts).</p>
+      </div>
+    </header>
+
+    <!-- Grammar Rule Box -->
+    <section class="rule-card">
+      <div class="rule-head">🦉 Grammar Rule</div>
+      <div class="rule-en">We can use the <strong>present continuous</strong> (<em>am / is / are + V-ing</em>) for <strong>fixed future arrangements</strong>.</div>
+      <div class="rule-ex"><strong>I'm seeing</strong> my friends tonight. <strong>We're meeting</strong> at 6 o'clock.</div>
+      <div class="rule-th">💡 <strong>จำง่ายๆ:</strong> ใช้ <em>am/is/are + V-ing</em> กับแผนที่นัดหมายไว้แน่นอนแล้วในอนาคต (ระวังประโยคที่กำลังทำอยู่ตอนนี้ ไม่ใช่อนาคต!)</div>
+    </section>
+
+    <!-- Clean Plain-Text Dialogue -->
+    <section class="dialogue-card">
+      <div class="dialogue-top">
+        <h2>💬 Find 4 Examples in the Dialogue</h2>
+        <span class="counter-pill" id="selected-counter">Selected: 0 / 4</span>
+      </div>
+
+      <div class="clean-dialogue" id="dialogue-container"></div>
+
+      <div class="feedback-note" id="feedback-note">Tap sentences in the dialogue to highlight them.</div>
+
+      <div class="action-bar">
+        <div class="action-left">
+          <button class="btn btn-outline" id="btn-hint">💡 Hint (-1 pt)</button>
+          <button class="btn btn-outline" id="btn-restart">🔄 Restart</button>
+        </div>
+        <button class="btn btn-coral" id="btn-check">Check Answers</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- English-Only Login Modal -->
+  <div class="modal-backdrop" id="login-modal">
+    <div class="modal-card">
+      <span class="modal-tag">M.1 UNIT 10E • GRAMMAR</span>
+      <h2>Student Check-In</h2>
+      <p class="modal-sub">Enter your details to start the activity and save your score.</p>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="input-name">Full Name</label>
+          <input type="text" id="input-name" placeholder="e.g. Somchai Jaidee" required />
+        </div>
+        <div class="form-group">
+          <label for="input-room">Class / Room</label>
+          <input type="text" id="input-room" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="input-id">Student ID (5 digits)</label>
+          <input type="text" id="input-id" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div class="form-error" id="login-error"></div>
+        <button type="submit" class="btn btn-coral" style="width:100%;">Start Lesson →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Summary Modal -->
+  <div class="modal-backdrop" id="score-modal">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag">ACTIVITY COMPLETED</span>
+      <h2>Well Done! 🌴</h2>
+      <div class="score-big" id="final-score-text">0 / 8</div>
+      <div class="score-breakdown">
+        <div class="score-row"><span>Correct Sentences</span><strong id="bd-correct">0 / 4 (0 pts)</strong></div>
+        <div class="score-row"><span>Hint Penalty</span><strong id="bd-penalty" style="color:#e11d48;">0 pts</strong></div>
+        <div class="score-row"><span>Final Net Score</span><strong id="bd-net" style="color:#0284c7;">0 / 8 pts</strong></div>
+      </div>
+      <div class="save-status" id="save-status">Saving score to Google Sheets...</div>
+      <button class="btn btn-coral" id="btn-play-again" style="width:100%;" disabled>Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. DIALOGUE DATA (4 Target Future Arrangements)
+    ========================================================= */
+    const LESSON_NAME = 'ม.1 Unit 10 Join me present continuous';
+    const STORAGE_KEY = 'kruyanisa_m1_u10e_student';
+    const TARGET_COUNT = 4;
+
+    const TURNS = [
+      {
+        speaker: 'Bill',
+        sentences: [
+          { id: 's1', text: 'Good morning, Lucy.', isTarget: false }
+        ]
+      },
+      {
+        speaker: 'Lucy',
+        sentences: [
+          { id: 's2', text: 'Good morning, Bill.', isTarget: false },
+          { id: 's3', text: 'Where are Tony and Steve?', isTarget: false }
+        ]
+      },
+      {
+        speaker: 'Bill',
+        sentences: [
+          { id: 's4', text: "They're sailing with their father.", isTarget: false },
+          { id: 's5', text: "Why don't you join me for breakfast?", isTarget: false }
+        ]
+      },
+      {
+        speaker: 'Lucy',
+        sentences: [
+          { id: 's6', text: 'Yes, sure!', isTarget: false },
+          { id: 's7', text: 'What are you doing today?', isTarget: true }
+        ]
+      },
+      {
+        speaker: 'Bill',
+        sentences: [
+          { id: 's8', text: "Well, I'm going scuba diving with my dad this morning.", isTarget: true },
+          { id: 's9', text: 'Do you want to come with us?', isTarget: false }
+        ]
+      },
+      {
+        speaker: 'Lucy',
+        sentences: [
+          { id: 's10', text: "I'm sorry, but I can't.", isTarget: false },
+          { id: 's11', text: "I'm going jet-skiing.", isTarget: true },
+          { id: 's12', text: "Then I'm going swimming with my parents this afternoon.", isTarget: true },
+          { id: 's13', text: "Why don't you join us after scuba diving?", isTarget: false }
+        ]
+      },
+      {
+        speaker: 'Bill',
+        sentences: [
+          { id: 's14', text: 'Sure! Why not?', isTarget: false }
+        ]
+      }
+    ];
+
+    const TARGET_IDS = ['s7', 's8', 's11', 's12'];
+
+    /* =========================================================
+       2. WEB AUDIO SFX
+    ========================================================= */
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+    function playTone(type) {
+      try {
+        if (!actx) actx = new AudioCtx();
+        const osc = actx.createOscillator(), gain = actx.createGain();
+        osc.connect(gain); gain.connect(actx.destination);
+        const now = actx.currentTime;
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now); osc.stop(now + 0.36);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.2);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       3. AUTH & ACCOUNT SWITCHING
+    ========================================================= */
+    let currentStudent = null;
+    let isSubmitting = false;
+
+    const loginModal = document.getElementById('login-modal');
+    const inputName = document.getElementById('input-name');
+    const inputRoom = document.getElementById('input-room');
+    const inputId = document.getElementById('input-id');
+    const loginError = document.getElementById('login-error');
+    const profileBar = document.getElementById('profile-bar');
+
+    function formatRoom(val) {
+      if (typeof globalFormatRoom === 'function') return globalFormatRoom(val);
+      const nums = val.trim().match(/\d+/g);
+      return (nums && nums.length >= 2) ? `ม.${nums[0]}/${nums[1]}` : val.trim();
+    }
+
+    inputRoom.addEventListener('blur', () => { inputRoom.value = formatRoom(inputRoom.value); });
+
+    function showProfile(s) {
+      document.getElementById('bar-name').textContent = s.name;
+      document.getElementById('bar-room').textContent = s.room;
+      document.getElementById('bar-id').textContent = s.id;
+      document.getElementById('avatar-initial').textContent = s.name.charAt(0).toUpperCase() || 'S';
+      profileBar.style.display = 'block';
+    }
+
+    function loadStudent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.id) {
+          currentStudent = saved;
+          showProfile(saved);
+          loginModal.classList.remove('open');
+          return;
+        }
+      } catch (e) {}
+      loginModal.classList.add('open');
+    }
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inputName.value.trim();
+      const room = formatRoom(inputRoom.value);
+      const id = inputId.value.trim();
+      if (!name) { loginError.textContent = 'Please enter your full name.'; return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room.'; return; }
+      if (!/^\d{5}$/.test(id)) { loginError.textContent = 'Student ID must be exactly 5 digits.'; return; }
+      loginError.textContent = '';
+      inputRoom.value = room;
+      currentStudent = { name, room, id };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentStudent));
+      showProfile(currentStudent);
+      loginModal.classList.remove('open');
+    });
+
+    document.getElementById('btn-switch-account').addEventListener('click', () => {
+      Swal.fire({
+        title: 'Switch Account?',
+        text: 'Your current session will be cleared so another student can check in.',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Switch Account',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ff6b4a'
+      }).then((res) => {
+        if (res.isConfirmed) {
+          localStorage.removeItem(STORAGE_KEY);
+          currentStudent = null;
+          isSubmitting = false;
+          profileBar.style.display = 'none';
+          inputName.value = ''; inputRoom.value = ''; inputId.value = '';
+          loginError.textContent = '';
+          document.getElementById('score-modal').classList.remove('open');
+          loginModal.classList.add('open');
+        }
+      });
+    });
+
+    /* =========================================================
+       4. INTERACTIVE CLEAN DIALOGUE LOGIC
+    ========================================================= */
+    const dialogueContainer = document.getElementById('dialogue-container');
+    const selectedCounter = document.getElementById('selected-counter');
+    const feedbackNote = document.getElementById('feedback-note');
+
+    let selectedIds = new Set();
+    let hintedIds = new Set(); // Retained on Restart
+    let isLocked = false;
+
+    function renderDialogue() {
+      dialogueContainer.innerHTML = '';
+      TURNS.forEach((turn) => {
+        const p = document.createElement('p');
+        p.className = 'turn-p';
+        const spkCls = turn.speaker === 'Bill' ? 'spk-bill' : 'spk-lucy';
+        p.innerHTML = `<span class="spk ${spkCls}">${turn.speaker}:</span>`;
+
+        turn.sentences.forEach((s, idx) => {
+          const span = document.createElement('span');
+          span.className = 'sent';
+          span.dataset.sid = s.id;
+          span.textContent = s.text;
+          span.addEventListener('click', () => toggleSentence(s.id));
+          p.appendChild(span);
+          if (idx < turn.sentences.length - 1) p.appendChild(document.createTextNode(' '));
+        });
+        dialogueContainer.appendChild(p);
+      });
+      updateCounter();
+    }
+
+    function toggleSentence(sid) {
+      if (isLocked) return;
+      const el = dialogueContainer.querySelector(`.sent[data-sid="${sid}"]`);
+      if (selectedIds.has(sid)) {
+        selectedIds.delete(sid);
+        el.classList.remove('selected');
+      } else {
+        if (selectedIds.size >= TARGET_COUNT) {
+          feedbackNote.style.color = '#b45309';
+          feedbackNote.textContent = 'You already selected 4 sentences. Tap a yellow one to unselect it first.';
+          return;
+        }
+        selectedIds.add(sid);
+        el.classList.add('selected');
+      }
+      feedbackNote.style.color = '#475569';
+      feedbackNote.textContent = 'Tap sentences in the dialogue to highlight them.';
+      updateCounter();
+    }
+
+    function updateCounter() {
+      selectedCounter.textContent = `Selected: ${selectedIds.size} / ${TARGET_COUNT}`;
+    }
+
+    // Hint Button (-1 pt per unique revealed sentence)
+    document.getElementById('btn-hint').addEventListener('click', () => {
+      if (isLocked) return;
+      const nextTarget = TARGET_IDS.find(id => !selectedIds.has(id));
+      if (!nextTarget) {
+        feedbackNote.style.color = '#15803d';
+        feedbackNote.textContent = 'All 4 correct sentences are already selected! Press Check Answers.';
+        return;
+      }
+      // If user already picked 4 wrong ones, remove one wrong selection first
+      if (selectedIds.size >= TARGET_COUNT) {
+        const wrongPick = [...selectedIds].find(id => !TARGET_IDS.includes(id));
+        if (wrongPick) {
+          selectedIds.delete(wrongPick);
+          dialogueContainer.querySelector(`.sent[data-sid="${wrongPick}"]`)?.classList.remove('selected');
+        }
+      }
+      hintedIds.add(nextTarget);
+      selectedIds.add(nextTarget);
+      dialogueContainer.querySelector(`.sent[data-sid="${nextTarget}"]`)?.classList.add('selected');
+      feedbackNote.style.color = '#b45309';
+      feedbackNote.textContent = `💡 Highlighted 1 future arrangement sentence (Hint penalty: -${hintedIds.size} pt)`;
+      updateCounter();
+    });
+
+    // Restart Button (clears selections, retains accumulated hint penalty)
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      isLocked = false;
+      selectedIds.clear();
+      dialogueContainer.querySelectorAll('.sent').forEach(el => {
+        el.classList.remove('selected', 'correct', 'wrong', 'missed');
+      });
+      feedbackNote.style.color = '#475569';
+      feedbackNote.textContent = 'Selections cleared! Find the 4 future arrangement sentences.';
+      updateCounter();
+    });
+
+    // Check Answers
+    document.getElementById('btn-check').addEventListener('click', async () => {
+      if (selectedIds.size === 0) {
+        feedbackNote.style.color = '#be123c';
+        feedbackNote.textContent = 'Please select at least 1 sentence before checking.';
+        return;
+      }
+
+      isLocked = true;
+      let correctCount = 0;
+
+      dialogueContainer.querySelectorAll('.sent').forEach(el => {
+        const sid = el.dataset.sid;
+        const isTarget = TARGET_IDS.includes(sid);
+        const isPicked = selectedIds.has(sid);
+        el.classList.remove('selected');
+
+        if (isPicked && isTarget) {
+          el.classList.add('correct');
+          correctCount++;
+        } else if (isPicked && !isTarget) {
+          el.classList.add('wrong');
+        } else if (!isPicked && isTarget) {
+          el.classList.add('missed');
+        }
+      });
+
+      if (correctCount === TARGET_COUNT) {
+        playTone('correct');
+      } else {
+        playTone('wrong');
+      }
+
+      const maxScore = TARGET_COUNT * 2; // 8
+      const rawScore = correctCount * 2;
+      const penalty = hintedIds.size;
+      const netScore = Math.max(0, rawScore - penalty);
+
+      document.getElementById('final-score-text').textContent = `${netScore} / ${maxScore}`;
+      document.getElementById('bd-correct').textContent = `${correctCount} / ${TARGET_COUNT} (${rawScore} pts)`;
+      document.getElementById('bd-penalty').textContent = penalty > 0 ? `-${penalty} pts` : '0 pts';
+      document.getElementById('bd-net').textContent = `${netScore} / ${maxScore} pts`;
+
+      const scoreModal = document.getElementById('score-modal');
+      const saveStatus = document.getElementById('save-status');
+      const playAgainBtn = document.getElementById('btn-play-again');
+
+      playAgainBtn.disabled = true;
+      saveStatus.style.color = '#0284c7';
+      saveStatus.textContent = 'Saving score to Google Sheets...';
+      scoreModal.classList.add('open');
+
+      await submitScoreToSheets(netScore, maxScore, saveStatus, playAgainBtn);
+    });
+
+    async function submitScoreToSheets(score, maxScore, statusEl, playAgainBtn) {
+      if (isSubmitting) return;
+      isSubmitting = true;
+
+      const payload = {
+        name: currentStudent?.name || 'Guest',
+        room: currentStudent?.room || '-',
+        studentId: currentStudent?.id || '00000',
+        lesson: LESSON_NAME,
+        score: score,
+        maxScore: maxScore
+      };
+
+      try {
+        const ok = await globalSendScore(payload);
+        statusEl.style.color = ok ? '#15803d' : '#be123c';
+        statusEl.textContent = ok
+          ? '✅ Score saved successfully!'
+          : '⚠️ Could not reach Google Sheets. Please check connection.';
+      } catch (err) {
+        statusEl.style.color = '#be123c';
+        statusEl.textContent = '⚠️ Could not reach Google Sheets. Please check connection.';
+      } finally {
+        isSubmitting = false;
+        playAgainBtn.disabled = false;
+      }
+    }
+
+    document.getElementById('btn-play-again').addEventListener('click', () => {
+      document.getElementById('score-modal').classList.remove('open');
+      isLocked = false;
+      selectedIds.clear();
+      hintedIds.clear();
+      dialogueContainer.querySelectorAll('.sent').forEach(el => {
+        el.classList.remove('selected', 'correct', 'wrong', 'missed');
+      });
+      feedbackNote.style.color = '#475569';
+      feedbackNote.textContent = 'Tap sentences in the dialogue to highlight them.';
+      updateCounter();
+    });
+
+    /* =========================================================
+       5. INIT
+    ========================================================= */
+    loadStudent();
+    renderDialogue();
+  </script>
+</body>
+</html>
