@@ -890,6 +890,7 @@
        4. CINEMA STORY ENGINE (INTRO -> DIALOGUE -> LATER/BEAR -> CHASE -> OUTRO)
     ========================================================= */
     const voiceAudio = new Audio('camping_cartoon.mp3');
+    voiceAudio.playbackRate = 0.88;
     const introBgm = new Audio('intro_bgm.mp3');
     const bearRoar = new Audio('bear_roar.mp3');
     const chaseBgm = new Audio('chase_bgm.mp3');
@@ -1118,10 +1119,10 @@
           phaseBadge.textContent = 'Later...';
           introBgm.volume = Math.max(0, introBgm.volume - dt * 0.6);
           if (introBgm.volume <= 0.01) introBgm.pause();
-        } else if (vt >= 7.80) {
+        } else if (vt >= 7.95) {
           setScene(3, false);
           phaseBadge.textContent = 'Scene 3 / 6';
-        } else if (vt >= 6.75) {
+        } else if (vt >= 6.35) {
           setScene(2, false);
           phaseBadge.textContent = 'Scene 2 / 6';
         } else {
