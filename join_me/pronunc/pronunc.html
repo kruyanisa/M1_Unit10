@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.1 Unit 10e: Join me! — Pronunciation /ŋ/ & Phrases</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+  <style>
+    :root {
+      --studio-deep: #312e81;
+      --studio-mid: #4f46e5;
+      --studio-sky: #0284c7;
+      --accent-coral: #ff6b4a;
+      --accent-coral-dark: #d9482a;
+      --accent-amber: #f59e0b;
+      --accent-mint: #10b981;
+      --bg-soft: #f5f3ff;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      background: linear-gradient(180deg, #e0e7ff 0%, #f5f3ff 30%, #fffbf2 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 44px;
+    }
+
+    h1, h2, h3, .font-display { font-family: 'Fredoka', 'Prompt', sans-serif; }
+
+    /* ===== Profile Bar ===== */
+    #profile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #c7d2fe;
+      padding: 10px 16px;
+    }
+    .profile-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .student-badge { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; }
+    .student-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--studio-mid), var(--studio-sky));
+      color: #fff; display: grid; place-items: center; font-family: 'Fredoka', sans-serif;
+    }
+    .meta-pill {
+      background: #e0e7ff; color: var(--studio-deep);
+      padding: 3px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-weight: 600; border: none; border-radius: 14px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      user-select: none;
+    }
+    .btn:active:not(:disabled) { transform: translateY(3px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.4); }
+
+    .btn-coral { background: var(--accent-coral); color: #fff; padding: 12px 22px; font-size: 1rem; box-shadow: 0 4px 0 var(--accent-coral-dark); }
+    .btn-coral:active:not(:disabled) { box-shadow: 0 1px 0 var(--accent-coral-dark); }
+    .btn-indigo { background: var(--studio-mid); color: #fff; padding: 11px 20px; font-size: 0.95rem; box-shadow: 0 4px 0 var(--studio-deep); }
+    .btn-indigo:active:not(:disabled) { box-shadow: 0 1px 0 var(--studio-deep); }
+    .btn-outline { background: #fff; color: var(--studio-mid); border: 2px solid #c7d2fe; padding: 9px 14px; font-size: 0.88rem; box-shadow: 0 3px 0 #c7d2fe; }
+    .btn-switch { background: #fff1f2; color: #e11d48; border: 1.5px solid #fecdd3; padding: 6px 12px; font-size: 0.8rem; border-radius: 10px; box-shadow: 0 2px 0 #fda4af; }
+
+    .btn-mic-recording {
+      background: #e11d48 !important;
+      box-shadow: 0 4px 0 #9f1239, 0 0 0 0 rgba(225, 29, 72, 0.5) !important;
+      animation: micPulse 1.3s infinite;
+    }
+    @keyframes micPulse {
+      0% { box-shadow: 0 4px 0 #9f1239, 0 0 0 0 rgba(225, 29, 72, 0.55); }
+      70% { box-shadow: 0 4px 0 #9f1239, 0 0 0 14px rgba(225, 29, 72, 0); }
+      100% { box-shadow: 0 4px 0 #9f1239, 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+
+    /* ===== Container & Hero ===== */
+    .container { max-width: 880px; margin: 0 auto; padding: 16px 14px 0; }
+
+    .hero {
+      position: relative; border-radius: 24px; overflow: hidden;
+      background: linear-gradient(125deg, #312e81 0%, #4f46e5 52%, #0284c7 100%);
+      color: #fff; padding: 20px 22px; margin-bottom: 16px;
+      box-shadow: 0 12px 26px -6px rgba(49, 46, 129, 0.3);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: url('join_me.jpg') center/cover no-repeat; opacity: 0.18; pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .unit-tag {
+      display: inline-block; background: rgba(255,255,255,0.2); backdrop-filter: blur(6px);
+      padding: 3px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 6px;
+    }
+    .hero h1 { font-size: clamp(1.4rem, 3.5vw, 2rem); margin-bottom: 4px; }
+    .hero p { font-size: 0.9rem; opacity: 0.94; }
+
+    /* ===== Mode Tabs ===== */
+    .mode-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;
+    }
+    .tab-btn {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 1rem; font-weight: 600; padding: 12px 14px;
+      border-radius: 16px; border: 2px solid #c7d2fe; background: #fff; color: var(--studio-deep);
+      cursor: pointer; transition: all 0.16s ease;
+      box-shadow: 0 3px 0 #c7d2fe;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--studio-mid), var(--studio-sky));
+      color: #fff; border-color: transparent; box-shadow: 0 4px 0 var(--studio-deep);
+    }
+
+    /* ===== Phonetic Tip Banner ===== */
+    .tip-banner {
+      background: #fff; border: 2px solid #fde68a; border-left: 6px solid var(--accent-amber);
+      border-radius: 16px; padding: 12px 16px; margin-bottom: 16px;
+      font-size: 0.9rem; color: var(--ink); line-height: 1.55;
+    }
+    .tip-banner strong { color: #b45309; }
+
+    /* ===== Mode 1: Soundboard Grid ===== */
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem; color: var(--studio-deep);
+      margin: 14px 0 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .sound-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .phrase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .sound-card {
+      background: #fff; border: 2px solid #e0e7ff; border-radius: 18px;
+      padding: 14px 16px; cursor: pointer; position: relative;
+      display: flex; flex-direction: column; gap: 5px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 10px rgba(49, 46, 129, 0.06);
+    }
+    .sound-card:hover { transform: translateY(-2px); border-color: var(--studio-mid); }
+    .sound-card.playing {
+      border-color: var(--accent-coral);
+      background: #fff7ed;
+      box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.2);
+    }
+    .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sc-word { font-family: 'Fredoka', sans-serif; font-size: 1.24rem; color: var(--ink); line-height: 1.25; }
+    .ng-hl { color: var(--accent-coral); text-decoration: underline wavy #fca5a5 2px; text-underline-offset: 3px; }
+    .sc-ipa { font-size: 0.8rem; color: var(--studio-mid); font-weight: 600; }
+    .sc-th { font-size: 0.84rem; color: var(--ink-soft); }
+
+    /* Acoustic Wave Indicator */
+    .wave-icon {
+      display: inline-flex; align-items: flex-end; gap: 2.5px; height: 18px; flex-shrink: 0;
+    }
+    .wave-icon span {
+      width: 3.5px; background: var(--studio-mid); border-radius: 3px; height: 6px;
+      transition: height 0.15s ease;
+    }
+    .wave-icon span:nth-child(2) { height: 12px; }
+    .wave-icon span:nth-child(3) { height: 8px; }
+    .sound-card.playing .wave-icon span {
+      background: var(--accent-coral);
+      animation: waveBounce 0.55s infinite ease-in-out;
+    }
+    .sound-card.playing .wave-icon span:nth-child(2) { animation-delay: 0.12s; }
+    .sound-card.playing .wave-icon span:nth-child(3) { animation-delay: 0.24s; }
+    @keyframes waveBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+
+    /* ===== Mode 2: Speaking Quiz Stage ===== */
+    .quiz-stage {
+      background: #fff; border: 2px solid #e0e7ff; border-radius: 22px;
+      padding: 20px; box-shadow: 0 10px 24px -6px rgba(49, 46, 129, 0.1);
+    }
+    .top-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+    }
+    .progress-track {
+      width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px;
+      overflow: hidden; margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--studio-mid), var(--accent-coral));
+      transition: width 0.3s ease;
+    }
+
+    .prompt-card {
+      background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+      border: 2px solid #c7d2fe; border-radius: 20px;
+      padding: 24px 18px; text-align: center; margin-bottom: 14px;
+    }
+    .prompt-cat {
+      display: inline-block; background: #fff; color: var(--studio-mid);
+      font-size: 0.76rem; font-weight: 700; padding: 3px 12px;
+      border-radius: 999px; margin-bottom: 10px; border: 1.5px solid #c7d2fe;
+    }
+    .prompt-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.8rem, 6vw, 2.7rem);
+      color: var(--ink); line-height: 1.25; margin-bottom: 6px;
+    }
+    .prompt-ipa {
+      font-size: 1rem; color: var(--studio-mid); font-weight: 600;
+    }
+
+    .hint-box {
+      display: none; background: #fef9c3; border-left: 4px solid #f59e0b;
+      padding: 10px 14px; border-radius: 10px; font-size: 0.9rem;
+      color: #854d0e; margin-bottom: 14px; text-align: center;
+    }
+
+    .heard-box {
+      background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 14px;
+      padding: 11px 14px; margin-bottom: 14px; min-height: 54px; text-align: center;
+    }
+    .heard-label {
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      color: #64748b; margin-bottom: 2px;
+    }
+    .heard-text { color: var(--ink); font-weight: 600; font-size: 1rem; }
+
+    .mic-controls {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 10px;
+    }
+    .feedback-msg {
+      text-align: center; font-weight: 600; font-size: 0.96rem; min-height: 24px; margin-bottom: 10px;
+    }
+    .footer-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1.5px solid #f1f5f9;
+    }
+    .footer-left { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* ===== Modals ===== */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; width: 100%; max-width: 420px; border-radius: 24px;
+      padding: 24px 20px; border: 3px solid #c7d2fe;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-tag {
+      display: inline-block; background: #e0e7ff; color: var(--studio-deep);
+      font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .modal-card h2 { font-size: 1.5rem; margin-bottom: 4px; }
+    .modal-sub { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 16px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input {
+      width: 100%; padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 12px;
+      font-family: 'Prompt', sans-serif; font-size: 0.94rem; outline: none;
+    }
+    .form-group input:focus { border-color: var(--studio-mid); }
+    .form-error { color: #e11d48; font-size: 0.82rem; font-weight: 600; min-height: 18px; margin-bottom: 8px; }
+
+    .score-big { font-family: 'Fredoka', sans-serif; font-size: 2.5rem; color: var(--accent-coral); text-align: center; margin: 6px 0; }
+    .score-breakdown {
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px;
+      padding: 12px; font-size: 0.88rem; margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .score-row { display: flex; justify-content: space-between; }
+    .save-status { text-align: center; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; min-height: 20px; }
+
+    @media (max-width: 520px) {
+      .sound-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .sound-card { padding: 12px; }
+      .sc-word { font-size: 1.1rem; }
+      .quiz-stage { padding: 14px; }
+      .mic-controls .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Student Profile Bar -->
+  <div id="profile-bar">
+    <div class="profile-inner">
+      <div class="student-badge">
+        <div class="student-avatar" id="avatar-initial">S</div>
+        <span id="bar-name">Student</span>
+        <span class="meta-pill" id="bar-room">ม.1/1</span>
+        <span class="meta-pill" id="bar-id">00000</span>
+      </div>
+      <button class="btn btn-switch" id="btn-switch-account">Switch Account</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-content">
+        <span class="unit-tag">🎧 M.1 UNIT 10e • PRONUNCIATION &amp; VOCAB</span>
+        <h1>Pronunciation /ŋ/ &amp; Useful Phrases</h1>
+        <p>Listen to the <strong>-ing (/ŋ/)</strong> sound and key phrases, then pass all <strong>11 items</strong> in the Speaking Quiz (22 pts).</p>
+      </div>
+    </header>
+
+    <!-- Mode Switcher -->
+    <div class="mode-tabs">
+      <button class="tab-btn active" id="tab-explore">🎧 Explore &amp; Listen</button>
+      <button class="tab-btn" id="tab-quiz">🎤 Start Quiz (22 pts)</button>
+    </div>
+
+    <!-- MODE 1: EXPLORE & LISTEN -->
+    <div id="view-explore">
+      <div class="tip-banner">
+        💡 <strong>เทคนิคออกเสียง /ŋ/ (-ing):</strong> ออกเสียงคล้าย <strong>"ง"</strong> ขึ้นจมูกเบาๆ ที่โคนลิ้น (เช่น <em>sitt-ing</em> = ซิท-ทิ่ง) ไม่ต้องเน้นเสียง "กึ" ตอนท้ายคำนะครับ!
+      </div>
+
+      <h2 class="section-title">🎵 Pronunciation /ŋ/ (8 Words)</h2>
+      <div class="sound-grid" id="grid-ng"></div>
+
+      <h2 class="section-title">💬 Useful Verb &amp; Phrases (3 Items)</h2>
+      <div class="phrase-grid" id="grid-phrases"></div>
+
+      <div style="text-align:center; margin-top: 8px;">
+        <button class="btn btn-coral" id="btn-go-quiz">Ready? Start Speaking Quiz →</button>
+      </div>
+    </div>
+
+    <!-- MODE 2: SPEAKING QUIZ -->
+    <div id="view-quiz" style="display:none;">
+      <section class="quiz-stage">
+        <div class="top-meta">
+          <span class="meta-pill" id="progress-label">Item 1 / 11</span>
+          <span class="meta-pill" style="background:#ffedd5;color:#c2410c;">2 pts each • Max 22 pts</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="prompt-card">
+          <span class="prompt-cat" id="prompt-cat">Pronunciation /ŋ/</span>
+          <div class="prompt-word" id="prompt-word">sitting</div>
+          <div class="prompt-ipa" id="prompt-ipa">/ˈsɪt.ɪŋ/</div>
+        </div>
+
+        <div class="hint-box" id="hint-box"></div>
+
+        <div class="heard-box">
+          <div class="heard-label" id="heard-label">Microphone Ready</div>
+          <div class="heard-text" id="heard-text">Listen first, then tap "Speak Now"...</div>
+        </div>
+
+        <div class="mic-controls">
+          <button class="btn btn-indigo" id="btn-listen">🔊 Listen</button>
+          <button class="btn btn-coral" id="btn-mic">🎤 Speak Now</button>
+        </div>
+
+        <div class="feedback-msg" id="feedback-msg"></div>
+
+        <div class="footer-bar">
+          <div class="footer-left">
+            <button class="btn btn-outline" id="btn-hint">💡 Hint (-1 pt)</button>
+            <button class="btn btn-outline" id="btn-restart">🔄 Restart</button>
+          </div>
+          <button class="btn btn-indigo" id="btn-next" style="display:none;">Next Question →</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- English-Only Login Modal -->
+  <div class="modal-backdrop" id="login-modal">
+    <div class="modal-card">
+      <span class="modal-tag">M.1 UNIT 10E • PRONUNCIATION</span>
+      <h2>Student Check-In</h2>
+      <p class="modal-sub">Enter your details to practice pronunciation and save your score.</p>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="input-name">Full Name</label>
+          <input type="text" id="input-name" placeholder="e.g. Somchai Jaidee" required />
+        </div>
+        <div class="form-group">
+          <label for="input-room">Class / Room</label>
+          <input type="text" id="input-room" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="input-id">Student ID (5 digits)</label>
+          <input type="text" id="input-id" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div class="form-error" id="login-error"></div>
+        <button type="submit" class="btn btn-coral" style="width:100%;">Start Lesson →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Summary Modal -->
+  <div class="modal-backdrop" id="score-modal">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag">PRONUNCIATION COMPLETED</span>
+      <h2>Awesome Job! 🎧</h2>
+      <div class="score-big" id="final-score-text">0 / 22</div>
+      <div class="score-breakdown">
+        <div class="score-row"><span>Passed Items</span><strong id="bd-correct">0 / 11 (0 pts)</strong></div>
+        <div class="score-row"><span>Hint Penalty</span><strong id="bd-penalty" style="color:#e11d48;">0 pts</strong></div>
+        <div class="score-row"><span>Final Net Score</span><strong id="bd-net" style="color:#4f46e5;">0 / 22 pts</strong></div>
+      </div>
+      <div class="save-status" id="save-status">Saving score to Google Sheets...</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" id="btn-review" style="flex:1;">Review Words</button>
+        <button class="btn btn-coral" id="btn-play-again" style="flex:1;" disabled>Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. LESSON DATA (8 /ŋ/ Words + 3 Vocab/Phrases = 11 Items)
+    ========================================================= */
+    const LESSON_NAME = 'ม.1 Unit 10 Join me Pronunciation';
+    const STORAGE_KEY = 'kruyanisa_m1_u10e_student';
+
+    const ITEMS = [
+      { type: 'ng', text: 'sitting', ipa: '/ˈsɪt.ɪŋ/', audio: 'sitting.mp3', th: 'กำลังนั่ง', read: 'ซิท-ทิ่ง' },
+      { type: 'ng', text: 'reading', ipa: '/ˈriː.dɪŋ/', audio: 'reading.mp3', th: 'กำลังอ่าน', read: 'รีด-ดิ้ง' },
+      { type: 'ng', text: 'coming', ipa: '/ˈkʌm.ɪŋ/', audio: 'coming.mp3', th: 'กำลังมา', read: 'คัม-มิ่ง' },
+      { type: 'ng', text: 'playing', ipa: '/ˈpleɪ.ɪŋ/', audio: 'playing.mp3', th: 'กำลังเล่น', read: 'เพลย์-อิ่ง' },
+      { type: 'ng', text: 'sleeping', ipa: '/ˈsliː.pɪŋ/', audio: 'sleeping.mp3', th: 'กำลังนอนหลับ', read: 'สลีพ-พิ่ง' },
+      { type: 'ng', text: 'eating', ipa: '/ˈiː.tɪŋ/', audio: 'eating.mp3', th: 'กำลังกิน', read: 'อีท-ทิ่ง' },
+      { type: 'ng', text: 'swimming', ipa: '/ˈswɪm.ɪŋ/', audio: 'swimming.mp3', th: 'กำลังว่ายน้ำ', read: 'สวิม-มิ่ง' },
+      { type: 'ng', text: 'going', ipa: '/ˈɡəʊ.ɪŋ/', audio: 'going.mp3', th: 'กำลังไป', read: 'โก-อิ่ง' },
+      { type: 'phrase', text: 'join', ipa: '/dʒɔɪn/ (v)', audio: 'join.mp3', th: 'เข้าร่วม / ไปด้วยกัน', read: 'จอยน์' },
+      { type: 'phrase', text: "I'm sorry, but I can't.", ipa: 'Phrase (Refusing)', audio: 'im_sorry.mp3', th: 'ขอโทษนะ แต่ฉันไปไม่ได้', read: 'ไอม์ ซอร์รี่ บัท ไอ ค้านท์' },
+      { type: 'phrase', text: 'Sure. Why not?', ipa: 'Phrase (Accepting)', audio: 'sure_why_not.mp3', th: 'แน่นอน ทำไมจะไม่ได้ล่ะ', read: 'ชัวร์ วาย น็อท?' }
+    ];
+
+    /* =========================================================
+       2. AUDIO PLAYER (MP3 WITH TTS FALLBACK) & WEB AUDIO SFX
+    ========================================================= */
+    let activeAudio = null;
+    let activeCardEl = null;
+
+    function stopAudio() {
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
+      if (activeCardEl) {
+        activeCardEl.classList.remove('playing');
+        activeCardEl = null;
+      }
+      window.speechSynthesis?.cancel();
+    }
+
+    function playItemAudio(item, cardEl = null) {
+      stopAudio();
+      if (cardEl) {
+        activeCardEl = cardEl;
+        cardEl.classList.add('playing');
+      }
+
+      const audio = new Audio(item.audio);
+      activeAudio = audio;
+
+      const clearState = () => {
+        if (cardEl) cardEl.classList.remove('playing');
+        if (activeAudio === audio) activeAudio = null;
+      };
+
+      audio.onended = clearState;
+      audio.onerror = () => {
+        // Fallback to Web Speech TTS if .mp3 is missing
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(item.text);
+          u.lang = 'en-US'; u.rate = 0.92;
+          u.onend = clearState;
+          window.speechSynthesis.speak(u);
+        } else {
+          clearState();
+        }
+      };
+      audio.play().catch(() => audio.onerror());
+    }
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+    function playTone(type) {
+      try {
+        if (!actx) actx = new AudioCtx();
+        const osc = actx.createOscillator(), gain = actx.createGain();
+        osc.connect(gain); gain.connect(actx.destination);
+        const now = actx.currentTime;
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now); osc.stop(now + 0.36);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.2);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now); osc.stop(now + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       3. AUTH & ACCOUNT SWITCHING
+    ========================================================= */
+    let currentStudent = null;
+    let isSubmitting = false;
+
+    const loginModal = document.getElementById('login-modal');
+    const inputName = document.getElementById('input-name');
+    const inputRoom = document.getElementById('input-room');
+    const inputId = document.getElementById('input-id');
+    const loginError = document.getElementById('login-error');
+    const profileBar = document.getElementById('profile-bar');
+
+    function formatRoom(val) {
+      if (typeof globalFormatRoom === 'function') return globalFormatRoom(val);
+      const nums = val.trim().match(/\d+/g);
+      return (nums && nums.length >= 2) ? `ม.${nums[0]}/${nums[1]}` : val.trim();
+    }
+
+    inputRoom.addEventListener('blur', () => { inputRoom.value = formatRoom(inputRoom.value); });
+
+    function showProfile(s) {
+      document.getElementById('bar-name').textContent = s.name;
+      document.getElementById('bar-room').textContent = s.room;
+      document.getElementById('bar-id').textContent = s.id;
+      document.getElementById('avatar-initial').textContent = s.name.charAt(0).toUpperCase() || 'S';
+      profileBar.style.display = 'block';
+    }
+
+    function loadStudent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.id) {
+          currentStudent = saved;
+          showProfile(saved);
+          loginModal.classList.remove('open');
+          return;
+        }
+      } catch (e) {}
+      loginModal.classList.add('open');
+    }
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inputName.value.trim();
+      const room = formatRoom(inputRoom.value);
+      const id = inputId.value.trim();
+      if (!name) { loginError.textContent = 'Please enter your full name.'; return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room.'; return; }
+      if (!/^\d{5}$/.test(id)) { loginError.textContent = 'Student ID must be exactly 5 digits.'; return; }
+      loginError.textContent = '';
+      inputRoom.value = room;
+      currentStudent = { name, room, id };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentStudent));
+      showProfile(currentStudent);
+      loginModal.classList.remove('open');
+    });
+
+    document.getElementById('btn-switch-account').addEventListener('click', () => {
+      Swal.fire({
+        title: 'Switch Account?',
+        text: 'Your current session will be cleared so another student can check in.',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Switch Account',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ff6b4a'
+      }).then((res) => {
+        if (res.isConfirmed) {
+          stopAudio();
+          stopRecognition();
+          localStorage.removeItem(STORAGE_KEY);
+          currentStudent = null;
+          isSubmitting = false;
+          profileBar.style.display = 'none';
+          inputName.value = ''; inputRoom.value = ''; inputId.value = '';
+          loginError.textContent = '';
+          document.getElementById('score-modal').classList.remove('open');
+          loginModal.classList.add('open');
+        }
+      });
+    });
+
+    /* =========================================================
+       4. MODE 1: EXPLORE SOUNDBOARD
+    ========================================================= */
+    function highlightIng(item) {
+      if (item.type === 'ng' && item.text.endsWith('ing')) {
+        return item.text.slice(0, -3) + '<span class="ng-hl">ing</span>';
+      }
+      return item.text;
+    }
+
+    function renderExplore() {
+      const gridNg = document.getElementById('grid-ng');
+      const gridPhrases = document.getElementById('grid-phrases');
+      gridNg.innerHTML = '';
+      gridPhrases.innerHTML = '';
+
+      ITEMS.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'sound-card';
+        card.innerHTML = `
+          <div class="sc-top">
+            <div class="sc-word">${highlightIng(item)}</div>
+            <div class="wave-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+          <div class="sc-ipa">${item.ipa}</div>
+          <div class="sc-th">${item.th}</div>
+        `;
+        card.addEventListener('click', () => playItemAudio(item, card));
+        (item.type === 'ng' ? gridNg : gridPhrases).appendChild(card);
+      });
+    }
+
+    /* =========================================================
+       5. MODE SWITCHING
+    ========================================================= */
+    const tabExplore = document.getElementById('tab-explore');
+    const tabQuiz = document.getElementById('tab-quiz');
+    const viewExplore = document.getElementById('view-explore');
+    const viewQuiz = document.getElementById('view-quiz');
+
+    function setMode(mode) {
+      stopAudio();
+      stopRecognition();
+      const isQuiz = mode === 'quiz';
+      tabExplore.classList.toggle('active', !isQuiz);
+      tabQuiz.classList.toggle('active', isQuiz);
+      viewExplore.style.display = isQuiz ? 'none' : 'block';
+      viewQuiz.style.display = isQuiz ? 'block' : 'none';
+      if (isQuiz) renderQuizItem();
+    }
+
+    tabExplore.addEventListener('click', () => setMode('explore'));
+    tabQuiz.addEventListener('click', () => setMode('quiz'));
+    document.getElementById('btn-go-quiz').addEventListener('click', () => setMode('quiz'));
+
+    /* =========================================================
+       6. MODE 2: SPEAKING QUIZ ENGINE (11 ITEMS x 2 PTS = 22 PTS)
+    ========================================================= */
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isListening = false;
+    let latestTranscript = '';
+    let silenceTimer = null;
+
+    let qIdx = 0;
+    let passedCount = 0;
+    let hintedSet = new Set(); // Retained on Restart
+
+    const btnMic = document.getElementById('btn-mic');
+    const btnListen = document.getElementById('btn-listen');
+    const btnHint = document.getElementById('btn-hint');
+    const btnNext = document.getElementById('btn-next');
+    const heardLabel = document.getElementById('heard-label');
+    const heardText = document.getElementById('heard-text');
+    const feedbackMsg = document.getElementById('feedback-msg');
+    const hintBox = document.getElementById('hint-box');
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/i'm|im/g, 'i am')
+        .replace(/can't|cant|cannot/g, 'can not')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function calcAccuracy(spokenStr, targetStr) {
+      const target = normalizeText(targetStr).split(' ').filter(Boolean);
+      const spoken = normalizeText(spokenStr).split(' ').filter(Boolean);
+      if (!target.length || !spoken.length) return 0;
+
+      // For single words, check direct inclusion (handles slight prefix/suffix mic noise)
+      if (target.length === 1) {
+        const w = target[0];
+        if (spoken.includes(w)) return 1;
+        // Forgive slight -in / -ing recognition quirk for join or -ing words
+        if (spoken.some(s => s.startsWith(w.slice(0, Math.max(3, w.length - 1))))) return 0.85;
+        return 0;
+      }
+
+      const counts = {};
+      spoken.forEach(w => { counts[w] = (counts[w] || 0) + 1; });
+      let hits = 0;
+      target.forEach(w => {
+        if (counts[w] > 0) { hits++; counts[w]--; }
+      });
+      return hits / target.length;
+    }
+
+    function renderQuizItem() {
+      stopAudio();
+      stopRecognition();
+      const item = ITEMS[qIdx];
+
+      document.getElementById('progress-label').textContent = `Item ${qIdx + 1} / ${ITEMS.length}`;
+      document.getElementById('progress-fill').style.width = `${(qIdx / ITEMS.length) * 100}%`;
+      document.getElementById('prompt-cat').textContent = item.type === 'ng' ? '🎵 Pronunciation /ŋ/' : '💬 Useful Verb & Phrase';
+      document.getElementById('prompt-word').innerHTML = highlightIng(item);
+      document.getElementById('prompt-ipa').textContent = item.ipa;
+
+      hintBox.innerHTML = `🗣️ คำอ่าน: <strong>${item.read}</strong> • 🇹🇭 แปล: <strong>${item.th}</strong>`;
+      hintBox.style.display = hintedSet.has(qIdx) ? 'block' : 'none';
+
+      heardLabel.textContent = 'Microphone Ready';
+      heardText.textContent = 'Listen first, then tap "Speak Now"...';
+      feedbackMsg.textContent = '';
+      btnNext.style.display = 'none';
+      btnMic.disabled = false;
+      btnMic.textContent = '🎤 Speak Now';
+      btnMic.classList.remove('btn-mic-recording');
+    }
+
+    btnListen.addEventListener('click', () => {
+      stopRecognition();
+      playItemAudio(ITEMS[qIdx]);
+    });
+
+    btnHint.addEventListener('click', () => {
+      hintedSet.add(qIdx);
+      hintBox.style.display = 'block';
+    });
+
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      qIdx = 0;
+      passedCount = 0;
+      renderQuizItem();
+    });
+
+    function stopRecognition() {
+      clearTimeout(silenceTimer);
+      if (recognition && isListening) {
+        isListening = false;
+        try { recognition.stop(); } catch (e) {}
+      }
+      btnMic.classList.remove('btn-mic-recording');
+      btnMic.textContent = '🎤 Speak Now';
+    }
+
+    function startSpeaking() {
+      if (!SpeechRecognition) {
+        Swal.fire({
+          title: 'Microphone Not Supported',
+          text: 'Please open this lesson in Google Chrome or Edge to use the microphone.',
+          icon: 'warning',
+          confirmButtonColor: '#ff6b4a'
+        });
+        return;
+      }
+
+      if (isListening) {
+        clearTimeout(silenceTimer);
+        isListening = false;
+        try { recognition.stop(); } catch (e) {}
+        evaluateSpeech();
+        return;
+      }
+
+      stopAudio();
+      latestTranscript = '';
+      isListening = true;
+
+      btnMic.textContent = '⏹️ Stop & Check';
+      btnMic.classList.add('btn-mic-recording');
+      heardLabel.textContent = 'Listening... Speak clearly!';
+      heardText.textContent = '...';
+      feedbackMsg.textContent = '';
+
+      recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.continuous = false;
+      recognition.interimResults = true;
+
+      const item = ITEMS[qIdx];
+
+      recognition.onresult = (event) => {
+        let str = '';
+        for (let i = 0; i < event.results.length; i++) {
+          str += event.results[i][0].transcript + ' ';
+        }
+        latestTranscript = str.trim();
+        heardText.textContent = latestTranscript || '...';
+
+        const acc = calcAccuracy(latestTranscript, item.text);
+        const waitMs = acc >= 0.75 ? 650 : 1500;
+
+        clearTimeout(silenceTimer);
+        silenceTimer = setTimeout(() => {
+          if (isListening) {
+            isListening = false;
+            try { recognition.stop(); } catch (e) {}
+            evaluateSpeech();
+          }
+        }, waitMs);
+      };
+
+      recognition.onerror = (event) => {
+        heardLabel.textContent = event.error === 'no-speech' ? 'No voice detected' : 'Mic error: ' + event.error;
+        stopRecognition();
+      };
+
+      recognition.onend = () => {
+        if (isListening) {
+          isListening = false;
+          clearTimeout(silenceTimer);
+          btnMic.classList.remove('btn-mic-recording');
+          btnMic.textContent = '🎤 Speak Now';
+          if (latestTranscript) evaluateSpeech();
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch (e) {
+        stopRecognition();
+      }
+    }
+
+    function evaluateSpeech() {
+      btnMic.classList.remove('btn-mic-recording');
+      btnMic.textContent = '🎤 Speak Now';
+
+      if (!latestTranscript) {
+        heardLabel.textContent = 'Nothing heard — please try again';
+        return;
+      }
+
+      const item = ITEMS[qIdx];
+      const acc = calcAccuracy(latestTranscript, item.text);
+      const pct = Math.round(acc * 100);
+      heardLabel.textContent = `You said (${pct}% match):`;
+
+      if (acc >= 0.7) {
+        passedCount++;
+        btnMic.disabled = true;
+        feedbackMsg.style.color = '#15803d';
+        feedbackMsg.textContent = '✅ Clear pronunciation! (+2 pts)';
+        playTone('correct');
+        setTimeout(() => goNext(), 900);
+      } else {
+        feedbackMsg.style.color = '#be123c';
+        feedbackMsg.textContent = `❌ Not quite ("${latestTranscript}"). Tap Listen and try again, or skip.`;
+        playTone('wrong');
+        btnNext.style.display = 'inline-flex';
+      }
+    }
+
+    btnMic.addEventListener('click', startSpeaking);
+
+    function goNext() {
+      qIdx++;
+      if (qIdx < ITEMS.length) renderQuizItem();
+      else finishQuiz();
+    }
+    btnNext.addEventListener('click', goNext);
+
+    async function finishQuiz() {
+      document.getElementById('progress-fill').style.width = '100%';
+      const maxScore = ITEMS.length * 2; // 22
+      const rawScore = passedCount * 2;
+      const penalty = hintedSet.size;
+      const netScore = Math.max(0, rawScore - penalty);
+
+      document.getElementById('final-score-text').textContent = `${netScore} / ${maxScore}`;
+      document.getElementById('bd-correct').textContent = `${passedCount} / ${ITEMS.length} (${rawScore} pts)`;
+      document.getElementById('bd-penalty').textContent = penalty > 0 ? `-${penalty} pts` : '0 pts';
+      document.getElementById('bd-net').textContent = `${netScore} / ${maxScore} pts`;
+
+      const scoreModal = document.getElementById('score-modal');
+      const saveStatus = document.getElementById('save-status');
+      const playAgainBtn = document.getElementById('btn-play-again');
+
+      playAgainBtn.disabled = true;
+      saveStatus.style.color = '#4f46e5';
+      saveStatus.textContent = 'Saving score to Google Sheets...';
+      scoreModal.classList.add('open');
+
+      await submitScoreToSheets(netScore, maxScore, saveStatus, playAgainBtn);
+    }
+
+    async function submitScoreToSheets(score, maxScore, statusEl, playAgainBtn) {
+      if (isSubmitting) return;
+      isSubmitting = true;
+
+      const payload = {
+        name: currentStudent?.name || 'Guest',
+        room: currentStudent?.room || '-',
+        studentId: currentStudent?.id || '00000',
+        lesson: LESSON_NAME,
+        score: score,
+        maxScore: maxScore
+      };
+
+      try {
+        const ok = await globalSendScore(payload);
+        statusEl.style.color = ok ? '#15803d' : '#be123c';
+        statusEl.textContent = ok
+          ? '✅ Score saved successfully!'
+          : '⚠️ Could not reach Google Sheets. Please check connection.';
+      } catch (err) {
+        statusEl.style.color = '#be123c';
+        statusEl.textContent = '⚠️ Could not reach Google Sheets. Please check connection.';
+      } finally {
+        isSubmitting = false;
+        playAgainBtn.disabled = false;
+      }
+    }
+
+    document.getElementById('btn-review').addEventListener('click', () => {
+      document.getElementById('score-modal').classList.remove('open');
+      setMode('explore');
+    });
+
+    document.getElementById('btn-play-again').addEventListener('click', () => {
+      document.getElementById('score-modal').classList.remove('open');
+      qIdx = 0;
+      passedCount = 0;
+      hintedSet = new Set();
+      renderQuizItem();
+    });
+
+    /* =========================================================
+       7. INIT
+    ========================================================= */
+    loadStudent();
+    renderExplore();
+  </script>
+</body>
+</html>
