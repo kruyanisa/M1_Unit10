@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.1 Unit 10f: Save Animals &amp; Habitats</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --emerald-deep: #14532d;
+      --emerald-mid: #15803d;
+      --emerald-soft: #dcfce7;
+      --emerald-border: #bbf7d0;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --line: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 48px;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .font-display { font-family: 'Fredoka', 'Prompt', sans-serif; }
+
+    /* ===== Profile Bar ===== */
+    #profile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+    }
+    .profile-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .student-badge {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .student-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--emerald-mid), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+    }
+    .meta-pill {
+      background: var(--emerald-soft);
+      color: var(--emerald-deep);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+      user-select: none;
+    }
+    .btn:active:not(:disabled) { transform: translateY(2px); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; filter: grayscale(0.35); }
+
+    .btn-primary {
+      background: var(--emerald-mid);
+      color: #fff;
+      padding: 11px 20px;
+      font-size: 0.96rem;
+      box-shadow: 0 3px 0 var(--emerald-deep);
+    }
+    .btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 var(--emerald-deep); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      box-shadow: 0 3px 0 var(--accent-dark);
+    }
+    .btn-accent:active:not(:disabled) { box-shadow: 0 1px 0 var(--accent-dark); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid #cbd5e1;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      box-shadow: 0 2px 0 #e2e8f0;
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--emerald-mid); color: var(--emerald-deep); }
+
+    .btn-switch {
+      background: #fff1f2;
+      color: var(--rose);
+      border: 1.5px solid #fecdd3;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 0 #fda4af;
+    }
+
+    /* ===== Layout & Clean Hero ===== */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 14px 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 55%, #0f766e 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px -8px rgba(20, 83, 45, 0.28);
+    }
+    .unit-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    .hero h1 { font-size: clamp(1.35rem, 3.5vw, 1.85rem); margin-bottom: 4px; }
+    .hero p { font-size: 0.9rem; opacity: 0.92; }
+
+    /* ===== Clean Audio Card + Collapsible Dialogue ===== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .audio-track-wrap {
+      flex: 1;
+      min-width: 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .audio-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+    .audio-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .audio-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald-mid), var(--accent));
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    /* Collapsible Script (Default Closed) */
+    .script-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .script-panel.open { display: block; }
+    .script-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .script-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .script-text {
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .script-text p { margin-bottom: 6px; }
+    .script-th {
+      display: none;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      line-height: 1.7;
+    }
+    .script-panel.show-th .script-th { display: block; }
+
+    /* ===== Word Bank ===== */
+    .section-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    .word-chip {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      background: #fff;
+      color: var(--emerald-deep);
+      border: 2px solid var(--emerald-border);
+      border-radius: 12px;
+      padding: 7px 14px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--emerald-border);
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+    .word-chip:hover:not(.used):not(:disabled) {
+      border-color: var(--emerald-mid);
+      transform: translateY(-1px);
+    }
+    .word-chip.selected {
+      background: var(--emerald-mid);
+      color: #fff;
+      border-color: var(--emerald-deep);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.22);
+      transform: translateY(-1px);
+    }
+    .word-chip.used {
+      opacity: 0.34;
+      background: #e2e8f0;
+      color: #64748b;
+      border-color: #cbd5e1;
+      box-shadow: none;
+      pointer-events: none;
+    }
+
+    /* ===== Clean Reading Poster / Worksheet ===== */
+    .poster-box {
+      background: #ffffff;
+      border: 1.5px solid var(--emerald-border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+    .poster-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.18rem, 3.4vw, 1.45rem);
+      color: var(--emerald-deep);
+      text-align: center;
+      letter-spacing: 0.6px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--emerald-soft);
+    }
+    .poster-lead {
+      font-weight: 600;
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+      line-height: 2.1;
+    }
+    .poster-sub {
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+      line-height: 2.1;
+    }
+    .poster-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .poster-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.98rem;
+      line-height: 2.15;
+    }
+    .poster-list li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      top: 0;
+      color: var(--emerald-mid);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* Interactive Blank Slots */
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 96px;
+      height: 34px;
+      padding: 0 12px;
+      margin: 0 3px;
+      vertical-align: middle;
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #94a3b8;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .blank-slot.active-slot {
+      border-style: solid;
+      border-color: var(--accent);
+      background: #f0fdfa;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+    }
+    .blank-slot.filled {
+      border-style: solid;
+      border-color: var(--emerald-mid);
+      background: var(--emerald-soft);
+      color: var(--emerald-deep);
+    }
+    .blank-slot.is-correct {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      cursor: default;
+    }
+    .blank-slot.is-wrong {
+      border-style: solid;
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: #9f1239;
+      cursor: default;
+    }
+    .ans-correction {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--emerald-mid);
+      background: #ecfdf5;
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    /* Hint & Footer Controls */
+    .hint-box {
+      display: none;
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      color: #92400e;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .action-left { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* ===== Modals ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 410px;
+      border-radius: 22px;
+      padding: 24px 20px;
+      border: 2px solid var(--emerald-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+    .modal-tag {
+      display: inline-block;
+      background: var(--emerald-soft);
+      color: var(--emerald-deep);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .modal-card h2 { font-size: 1.45rem; margin-bottom: 4px; }
+    .modal-sub { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 16px; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .form-group input:focus { border-color: var(--emerald-mid); }
+    .form-error { color: var(--rose); font-size: 0.82rem; font-weight: 600; min-height: 18px; margin-bottom: 8px; }
+
+    .score-big {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.5rem;
+      color: var(--emerald-mid);
+      text-align: center;
+      margin: 6px 0;
+    }
+    .score-breakdown {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .score-row { display: flex; justify-content: space-between; }
+    .save-status { text-align: center; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; min-height: 20px; }
+
+    @media (max-width: 540px) {
+      .card, .poster-box { padding: 14px; }
+      .blank-slot { min-width: 82px; padding: 0 9px; font-size: 0.9rem; }
+      .action-bar .btn-primary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Student Profile Bar -->
+  <div id="profile-bar">
+    <div class="profile-inner">
+      <div class="student-badge">
+        <div class="student-avatar" id="avatar-initial">S</div>
+        <span id="bar-name">Student</span>
+        <span class="meta-pill" id="bar-room">ม.1/1</span>
+        <span class="meta-pill" id="bar-id">00000</span>
+      </div>
+      <button class="btn btn-switch" id="btn-switch-account">Switch Account</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <span class="unit-tag">🌿 M.1 UNIT 10f • CURRICULAR CUT</span>
+      <h1>Save Animals &amp; Habitats</h1>
+      <p>Listen to the audio and tap words from the Word Bank to complete the 9 blanks (18 pts).</p>
+    </header>
+
+    <!-- Audio Player & Collapsible Script (Default Closed, No Subtitles) -->
+    <section class="card">
+      <div class="audio-row">
+        <button class="btn btn-accent" id="btn-audio-play">▶️ Listen</button>
+        <div class="audio-track-wrap">
+          <div class="audio-meta">
+            <span>Audio Track</span>
+            <span id="audio-time">0:00 / 0:00</span>
+          </div>
+          <div class="audio-bar" id="audio-bar">
+            <div class="audio-fill" id="audio-fill"></div>
+          </div>
+        </div>
+        <button class="btn btn-outline" id="btn-toggle-script">📜 Show Script</button>
+      </div>
+
+      <!-- Default Hidden Script -->
+      <div class="script-panel" id="script-panel">
+        <div class="script-head">
+          <span class="script-label">Audio Script</span>
+          <button class="btn btn-outline" id="btn-script-th" style="padding:5px 11px;font-size:0.78rem;">Show Thai</button>
+        </div>
+        <div class="script-text">
+          <p><strong>Save Animals &amp; Habitats.</strong></p>
+          <p>Protect the environment and the animals that live there!</p>
+          <p>When you go camping in the mountains, make sure you:</p>
+          <p>• don't drop litter.</p>
+          <p>• take care not to spill any chemicals or cleaning products in rivers or lakes.</p>
+          <p>• build fires in safe areas and put fires out carefully when you are finished.</p>
+          <p>• don't cut down trees.</p>
+        </div>
+        <div class="script-th">
+          <strong>คำแปลภาษาไทย:</strong><br>
+          ปกป้องสิ่งแวดล้อมและสัตว์ที่อาศัยอยู่ที่นั่น!<br>
+          เมื่อคุณไปตั้งแคมป์บนภูเขา ตรวจสอบให้แน่ใจว่าคุณ:<br>
+          • ไม่ทิ้งขยะเรี่ยราด<br>
+          • ระมัดระวังไม่ให้สารเคมีหรือน้ำยาทำความสะอาดหกลงในแม่น้ำหรือทะเลสาบ<br>
+          • ก่อกองไฟในพื้นที่ปลอดภัย และดับไฟให้สนิทอย่างระมัดระวังเมื่อใช้เสร็จแล้ว<br>
+          • ไม่ตัดต้นไม้
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Tap-to-Place Activity -->
+    <section class="card">
+      <div class="section-top">
+        <span class="section-title">Word Bank — Tap a word, then tap a blank</span>
+        <span class="meta-pill" id="filled-counter">0 / 9 filled</span>
+      </div>
+
+      <div class="word-bank" id="word-bank"></div>
+
+      <div class="poster-box" id="poster-box">
+        <div class="poster-title">SAVE ANIMALS &amp; HABITATS</div>
+
+        <p class="poster-lead">
+          <button type="button" class="blank-slot" data-index="0">1</button>
+          the environment and the animals that live there!
+        </p>
+
+        <p class="poster-sub">
+          When you go camping in the mountains,
+          <button type="button" class="blank-slot" data-index="1">2</button>
+          sure you:
+        </p>
+
+        <ul class="poster-list">
+          <li>
+            don't <button type="button" class="blank-slot" data-index="2">3</button> litter.
+          </li>
+          <li>
+            <button type="button" class="blank-slot" data-index="3">4</button>
+            care not to spill any chemicals or
+            <button type="button" class="blank-slot" data-index="4">5</button>
+            products in rivers or lakes.
+          </li>
+          <li>
+            <button type="button" class="blank-slot" data-index="5">6</button>
+            fires in safe areas and
+            <button type="button" class="blank-slot" data-index="6">7</button>
+            fires
+            <button type="button" class="blank-slot" data-index="7">8</button>
+            carefully when you are finished.
+          </li>
+          <li>
+            don't <button type="button" class="blank-slot" data-index="8">9</button> trees.
+          </li>
+        </ul>
+      </div>
+
+      <div class="hint-box" id="hint-box"></div>
+
+      <div class="action-bar">
+        <div class="action-left">
+          <button class="btn btn-outline" id="btn-hint">💡 Hint (-1 pt)</button>
+          <button class="btn btn-outline" id="btn-clear">🔄 Clear</button>
+        </div>
+        <button class="btn btn-primary" id="btn-check">Check Answers ✓</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- English-Only Login Modal -->
+  <div class="modal-backdrop" id="login-modal">
+    <div class="modal-card">
+      <span class="modal-tag">M.1 UNIT 10F • COMPLETE THE WORDS</span>
+      <h2>Student Check-In</h2>
+      <p class="modal-sub">Enter your details to complete the lesson and save your score.</p>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="input-name">Full Name</label>
+          <input type="text" id="input-name" placeholder="e.g. Somchai Jaidee" required />
+        </div>
+        <div class="form-group">
+          <label for="input-room">Class / Room</label>
+          <input type="text" id="input-room" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="input-id">Student ID (5 digits)</label>
+          <input type="text" id="input-id" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div class="form-error" id="login-error"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Start Lesson →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Summary Modal -->
+  <div class="modal-backdrop" id="score-modal">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag">ACTIVITY COMPLETED</span>
+      <h2>Great Eco-Camper! 🌿</h2>
+      <div class="score-big" id="final-score-text">0 / 18</div>
+      <div class="score-breakdown">
+        <div class="score-row"><span>Correct Blanks</span><strong id="bd-correct">0 / 9 (0 pts)</strong></div>
+        <div class="score-row"><span>Hint Penalty</span><strong id="bd-penalty" style="color:#e11d48;">0 pts</strong></div>
+        <div class="score-row"><span>Final Net Score</span><strong id="bd-net" style="color:#15803d;">0 / 18 pts</strong></div>
+      </div>
+      <div class="save-status" id="save-status">Saving score to Google Sheets...</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" id="btn-review" style="flex:1;">Review Answers</button>
+        <button class="btn btn-primary" id="btn-play-again" style="flex:1;" disabled>Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. LESSON DATA (9 BLANKS x 2 PTS = 18 PTS)
+    ========================================================= */
+    const LESSON_NAME = 'ม.1 Unit 10 Curricular Cut complete the words';
+    const STORAGE_KEY = 'kruyanisa_m1_u10f_complete_student';
+
+    const WORD_BANK = [
+      'make', 'build', 'drop', 'cut down', 'take',
+      'out', 'protect', 'put', 'cleaning'
+    ];
+
+    const BLANKS = [
+      { ans: 'protect',  cap: true,  hint: 'ช่องที่ 1: คำกริยาแปลว่า "ปกป้อง" สิ่งแวดล้อมและสัตว์ (ขึ้นต้นด้วย P...)' },
+      { ans: 'make',     cap: false, hint: 'ช่องที่ 2: วลี "___ sure" แปลว่า ตรวจสอบให้แน่ใจ' },
+      { ans: 'drop',     cap: false, hint: 'ช่องที่ 3: วลี "___ litter" แปลว่า ทิ้งขยะเรี่ยราด' },
+      { ans: 'take',     cap: false, hint: 'ช่องที่ 4: วลี "___ care" แปลว่า ระมัดระวัง' },
+      { ans: 'cleaning', cap: false, hint: 'ช่องที่ 5: "___ products" แปลว่า ผลิตภัณฑ์ทำความสะอาด' },
+      { ans: 'build',    cap: false, hint: 'ช่องที่ 6: "___ fires" แปลว่า ก่อกองไฟ' },
+      { ans: 'put',      cap: false, hint: 'ช่องที่ 7: กริยาวลี "___ fires ___" แปลว่า ดับไฟ (คำแรกขึ้นต้นด้วย p...)' },
+      { ans: 'out',      cap: false, hint: 'ช่องที่ 8: กริยาวลี "put fires ___" แปลว่า ดับไฟให้สนิท' },
+      { ans: 'cut down', cap: false, hint: 'ช่องที่ 9: "___ trees" แปลว่า ตัดต้นไม้' }
+    ];
+
+    /* =========================================================
+       2. WEB AUDIO SFX
+    ========================================================= */
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+    function playTone(type) {
+      try {
+        if (!actx) actx = new AudioCtx();
+        const osc = actx.createOscillator();
+        const gain = actx.createGain();
+        osc.connect(gain);
+        gain.connect(actx.destination);
+        const now = actx.currentTime;
+        if (type === 'tap') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.09);
+        } else if (type === 'win') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now); osc.stop(now + 0.44);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.18);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.24);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       3. AUDIO PLAYER (save_animals.mp3 + Collapsible Script)
+    ========================================================= */
+    const audio = new Audio('save_animals.mp3');
+    audio.preload = 'metadata';
+
+    const btnAudioPlay = document.getElementById('btn-audio-play');
+    const audioFill = document.getElementById('audio-fill');
+    const audioBar = document.getElementById('audio-bar');
+    const audioTime = document.getElementById('audio-time');
+    const scriptPanel = document.getElementById('script-panel');
+    const btnToggleScript = document.getElementById('btn-toggle-script');
+    const btnScriptTh = document.getElementById('btn-script-th');
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      audioTime.textContent = `0:00 / ${fmtTime(audio.duration)}`;
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+      audioFill.style.width = `${pct}%`;
+      audioTime.textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(audio.duration)}`;
+    });
+
+    audio.addEventListener('ended', () => {
+      btnAudioPlay.textContent = '▶️ Listen';
+      audioFill.style.width = '100%';
+    });
+
+    btnAudioPlay.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          btnAudioPlay.textContent = '⏸️ Pause';
+        }).catch(() => {
+          // Fallback Web Speech API if MP3 not found
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(
+              "Save Animals and Habitats. Protect the environment and the animals that live there! When you go camping in the mountains, make sure you: don't drop litter. take care not to spill any chemicals or cleaning products in rivers or lakes. build fires in safe areas and put fires out carefully when you are finished. don't cut down trees."
+            );
+            u.lang = 'en-US';
+            u.rate = 0.92;
+            window.speechSynthesis.speak(u);
+          }
+        });
+      } else {
+        audio.pause();
+        btnAudioPlay.textContent = '▶️ Listen';
+      }
+    });
+
+    audioBar.addEventListener('click', (e) => {
+      if (!audio.duration) return;
+      const rect = audioBar.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+    });
+
+    btnToggleScript.addEventListener('click', () => {
+      const isOpen = scriptPanel.classList.toggle('open');
+      btnToggleScript.textContent = isOpen ? '📜 Hide Script' : '📜 Show Script';
+    });
+
+    btnScriptTh.addEventListener('click', () => {
+      const showTh = scriptPanel.classList.toggle('show-th');
+      btnScriptTh.textContent = showTh ? 'Hide Thai' : 'Show Thai';
+    });
+
+    /* =========================================================
+       4. AUTH & ACCOUNT SWITCHING
+    ========================================================= */
+    let currentStudent = null;
+    let isSubmitting = false;
+
+    const loginModal = document.getElementById('login-modal');
+    const inputName = document.getElementById('input-name');
+    const inputRoom = document.getElementById('input-room');
+    const inputId = document.getElementById('input-id');
+    const loginError = document.getElementById('login-error');
+    const profileBar = document.getElementById('profile-bar');
+
+    function formatRoom(val) {
+      if (typeof globalFormatRoom === 'function') return globalFormatRoom(val);
+      const nums = val.trim().match(/\d+/g);
+      return (nums && nums.length >= 2) ? `ม.${nums[0]}/${nums[1]}` : val.trim();
+    }
+
+    inputRoom.addEventListener('blur', () => { inputRoom.value = formatRoom(inputRoom.value); });
+
+    function showProfile(s) {
+      document.getElementById('bar-name').textContent = s.name;
+      document.getElementById('bar-room').textContent = s.room;
+      document.getElementById('bar-id').textContent = s.id;
+      document.getElementById('avatar-initial').textContent = s.name.charAt(0).toUpperCase() || 'S';
+      profileBar.style.display = 'block';
+    }
+
+    function loadStudent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.id) {
+          currentStudent = saved;
+          showProfile(saved);
+          loginModal.classList.remove('open');
+          return;
+        }
+      } catch (e) {}
+      loginModal.classList.add('open');
+    }
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inputName.value.trim();
+      const room = formatRoom(inputRoom.value);
+      const id = inputId.value.trim();
+      if (!name) { loginError.textContent = 'Please enter your full name.'; return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room.'; return; }
+      if (!/^\d{5}$/.test(id)) { loginError.textContent = 'Student ID must be exactly 5 digits.'; return; }
+      loginError.textContent = '';
+      inputRoom.value = room;
+      currentStudent = { name, room, id };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentStudent));
+      showProfile(currentStudent);
+      loginModal.classList.remove('open');
+    });
+
+    document.getElementById('btn-switch-account').addEventListener('click', () => {
+      Swal.fire({
+        title: 'Switch Account?',
+        text: 'Your current session will be cleared so another student can check in.',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Switch Account',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#15803d'
+      }).then((res) => {
+        if (res.isConfirmed) {
+          audio.pause();
+          btnAudioPlay.textContent = '▶️ Listen';
+          localStorage.removeItem(STORAGE_KEY);
+          currentStudent = null;
+          isSubmitting = false;
+          profileBar.style.display = 'none';
+          inputName.value = ''; inputRoom.value = ''; inputId.value = '';
+          loginError.textContent = '';
+          document.getElementById('score-modal').classList.remove('open');
+          loginModal.classList.add('open');
+        }
+      });
+    });
+
+    /* =========================================================
+       5. TAP-TO-PLACE ENGINE (9 BLANKS)
+    ========================================================= */
+    const wordBankEl = document.getElementById('word-bank');
+    const slotEls = Array.from(document.querySelectorAll('.blank-slot'));
+    const filledCounter = document.getElementById('filled-counter');
+    const hintBox = document.getElementById('hint-box');
+    const btnCheck = document.getElementById('btn-check');
+
+    let placedWords = Array(BLANKS.length).fill(null); // stores word string per blank
+    let selectedWord = null;
+    let activeSlot = 0;
+    let hintedSet = new Set(); // Retained on Clear
+    let isChecked = false;
+
+    function formatDisplayWord(word, idx) {
+      if (!word) return String(idx + 1);
+      return BLANKS[idx].cap ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+    }
+
+    function nextEmptySlot(from = 0) {
+      for (let i = from; i < BLANKS.length; i++) {
+        if (!placedWords[i]) return i;
+      }
+      for (let i = 0; i < from; i++) {
+        if (!placedWords[i]) return i;
+      }
+      return -1;
+    }
+
+    function renderBoard() {
+      // Remove any old correction badges
+      document.querySelectorAll('.ans-correction').forEach(el => el.remove());
+
+      // Render Word Bank
+      wordBankEl.innerHTML = '';
+      WORD_BANK.forEach((word) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'word-chip';
+        chip.textContent = word;
+        const isUsed = placedWords.includes(word);
+        if (isUsed) chip.classList.add('used');
+        if (selectedWord === word) chip.classList.add('selected');
+        chip.disabled = isChecked;
+
+        chip.addEventListener('click', () => {
+          if (isChecked || isUsed) return;
+          playTone('tap');
+          if (activeSlot !== null && activeSlot >= 0 && !placedWords[activeSlot]) {
+            placeWordInSlot(word, activeSlot);
+          } else {
+            selectedWord = (selectedWord === word) ? null : word;
+            renderBoard();
+          }
+        });
+        wordBankEl.appendChild(chip);
+      });
+
+      // Render Blank Slots
+      let count = 0;
+      slotEls.forEach((slot, idx) => {
+        const val = placedWords[idx];
+        if (val) count++;
+        slot.textContent = formatDisplayWord(val, idx);
+        slot.classList.remove('active-slot', 'filled', 'is-correct', 'is-wrong');
+        if (val) slot.classList.add('filled');
+        if (!isChecked && activeSlot === idx) slot.classList.add('active-slot');
+      });
+
+      filledCounter.textContent = `${count} / ${BLANKS.length} filled`;
+    }
+
+    function placeWordInSlot(word, idx) {
+      placedWords[idx] = word;
+      selectedWord = null;
+      activeSlot = nextEmptySlot(idx + 1);
+      renderBoard();
+    }
+
+    slotEls.forEach((slot, idx) => {
+      slot.addEventListener('click', () => {
+        if (isChecked) return;
+        playTone('tap');
+
+        // If a word is already selected, place it here (swapping out existing word if any)
+        if (selectedWord) {
+          placeWordInSlot(selectedWord, idx);
+          return;
+        }
+
+        // If slot already has a word, tap to return it to Word Bank and focus this slot
+        if (placedWords[idx]) {
+          placedWords[idx] = null;
+          activeSlot = idx;
+          renderBoard();
+          return;
+        }
+
+        // Otherwise focus this empty slot
+        activeSlot = idx;
+        renderBoard();
+      });
+    });
+
+    // Hint Button (-1 pt per unique blank)
+    document.getElementById('btn-hint').addEventListener('click', () => {
+      if (isChecked) return;
+      let targetIdx = (activeSlot !== null && activeSlot >= 0 && !placedWords[activeSlot])
+        ? activeSlot
+        : nextEmptySlot(0);
+      if (targetIdx === -1) targetIdx = 0;
+
+      activeSlot = targetIdx;
+      hintedSet.add(targetIdx);
+      hintBox.innerHTML = `💡 <strong>${BLANKS[targetIdx].hint}</strong>`;
+      hintBox.style.display = 'block';
+      renderBoard();
+    });
+
+    // Clear Button (retains accumulated hint penalty)
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      if (isChecked) return;
+      placedWords = Array(BLANKS.length).fill(null);
+      selectedWord = null;
+      activeSlot = 0;
+      hintBox.style.display = 'none';
+      renderBoard();
+    });
+
+    // Check Answers & Submit Score
+    btnCheck.addEventListener('click', async () => {
+      if (isChecked) return;
+
+      if (placedWords.some(w => !w)) {
+        Swal.fire({
+          title: 'Almost There!',
+          text: 'Please fill in all 9 blanks before checking your answers.',
+          icon: 'info',
+          confirmButtonColor: '#15803d'
+        });
+        return;
+      }
+
+      isChecked = true;
+      activeSlot = -1;
+      selectedWord = null;
+      btnCheck.disabled = true;
+      document.getElementById('btn-hint').disabled = true;
+      document.getElementById('btn-clear').disabled = true;
+
+      let correctCount = 0;
+      slotEls.forEach((slot, idx) => {
+        slot.classList.remove('active-slot', 'filled');
+        const userAns = placedWords[idx];
+        const rightAns = BLANKS[idx].ans;
+        if (userAns === rightAns) {
+          correctCount++;
+          slot.classList.add('is-correct');
+        } else {
+          slot.classList.add('is-wrong');
+          const badge = document.createElement('span');
+          badge.className = 'ans-correction';
+          badge.textContent = `✓ ${formatDisplayWord(rightAns, idx)}`;
+          slot.insertAdjacentElement('afterend', badge);
+        }
+      });
+
+      // Disable all word chips
+      wordBankEl.querySelectorAll('.word-chip').forEach(c => { c.disabled = true; });
+
+      playTone(correctCount >= 6 ? 'win' : 'wrong');
+
+      const maxScore = BLANKS.length * 2; // 18
+      const rawScore = correctCount * 2;
+      const penalty = hintedSet.size;
+      const netScore = Math.max(0, rawScore - penalty);
+
+      document.getElementById('final-score-text').textContent = `${netScore} / ${maxScore}`;
+      document.getElementById('bd-correct').textContent = `${correctCount} / ${BLANKS.length} (${rawScore} pts)`;
+      document.getElementById('bd-penalty').textContent = penalty > 0 ? `-${penalty} pts` : '0 pts';
+      document.getElementById('bd-net').textContent = `${netScore} / ${maxScore} pts`;
+
+      const scoreModal = document.getElementById('score-modal');
+      const saveStatus = document.getElementById('save-status');
+      const playAgainBtn = document.getElementById('btn-play-again');
+
+      playAgainBtn.disabled = true;
+      saveStatus.style.color = '#15803d';
+      saveStatus.textContent = 'Saving score to Google Sheets...';
+
+      setTimeout(async () => {
+        scoreModal.classList.add('open');
+        await submitScoreToSheets(netScore, maxScore, saveStatus, playAgainBtn);
+      }, 650);
+    });
+
+    async function submitScoreToSheets(score, maxScore, statusEl, playAgainBtn) {
+      if (isSubmitting) return;
+      isSubmitting = true;
+
+      const payload = {
+        name: currentStudent?.name || 'Guest',
+        room: currentStudent?.room || '-',
+        studentId: currentStudent?.id || '00000',
+        lesson: LESSON_NAME,
+        score: score,
+        maxScore: maxScore
+      };
+
+      try {
+        const ok = await globalSendScore(payload);
+        statusEl.style.color = ok ? '#15803d' : '#be123c';
+        statusEl.textContent = ok
+          ? '✅ Score saved successfully!'
+          : '⚠️ Could not reach Google Sheets. Please check connection.';
+      } catch (err) {
+        statusEl.style.color = '#be123c';
+        statusEl.textContent = '⚠️ Could not reach Google Sheets. Please check connection.';
+      } finally {
+        isSubmitting = false;
+        playAgainBtn.disabled = false;
+      }
+    }
+
+    document.getElementById('btn-review').addEventListener('click', () => {
+      document.getElementById('score-modal').classList.remove('open');
+    });
+
+    document.getElementById('btn-play-again').addEventListener('click', () => {
+      document.getElementById('score-modal').classList.remove('open');
+      isChecked = false;
+      placedWords = Array(BLANKS.length).fill(null);
+      selectedWord = null;
+      activeSlot = 0;
+      hintedSet = new Set();
+      hintBox.style.display = 'none';
+      btnCheck.disabled = false;
+      document.getElementById('btn-hint').disabled = false;
+      document.getElementById('btn-clear').disabled = false;
+      renderBoard();
+    });
+
+    /* =========================================================
+       6. INIT
+    ========================================================= */
+    loadStudent();
+    renderBoard();
+  </script>
+</body>
+</html>
