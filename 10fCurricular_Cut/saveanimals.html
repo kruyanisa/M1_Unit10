@@ -184,6 +184,15 @@
       box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.08);
     }
 
+    .audio-sticky {
+      position: sticky;
+      top: 56px;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.14);
+    }
+
     .audio-row {
       display: flex;
       align-items: center;
@@ -551,7 +560,7 @@
     </header>
 
     <!-- Audio Player & Collapsible Script (Default Closed, No Subtitles) -->
-    <section class="card">
+    <section class="card audio-sticky">
       <div class="audio-row">
         <button class="btn btn-accent" id="btn-audio-play">▶️ Listen</button>
         <div class="audio-track-wrap">
@@ -765,6 +774,7 @@
        3. AUDIO PLAYER (save_animals.mp3 + Collapsible Script)
     ========================================================= */
     const audio = new Audio('save_animals.mp3');
+    audio.playbackRate = 0.85;
     audio.preload = 'metadata';
 
     const btnAudioPlay = document.getElementById('btn-audio-play');
