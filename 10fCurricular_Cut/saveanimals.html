@@ -597,7 +597,10 @@
     <section class="card">
       <div class="section-top">
         <span class="section-title">Word Bank — Tap a word, then tap a blank</span>
-        <span class="meta-pill" id="filled-counter">0 / 9 filled</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="btn btn-outline" id="btn-restart-top" style="padding:4px 10px; font-size:0.78rem;">🔄 Restart</button>
+          <span class="meta-pill" id="filled-counter">0 / 9 filled</span>
+        </div>
       </div>
 
       <div class="word-bank" id="word-bank"></div>
@@ -1152,6 +1155,18 @@
       selectedWord = null;
       activeSlot = 0;
       hintedSet = new Set();
+      hintBox.style.display = 'none';
+      btnCheck.disabled = false;
+      document.getElementById('btn-hint').disabled = false;
+      document.getElementById('btn-clear').disabled = false;
+      renderBoard();
+    });
+    document.getElementById('btn-restart-top').addEventListener('click', () => {
+      if (isChecked) hintedSet = new Set();
+      isChecked = false;
+      placedWords = Array(BLANKS.length).fill(null);
+      selectedWord = null;
+      activeSlot = 0;
       hintBox.style.display = 'none';
       btnCheck.disabled = false;
       document.getElementById('btn-hint').disabled = false;
